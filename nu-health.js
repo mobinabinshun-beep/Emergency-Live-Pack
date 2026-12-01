@@ -5,7 +5,7 @@
   if(root)root.NUHealth=api;
 })(typeof window!=="undefined"?window:globalThis,function(root){
   "use strict";
-  const STORAGE_KEY="nu-health-records-v1";
+  const STORAGE_KEY="nu-emergency-health-records-v1";
   const MAX_EVENTS=5;
   const MAX_WAVES=20;
   const CATEGORIES=["medicationUses","damage","healing","deaths"];
