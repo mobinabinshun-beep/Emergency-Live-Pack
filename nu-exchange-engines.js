@@ -1,7 +1,7 @@
 /* N.U Exchange engines: wallet reader + manifest protocol discovery. No settlement. */
 (function(root){
  "use strict";
- const STORE="nu.exchange.protocols.v1",RETENTION_DAYS=30;
+ const STORE="nu.emergency.exchange.protocols.v1",RETENTION_DAYS=30;
  const now=()=>Date.now(),safeId=v=>String(v||"").trim().toLowerCase().replace(/[^a-z0-9._:-]/g,"").slice(0,96);
  function readStore(){try{const v=JSON.parse(root.localStorage.getItem(STORE)||"{}");return v&&typeof v==="object"?v:{}}catch(_){return {}}}
  function writeStore(v){root.localStorage.setItem(STORE,JSON.stringify(v));}
