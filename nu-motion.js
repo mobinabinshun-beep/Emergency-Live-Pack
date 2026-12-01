@@ -1,7 +1,7 @@
 /* N.U Reduced Motion — shared, persistent 10-level preference */
 (() => {
  "use strict";
- const KEY="nu-motion-level-v1";
+ const KEY="nu-emergency-motion-level-v1";
  const clamp=n=>Math.max(1,Math.min(10,Math.round(Number(n)||1)));
  function read(){try{const n=Number(localStorage.getItem(KEY));return Number.isInteger(n)&&n>=1&&n<=10?n:1}catch(_){return 1}}
  function apply(level){
