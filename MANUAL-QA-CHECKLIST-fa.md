@@ -21,7 +21,9 @@ Entry: `emergency-demo.html`
 
 ## C. داده و ذخیره
 - [ ] ذخیرهٔ محلی بعد از refresh باقی می‌ماند.
-- [ ] دادهٔ Emergency با Main origin قاطی نمی‌شود.
+- [ ] کلیدهای Emergency با پیشوندهای `nu-emergency-*` و `nu.emergency.*` ذخیره می‌شوند.
+- [ ] کلیدهای Main (`nu-world-save-v1` و سایر کلیدهای canonical) دست‌نخورده باقی می‌مانند.
+- [ ] دادهٔ Emergency با Main origin قاطی نمی‌شود، با وجود origin مشترک GitHub Pages.
 - [ ] رفتار Wallet و تراکنش‌ها بررسی می‌شود.
 - [ ] مشخص است داده‌ها localStorage همین مرورگرند و server sync ندارند.
 
