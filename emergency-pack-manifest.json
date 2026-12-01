@@ -429,5 +429,6 @@
     "nu-exchange-visuals.js",
     "nu-games.js",
     "nu-exchange-sw.js"
-  ]
+  ],
+  "integrityCheckedFileCount": 61
 }
