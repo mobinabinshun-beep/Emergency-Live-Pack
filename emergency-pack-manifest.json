@@ -1,0 +1,415 @@
+{
+  "schema": "NUGS-EMERGENCY-PACK/1",
+  "packId": "NUGS-EMERGENCY-LIVE-PACK",
+  "packVersion": "EMERGENCY-SNAPSHOT-2026-12-01.1",
+  "status": "MANUAL-DEMO-CANDIDATE",
+  "temporary": true,
+  "createdDate": "2026-12-01",
+  "emergencyRepository": "mobinabinshun-beep/Emergency-Live-Pack",
+  "mainLivePackRepository": "mobinabinshun-beep/Live-Pack",
+  "sourceRuntimeRef": "main",
+  "sourceRuntimeCommit": "fef2eccca1cb0cb39b1e8a26040326f5b3f17f43",
+  "sourceFileCount": 62,
+  "files": [
+    {
+      "path": ".nojekyll",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "verify": false
+    },
+    {
+      "path": "404.html",
+      "gitBlobSha": "e84aefc13f3dfbe56f6551d206d0cbb01df023d7",
+      "bytes": 789,
+      "verify": true
+    },
+    {
+      "path": "assets/material/Mana-icon-in-the-game-N-U (1).svg",
+      "gitBlobSha": "8d440f42ccdf7ee358481fbf876ccf3af2d38bf7",
+      "bytes": 1019,
+      "verify": true
+    },
+    {
+      "path": "assets/material/Mana-icon-in-the-game-N-U (2).svg",
+      "gitBlobSha": "2f130553ea0329185b8ee15b8934aa3cbf402978",
+      "bytes": 767,
+      "verify": true
+    },
+    {
+      "path": "assets/material/Mana-icon-in-the-game-N-U (3).svg",
+      "gitBlobSha": "f3f0cc17e617050eabc732c0bc5a2f47b5ddd21d",
+      "bytes": 571,
+      "verify": true
+    },
+    {
+      "path": "assets/material/Mana-icon-in-the-game-N-U (4).svg",
+      "gitBlobSha": "bbfeb328fe5318554308ac9fb7efd31a9ec978f0",
+      "bytes": 487,
+      "verify": true
+    },
+    {
+      "path": "assets/material/Mana-icon-in-the-game-N-U.svg",
+      "gitBlobSha": "246f8b2ff245e0fdd546c319259e5d69e659d922",
+      "bytes": 1035,
+      "verify": true
+    },
+    {
+      "path": "assets/material/nu-arcane-shield.svg",
+      "gitBlobSha": "34a0c1e4bef2ecb5b43b6ae415604174e5848bb1",
+      "bytes": 1057,
+      "verify": true
+    },
+    {
+      "path": "assets/nu-hp-pill-golden-pixel.svg",
+      "gitBlobSha": "d01a959d1f6c2a512a910be7c77c9f4f449993bf",
+      "bytes": 1130,
+      "verify": true
+    },
+    {
+      "path": "build-info.json",
+      "gitBlobSha": "8d9c5fb0838f6a27314b00d8de6451113d829aa8",
+      "bytes": 618,
+      "verify": true
+    },
+    {
+      "path": "casino.html",
+      "gitBlobSha": "6f79c5c4920d2272e180c8c0f1579240acc8a6b4",
+      "bytes": 6123,
+      "verify": true
+    },
+    {
+      "path": "exchange.html",
+      "gitBlobSha": "acd8a0ba4075595aee1b6efd38813bfb0a2b13e1",
+      "bytes": 12665,
+      "verify": true
+    },
+    {
+      "path": "health.txt",
+      "gitBlobSha": "c479be8185a354c637cf416e1d3cc59b7b37777d",
+      "bytes": 74,
+      "verify": true
+    },
+    {
+      "path": "index.html",
+      "gitBlobSha": "7266ba3b845a5eeee02ff7ae55722084266bcef2",
+      "bytes": 36772,
+      "verify": true
+    },
+    {
+      "path": "launcher.html",
+      "gitBlobSha": "231dd8210329d310ad2accf6f47c45a943c331ca",
+      "bytes": 10289,
+      "verify": true
+    },
+    {
+      "path": "nu-arcane-shield.css",
+      "gitBlobSha": "74870de659d370e5397db8ab62e67ef213df95a5",
+      "bytes": 2502,
+      "verify": true
+    },
+    {
+      "path": "nu-background-engine.js",
+      "gitBlobSha": "69440a986c520d27261e93406088d3a548cb5b6a",
+      "bytes": 3574,
+      "verify": true
+    },
+    {
+      "path": "nu-casino.css",
+      "gitBlobSha": "3d0bc20e02f115175bcd530f30cbe4982d705b23",
+      "bytes": 6076,
+      "verify": true
+    },
+    {
+      "path": "nu-casino.js",
+      "gitBlobSha": "301a1d8a557aa737d6fb61183780f731f59d1689",
+      "bytes": 8014,
+      "verify": true
+    },
+    {
+      "path": "nu-controller-pointer.js",
+      "gitBlobSha": "63f7de60998509d0b7165590f2f5fa904358da11",
+      "bytes": 13154,
+      "verify": true
+    },
+    {
+      "path": "nu-dynamic-layers.js",
+      "gitBlobSha": "159770a616085bf6d38066893719710a3a0450ed",
+      "bytes": 4477,
+      "verify": true
+    },
+    {
+      "path": "nu-engine.js",
+      "gitBlobSha": "c33d2929bf720cbde8baad49b56cbae6ddfd0390",
+      "bytes": 4572,
+      "verify": true
+    },
+    {
+      "path": "nu-exchange-analytics.js",
+      "gitBlobSha": "aed20b76eb34bf457484f5da58db1a7d694788a8",
+      "bytes": 3692,
+      "verify": true
+    },
+    {
+      "path": "nu-exchange-core.js",
+      "gitBlobSha": "d85b5301323007192ad85cb2b9d6b16ff66bf07f",
+      "bytes": 3389,
+      "verify": true
+    },
+    {
+      "path": "nu-exchange-engines.js",
+      "gitBlobSha": "a635e47f2748b26ceea59dc8b407b75320f9bafb",
+      "bytes": 5156,
+      "verify": true
+    },
+    {
+      "path": "nu-exchange-guard.js",
+      "gitBlobSha": "0a84c238fe53333cfd0de784166e183c869a0738",
+      "bytes": 1568,
+      "verify": true
+    },
+    {
+      "path": "nu-exchange-lock.js",
+      "gitBlobSha": "63f1105651585b5cb4490f1f55a8dd14fa733849",
+      "bytes": 1296,
+      "verify": true
+    },
+    {
+      "path": "nu-exchange-replay.js",
+      "gitBlobSha": "0c9fd7456cc823ad4bcfb30f7513c32cc2e54d15",
+      "bytes": 1099,
+      "verify": true
+    },
+    {
+      "path": "nu-exchange-sw.js",
+      "gitBlobSha": "250377b1bb03f77c26f446d4f0c5b18a08b7e912",
+      "bytes": 2247,
+      "verify": true
+    },
+    {
+      "path": "nu-exchange-visuals.js",
+      "gitBlobSha": "2d1357582894467e868524fe21a4954a272ef361",
+      "bytes": 9509,
+      "verify": true
+    },
+    {
+      "path": "nu-exchange.css",
+      "gitBlobSha": "6dd932f194e56a1059e53d5ca9999b3173a6dcae",
+      "bytes": 13578,
+      "verify": true
+    },
+    {
+      "path": "nu-exchange.js",
+      "gitBlobSha": "cea0c7674c7e0b39b652daa12e3e7e1641f1fa5a",
+      "bytes": 21249,
+      "verify": true
+    },
+    {
+      "path": "nu-game-render-adapter.js",
+      "gitBlobSha": "23f1e83520efeaea8cf4360adfa7f4cbe4392ec4",
+      "bytes": 1029,
+      "verify": true
+    },
+    {
+      "path": "nu-games.js",
+      "gitBlobSha": "a013f831a4cd901a0ab5cb4dedb9e72ef322b7d6",
+      "bytes": 62037,
+      "verify": true
+    },
+    {
+      "path": "nu-gateway-pause.js",
+      "gitBlobSha": "b6ac58f6a15fc2abcf1b4c5f3fcd09ceb734d574",
+      "bytes": 1387,
+      "verify": true
+    },
+    {
+      "path": "nu-graphics-analysis.js",
+      "gitBlobSha": "73690b4545db34fde0e8335748425a0414272591",
+      "bytes": 6853,
+      "verify": true
+    },
+    {
+      "path": "nu-graphics-core.js",
+      "gitBlobSha": "4ea60934a6fa6f96402c4def961fd259a2b830bc",
+      "bytes": 2158,
+      "verify": true
+    },
+    {
+      "path": "nu-graphics-runtime.js",
+      "gitBlobSha": "eff9a7d1f552caaeac305cd4806959ac84fdb9dd",
+      "bytes": 3446,
+      "verify": true
+    },
+    {
+      "path": "nu-health.js",
+      "gitBlobSha": "a853202dff3754496557e52d1f59b41dc5587c97",
+      "bytes": 7473,
+      "verify": true
+    },
+    {
+      "path": "nu-hex-gateway.css",
+      "gitBlobSha": "267634aec1b626bce3054fe3639f8ec83212bc74",
+      "bytes": 6550,
+      "verify": true
+    },
+    {
+      "path": "nu-hex-gateway.js",
+      "gitBlobSha": "8d45bfd5a7c53a884d6f90f97b996eda3729395b",
+      "bytes": 13416,
+      "verify": true
+    },
+    {
+      "path": "nu-ico-export.js",
+      "gitBlobSha": "0a2f5b6013af139a6cfbbe4d88c7273f8468fae5",
+      "bytes": 3569,
+      "verify": true
+    },
+    {
+      "path": "nu-interaction-core.js",
+      "gitBlobSha": "0d783fa6339ae32a136b2ab57e6d3aab2fbe65f2",
+      "bytes": 6325,
+      "verify": true
+    },
+    {
+      "path": "nu-launcher.css",
+      "gitBlobSha": "3e67e7907e4ea4321f8447a2e7bca00cc5c4ecaf",
+      "bytes": 6005,
+      "verify": true
+    },
+    {
+      "path": "nu-launcher.js",
+      "gitBlobSha": "08c1189c2fcc57fc0b40bc171f1b54a95cb82d26",
+      "bytes": 10525,
+      "verify": true
+    },
+    {
+      "path": "nu-market-sim.js",
+      "gitBlobSha": "2da9e9127655798988daa8018d0832df2a117925",
+      "bytes": 4211,
+      "verify": true
+    },
+    {
+      "path": "nu-materials.js",
+      "gitBlobSha": "1c7f8a8b5307b4dc184e6292788936d68573815c",
+      "bytes": 2286,
+      "verify": true
+    },
+    {
+      "path": "nu-motion.js",
+      "gitBlobSha": "4dabd21ac1959724a5ab3dcb113ee94576445beb",
+      "bytes": 1862,
+      "verify": true
+    },
+    {
+      "path": "nu-pixel-art-studio.js",
+      "gitBlobSha": "c162ac2686a011206eafb5e3f3bffd22785e7c32",
+      "bytes": 86058,
+      "verify": true
+    },
+    {
+      "path": "nu-pixel-world.js",
+      "gitBlobSha": "4fe3f69bcfe1d856b2ce1c32587eb683b716deaf",
+      "bytes": 8145,
+      "verify": true
+    },
+    {
+      "path": "nu-player-ui.js",
+      "gitBlobSha": "73126c93387d416c3799fccc54b3ea810b38753b",
+      "bytes": 33458,
+      "verify": true
+    },
+    {
+      "path": "nu-raster-import.js",
+      "gitBlobSha": "d0cc810c6f1ec696d9f5e25e0a04e2d4b55a03e0",
+      "bytes": 2619,
+      "verify": true
+    },
+    {
+      "path": "nu-studio-export.js",
+      "gitBlobSha": "6e5c459f5252bda026777713bc584208d9cb8b96",
+      "bytes": 1909,
+      "verify": true
+    },
+    {
+      "path": "nu-studio-layout.js",
+      "gitBlobSha": "d9f918521e6b5a066717dc09df8e9be343504036",
+      "bytes": 1792,
+      "verify": true
+    },
+    {
+      "path": "nu-studio-pro-tools.js",
+      "gitBlobSha": "165179ede9277654f3500451899d432a3ea6a360",
+      "bytes": 10531,
+      "verify": true
+    },
+    {
+      "path": "nu-svg-vectorizer.js",
+      "gitBlobSha": "ff1163e4c3358e37eb0e29e2cc52b3e1a11bc5c5",
+      "bytes": 4504,
+      "verify": true
+    },
+    {
+      "path": "nu-wallet.js",
+      "gitBlobSha": "0d8304dc7f2a1ebc0b582d3009993e8575c1bd91",
+      "bytes": 27210,
+      "verify": true
+    },
+    {
+      "path": "nu-world.css",
+      "gitBlobSha": "35cc816c740bf10dd65e7da98244c8409830e672",
+      "bytes": 84607,
+      "verify": true
+    },
+    {
+      "path": "pixel-art-studio.html",
+      "gitBlobSha": "214f9aeed059619865d71086e59d6ab4fd96bed7",
+      "bytes": 28187,
+      "verify": true
+    },
+    {
+      "path": "sim-pixel-demo.html",
+      "gitBlobSha": "113fec09d407efc904276dcb687943f56a4db680",
+      "bytes": 12533,
+      "verify": true
+    },
+    {
+      "path": "sim-pixel-simulation-core.js",
+      "gitBlobSha": "b9ba83861c67db8e64bcc7ee5cfe2a7c9ebe0754",
+      "bytes": 7725,
+      "verify": true
+    },
+    {
+      "path": "sitemap.xml",
+      "gitBlobSha": "b1f34ad702e05d16921f39a6ec22ea6423b79560",
+      "bytes": 199,
+      "verify": true
+    }
+  ],
+  "missingOptionalAssets": [
+    {
+      "path": "assets/nu-celestial-city.png",
+      "sourceGitBlobSha": "d73afd484ef8b459c908c1942ee0f47d27f93aa5",
+      "bytes": 2467298,
+      "reason": "Binary payload could not be transferred through the available GitHub file connector; runtime declares a procedural-renderer fallback."
+    }
+  ],
+  "dataModel": {
+    "delivery": "same-origin static files served by Emergency-Live-Pack",
+    "saveProvider": "browser localStorage",
+    "serverAuthoritativeWallet": false,
+    "crossDeviceSync": false
+  },
+  "promotion": {
+    "target": "mobinabinshun-beep/Live-Pack",
+    "owner": "Line 3 automation",
+    "automaticSync": false,
+    "mergeRequired": true
+  },
+  "qa": {
+    "manualBrowserQa": "PENDING",
+    "humanAcceptance": "PENDING"
+  },
+  "deployment": {
+    "pages": "NOT-YET-VERIFIED",
+    "url": "https://mobinabinshun-beep.github.io/Emergency-Live-Pack/emergency-demo.html"
+  }
+}
