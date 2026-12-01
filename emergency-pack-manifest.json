@@ -139,8 +139,8 @@
     },
     {
       "path": "nu-engine.js",
-      "gitBlobSha": "c33d2929bf720cbde8baad49b56cbae6ddfd0390",
-      "bytes": 4572,
+      "gitBlobSha": "e54c9672f6132a1a1231fafada69c1142f3b3dcd",
+      "bytes": 4582,
       "verify": true
     },
     {
@@ -157,20 +157,20 @@
     },
     {
       "path": "nu-exchange-engines.js",
-      "gitBlobSha": "a635e47f2748b26ceea59dc8b407b75320f9bafb",
-      "bytes": 5156,
+      "gitBlobSha": "43db693c1adde35bb9cbee5c8d2213ca97b496ea",
+      "bytes": 5166,
       "verify": true
     },
     {
       "path": "nu-exchange-guard.js",
-      "gitBlobSha": "0a84c238fe53333cfd0de784166e183c869a0738",
-      "bytes": 1568,
+      "gitBlobSha": "ae7daeee9545d637c4923998ea8011eb1f85bc71",
+      "bytes": 1578,
       "verify": true
     },
     {
       "path": "nu-exchange-lock.js",
-      "gitBlobSha": "63f1105651585b5cb4490f1f55a8dd14fa733849",
-      "bytes": 1296,
+      "gitBlobSha": "d408e773d160e8d3a4300fd147b23d212d5e67a4",
+      "bytes": 1306,
       "verify": true
     },
     {
@@ -181,14 +181,14 @@
     },
     {
       "path": "nu-exchange-sw.js",
-      "gitBlobSha": "250377b1bb03f77c26f446d4f0c5b18a08b7e912",
-      "bytes": 2247,
+      "gitBlobSha": "8aa58aca79563563bd0aab4032537ef76dc6d3af",
+      "bytes": 2267,
       "verify": true
     },
     {
       "path": "nu-exchange-visuals.js",
-      "gitBlobSha": "2d1357582894467e868524fe21a4954a272ef361",
-      "bytes": 9509,
+      "gitBlobSha": "ed371acc80c7030e681a4a3c665096e25a9f3b38",
+      "bytes": 9519,
       "verify": true
     },
     {
@@ -199,8 +199,8 @@
     },
     {
       "path": "nu-exchange.js",
-      "gitBlobSha": "cea0c7674c7e0b39b652daa12e3e7e1641f1fa5a",
-      "bytes": 21249,
+      "gitBlobSha": "8ed60222abb05c3457e75093cd0eb47d4c445900",
+      "bytes": 21269,
       "verify": true
     },
     {
@@ -211,8 +211,8 @@
     },
     {
       "path": "nu-games.js",
-      "gitBlobSha": "a013f831a4cd901a0ab5cb4dedb9e72ef322b7d6",
-      "bytes": 62037,
+      "gitBlobSha": "9f0381669c2a802b5fd9ca4db65ea14e551b1a71",
+      "bytes": 62067,
       "verify": true
     },
     {
@@ -241,8 +241,8 @@
     },
     {
       "path": "nu-health.js",
-      "gitBlobSha": "a853202dff3754496557e52d1f59b41dc5587c97",
-      "bytes": 7473,
+      "gitBlobSha": "a439c4c6b1a06b844d48f06f2d47d4832f6edf5e",
+      "bytes": 7483,
       "verify": true
     },
     {
@@ -277,8 +277,8 @@
     },
     {
       "path": "nu-launcher.js",
-      "gitBlobSha": "08c1189c2fcc57fc0b40bc171f1b54a95cb82d26",
-      "bytes": 10525,
+      "gitBlobSha": "c57bdc89b423d1724998237d96ba66947692c6e4",
+      "bytes": 10555,
       "verify": true
     },
     {
@@ -295,8 +295,8 @@
     },
     {
       "path": "nu-motion.js",
-      "gitBlobSha": "4dabd21ac1959724a5ab3dcb113ee94576445beb",
-      "bytes": 1862,
+      "gitBlobSha": "b697d254ca2ef109c7f64ae62bced7c207146e8b",
+      "bytes": 1872,
       "verify": true
     },
     {
@@ -396,7 +396,10 @@
     "delivery": "same-origin static files served by Emergency-Live-Pack",
     "saveProvider": "browser localStorage",
     "serverAuthoritativeWallet": false,
-    "crossDeviceSync": false
+    "crossDeviceSync": false,
+    "storageNamespace": "Emergency-only keys: nu-emergency-* and nu.emergency.*",
+    "serviceWorkerCachePrefix": "nu-emergency-exchange-offline-*",
+    "mainOriginIsolation": "Emergency Save/Wallet/preferences/cache keys are namespaced because Main and Emergency GitHub Pages project sites share the same origin."
   },
   "promotion": {
     "target": "mobinabinshun-beep/Live-Pack",
@@ -413,5 +416,18 @@
     "url": "https://mobinabinshun-beep.github.io/Emergency-Live-Pack/emergency-demo.html",
     "blocker": "GitHub Actions Pages token cannot create a Pages site in this repository; owner must enable Pages / Actions deployment in repository settings, then manually run the workflow.",
     "failedRunId": 46608237381
-  }
+  },
+  "emergencyOnlyChanges": [
+    "nu-engine.js",
+    "nu-health.js",
+    "nu-motion.js",
+    "nu-launcher.js",
+    "nu-exchange.js",
+    "nu-exchange-engines.js",
+    "nu-exchange-guard.js",
+    "nu-exchange-lock.js",
+    "nu-exchange-visuals.js",
+    "nu-games.js",
+    "nu-exchange-sw.js"
+  ]
 }
