@@ -1,7 +1,7 @@
 {
   "schema": "NUGS-EMERGENCY-PACK/1",
   "packId": "NUGS-EMERGENCY-LIVE-PACK",
-  "packVersion": "EMERGENCY-SNAPSHOT-2026-12-01.1",
+  "packVersion": "EMERGENCY-SNAPSHOT-2026-12-01.2",
   "status": "MANUAL-DEMO-CANDIDATE",
   "temporary": true,
   "createdDate": "2026-12-01",
@@ -361,8 +361,8 @@
     },
     {
       "path": "pixel-art-studio.html",
-      "gitBlobSha": "214f9aeed059619865d71086e59d6ab4fd96bed7",
-      "bytes": 28187,
+      "gitBlobSha": "c14c11fe6c3ea94dbff8dc8fc51fbd154df84013",
+      "bytes": 28093,
       "verify": true
     },
     {
