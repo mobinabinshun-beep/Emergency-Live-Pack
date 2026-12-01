@@ -22,7 +22,8 @@
 
 ## داده‌ها و محدودیت‌ها
 - ماژول‌ها، HTML، CSS و دارایی‌های موجود از همین Emergency-Live-Pack سرو می‌شوند.
-- Wallet/Save فعلی browser-local و مبتنی بر localStorage است؛ سرور مرکزی، حساب مشترک یا cross-device sync وجود ندارد.
+- کلیدهای Save/Wallet/Health/Launcher/Exchange و cache آفلاین در Emergency با پیشوندهای `nu-emergency-*` و `nu.emergency.*` جدا شده‌اند؛ چون Main و Emergency در GitHub Pages origin مشترک دارند.
+- داده همچنان browser-local و مبتنی بر localStorage است؛ سرور مرکزی، حساب مشترک یا cross-device sync وجود ندارد.
 - نبود asset اختیاری در manifest ثبت می‌شود و fallback رندرر فعال می‌ماند.
 - صفحهٔ آنلاین، deployment یا human QA فقط پس از مشاهدهٔ شواهد واقعی PASS محسوب می‌شوند.
 
