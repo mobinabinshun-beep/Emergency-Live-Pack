@@ -409,7 +409,9 @@
     "humanAcceptance": "PENDING"
   },
   "deployment": {
-    "pages": "NOT-YET-VERIFIED",
-    "url": "https://mobinabinshun-beep.github.io/Emergency-Live-Pack/emergency-demo.html"
+    "pages": "BLOCKED-OWNER-PAGES-ENABLEMENT",
+    "url": "https://mobinabinshun-beep.github.io/Emergency-Live-Pack/emergency-demo.html",
+    "blocker": "GitHub Actions Pages token cannot create a Pages site in this repository; owner must enable Pages / Actions deployment in repository settings, then manually run the workflow.",
+    "failedRunId": 46608237381
   }
 }
