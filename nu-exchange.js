@@ -1,8 +1,8 @@
 (function(){
 "use strict";
-const $=id=>document.getElementById(id),CACHE_KEY="nu_exchange_cache_v3",MAX_CHART_STEPS=24,MAX_TEXT_HISTORY=5;
+const $=id=>document.getElementById(id),CACHE_KEY="nu_emergency_exchange_cache_v3",MAX_CHART_STEPS=24,MAX_TEXT_HISTORY=5;
 let selected="xp",marketSelected="xp",replayMode="24s",replayStart=Date.now(),replayTimer=0,lastAuditSignature="",auditPulseTimer=0,syncingProtocols=false;
-const PREF_KEY="nu_exchange_chart_preferences_v1";
+const PREF_KEY="nu_emergency_exchange_chart_preferences_v1";
 let chartPrefs={zoom:24,grid:true,wicks:true,volume:true,average:true,tolerance:true,bands:true,averagePeriod:5,theme:"night",palette:"aurora"};
 const guard=NUExchangeGuard.create(window.localStorage),maintenance=NUExchangeLock.create(window.localStorage);
 const drawing=window.NUExchangeVisuals?window.NUExchangeVisuals.create({canvas:$("market-chart"),toolbar:$("chart-drawing-tools"),storage:window.localStorage}):null;
