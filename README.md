@@ -16,7 +16,7 @@ The optional `assets/nu-celestial-city.png` binary was not copied in this bootst
 
 ## Manual deployment
 
-Use Actions → **Deploy Emergency Live-Pack Pages** → Run workflow. This workflow only publishes this repository's current contents to its own GitHub Pages site; it does not run CI, alter Main Live-Pack, or merge/promote anything.
+GitHub Pages is not enabled yet. The first deployment attempt failed because the GitHub App cannot create a Pages site. The owner must open Settings → Pages and set Build and deployment → Source to **GitHub Actions**. Then use Actions → **Deploy Emergency Live-Pack Pages** → Run workflow. This workflow only publishes this repository's current contents to its own Pages site; it does not run CI tests, alter Main Live-Pack, or merge/promote anything.
 
 ## Temporary lifecycle
 
