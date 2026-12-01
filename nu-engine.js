@@ -1,7 +1,7 @@
 /* N.U Adaptive Runtime v0.1 — conservative browser capability sampler. No stress testing. */
 (function(global){
 "use strict";
-const STORAGE_KEY="nu-world-save-v1";
+const STORAGE_KEY="nu-emergency-world-save-v1";
 const defaults={xp:0,level:1,mana:0,xCredits:0,nCredits:0,upgrade:0};
 function safeLoad(){try{return Object.assign({},defaults,JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}"));}catch(_){return {...defaults};}}
 function safeSave(data){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));return true;}catch(_){return false;}}
