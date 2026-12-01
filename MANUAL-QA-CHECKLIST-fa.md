@@ -7,7 +7,7 @@ Entry: `emergency-demo.html`
 - [ ] صفحه از URL مستقل Emergency باز می‌شود.
 - [ ] نسخه و Main source commit نمایش داده می‌شود.
 - [ ] health probe برابر status=ok است.
-- [ ] همهٔ فایل‌های tracked با Git blob SHA-1 تأیید می‌شوند.
+- [ ] 61 فایل runtime با Git blob SHA-1 و byte-size تأیید می‌شوند؛ `.nojekyll` metadata از payload check مستثناست.
 - [ ] در صورت hash mismatch یا HTTP error بازی بارگذاری نمی‌شود.
 - [ ] هشدار asset اختیاریِ حذف‌شده نمایش داده می‌شود و fallback رندرر کار می‌کند.
 
