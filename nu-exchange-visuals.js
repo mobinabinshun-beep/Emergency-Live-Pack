@@ -8,7 +8,7 @@
  if(root)root.NUExchangeVisuals=api;
 })(typeof window!=="undefined"?window:globalThis,function(){
  "use strict";
- const STORAGE_KEY="nu_exchange_chart_annotations_v1";
+ const STORAGE_KEY="nu_emergency_exchange_chart_annotations_v1";
  const TOOLS=new Set(["cursor","trend","horizontal","vertical","zone"]);
  const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
  function ambientPulse(steps,phase,index){
