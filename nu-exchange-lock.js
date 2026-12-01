@@ -5,7 +5,7 @@
  if(root)root.NUExchangeLock=api;
 })(typeof window!=="undefined"?window:globalThis,function(){
  "use strict";
- const KEY="nu_exchange_transfer_locked_v1",PHRASE="UNLOCK N.U EXCHANGE";
+ const KEY="nu_emergency_exchange_transfer_locked_v1",PHRASE="UNLOCK N.U EXCHANGE";
  function create(storage){
   let armedAt=0;
   function isLocked(){try{return !storage||storage.getItem(KEY)!=="unlocked";}catch(_){return true;}}
