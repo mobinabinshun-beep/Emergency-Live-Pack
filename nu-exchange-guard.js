@@ -5,7 +5,7 @@
  if(root)root.NUExchangeGuard=api;
 })(typeof window!=="undefined"?window:globalThis,function(){
  "use strict";
- const LIMIT=10,COOLDOWN_MS=120000,KEY="nu_exchange_cooldown_until_v1";
+ const LIMIT=10,COOLDOWN_MS=120000,KEY="nu_emergency_exchange_cooldown_until_v1";
  function create(options){
   const storage=options&&options.storage||null,now=options&&options.now||(()=>Date.now());
   let successes=0;
