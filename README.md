@@ -6,7 +6,7 @@
 - Emergency Live-Pack: https://github.com/mobinabinshun-beep/Emergency-Live-Pack
 - Local preview entry: `http://localhost:8000/emergency-demo.html` after starting a local static server.
 - Source snapshot: `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43` from `mobinabinshun-beep/Live-Pack`
-- State: manual browser demo candidate; Pages deployment and human QA must be verified separately.
+- State: temporary L2 candidate; Emergency Pages incident open; manual browser QA and human acceptance pending.
 
 The Emergency demo reads `emergency-pack-manifest.json`, probes `health.txt`, verifies tracked runtime files by Git blob SHA-1, and only then loads `index.html` in an iframe from this same origin. The game runtime and its data files are therefore served from this Emergency-Live-Pack snapshot, not fetched live from Main Live-Pack.
 
@@ -14,9 +14,11 @@ The game save, Wallet, health history, launcher preferences, Exchange preference
 
 The optional `assets/nu-celestial-city.png` binary was not copied in this bootstrap because the available GitHub file connector did not return binary bytes. The runtime has a procedural-renderer fallback; this omission is explicitly listed in the manifest and surfaced by the demo page.
 
-## Manual deployment
+## Deployment status — owner action required
 
-GitHub Pages is not enabled yet. The first deployment attempt failed because the GitHub App cannot create a Pages site. The owner must open Settings → Pages and set Build and deployment → Source to **GitHub Actions**. Then use Actions → **Deploy Emergency Live-Pack Pages** → Run workflow. This workflow only publishes this repository's current contents to its own Pages site; it does not run CI tests, alter Main Live-Pack, or merge/promote anything.
+Line 2 is not authorized to publish this candidate. An old `push: main` workflow remained active and candidate commits unintentionally triggered Emergency Pages runs. Runs `46938871897`, `46939078577` and `46939758709` completed successfully; run `46939078577` records a successful Deploy step. This was not an owner-approved release and is not QA or product acceptance.
+
+The workflow has been replaced by a no-op safety guard with no Pages permission. One older run, `46939532688`, was still pending at the time of the incident report and could not be cancelled through the available repository connection. The owner/admin must cancel that run in Actions and disable this candidate repository's Pages site in Settings → Pages. Until then, `EMERGENCY-PAGES-INCIDENT-OPEN` remains.
 
 ## Temporary lifecycle
 
