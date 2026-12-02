@@ -1,7 +1,7 @@
 # چک‌لیست تست دستی Emergency Live-Pack
 
-Build identity: `EMERGENCY-SNAPSHOT-2026-12-01.1`
-Entry: `emergency-demo.html`
+Build identity: `EMERGENCY-SNAPSHOT-2026-12-02.1`
+Local preview entry: `http://localhost:8000/emergency-demo.html`
 
 ## A. بارگذاری پک
 - [ ] صفحه از URL مستقل Emergency باز می‌شود.
@@ -34,3 +34,18 @@ Entry: `emergency-demo.html`
 - [ ] لمس و صفحه‌کلید جداگانه بررسی شوند.
 
 نتیجهٔ انسانی تا زمان ثبت گزارش tester برابر PENDING است. هیچ‌یک از checkboxها به‌صورت خودکار PASS نمی‌شوند.
+
+
+## E. Generation 1 Random Games — Line-2 candidate checks
+- [ ] Random Games card is visible in Generation 1 Library.
+- [ ] Pixel F1 Overtake starts, lane changes work, score increases on overtakes, collision ends the run.
+- [ ] Pixel Tank Battle starts, movement and firing work, targets can be cleared.
+- [ ] Pixel Blocks starts, pieces move/rotate/drop, completed rows clear and score increases.
+- [ ] Pixel Pong starts, player paddle moves, ball rebounds, CPU score/loss is handled.
+- [ ] Random Game selects one of the four mini-games.
+- [ ] Pause/resume, restart and exit work for each mode.
+- [ ] Keyboard and touch controls are usable.
+- [ ] Best scores persist only under `nu-emergency-random-games-v1`; no shared Wallet/Save key is written.
+- [ ] No console errors, missing resources or unexpected network calls.
+
+These are manual checks, not auto-PASS. Record browser, viewport, exact candidate commit and evidence. Keep human acceptance PENDING until an actual tester report is recorded.
