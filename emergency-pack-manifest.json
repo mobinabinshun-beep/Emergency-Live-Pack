@@ -418,10 +418,32 @@
     "humanAcceptance": "PENDING"
   },
   "deployment": {
-    "pages": "BLOCKED-OWNER-PAGES-ENABLEMENT",
+    "pages": "UNAUTHORIZED-DEPLOYMENT-INCIDENT-OPEN",
     "url": "https://mobinabinshun-beep.github.io/Emergency-Live-Pack/emergency-demo.html",
-    "blocker": "GitHub Actions Pages token cannot create a Pages site in this repository; owner must enable Pages / Actions deployment in repository settings, then manually run the workflow.",
-    "failedRunId": 46608237381
+    "blocker": "Owner/admin action required: cancel pending Actions run 46939532688 and disable this candidate repository's Pages site in Settings. The old push-triggered workflow has been replaced with a no-op guard; successful old runs 46938871897, 46939078577 and 46939758709 were not owner-approved releases.",
+    "failedRunId": 46608237381,
+    "incidentRuns": [
+      {
+        "runId": 46938871897,
+        "headCommit": "338089cb3e57cd08c23a356dd872d83614301a4a",
+        "conclusion": "success"
+      },
+      {
+        "runId": 46939078577,
+        "headCommit": "7a3dc5d7ee30ec5c0b620b07435fafc35725f34d",
+        "conclusion": "success"
+      },
+      {
+        "runId": 46939758709,
+        "headCommit": "d909b304473568aef9bb9f725bba52dc8da88672",
+        "conclusion": "success"
+      },
+      {
+        "runId": 46939532688,
+        "headCommit": "edc28fd58e914e2a59da875e355dadf9f5bf8d8e",
+        "conclusion": "pending"
+      }
+    ]
   },
   "emergencyOnlyChanges": [
     "nu-engine.js",
