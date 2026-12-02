@@ -21,3 +21,7 @@ GitHub Pages is not enabled yet. The first deployment attempt failed because the
 ## Temporary lifecycle
 
 Line 2 maintains this pack manually so emergency browser testing can continue. Line 3 automation is responsible for a gated merge/promotion into Main Live-Pack at the earliest safe opportunity. Until that occurs, keep the two repositories separate and record the exact source and destination commits.
+
+## Canonical product identity
+
+The official native product name is **N.U-G.S (Andreas)**. This repository follows the binding [Product Naming Authority](./PRODUCT-NAMING-AUTHORITY.md).
