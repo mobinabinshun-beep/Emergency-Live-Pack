@@ -37,7 +37,7 @@ Local preview entry: `http://localhost:8000/emergency-demo.html`
 
 
 ## E. Generation 1 Random Games — Line-2 candidate checks
-- [ ] Random Games card is visible in Generation 1 Library.
+- [ ] Random Game card is visible in Generation 1 Library and opens the MiniGame chooser.
 - [ ] Pixel F1 Overtake starts, lane changes work, score increases on overtakes, collision ends the run.
 - [ ] Pixel Tank Battle starts, movement and firing work, targets can be cleared.
 - [ ] Pixel Blocks starts, pieces move/rotate/drop, completed rows clear and score increases.
