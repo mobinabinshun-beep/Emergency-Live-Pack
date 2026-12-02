@@ -1,37 +1,18 @@
-name: Deploy Emergency Live-Pack Pages
+name: Emergency Pages deployment disabled by owner scope clarification
 
+# Line 2 must never publish this candidate workspace. The sole live Pages
+# destination remains mobinabinshun-beep/Live-Pack. This no-op workflow is
+# retained only so an accidental manual dispatch cannot publish the candidate.
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: emergency-live-pack-pages
-  cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  blocked:
+    if: false
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Emergency Live-Pack
-        uses: actions/checkout@v4
-      - name: Configure this repository's Pages site
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Upload Emergency Live-Pack
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-      - name: Deploy Emergency Live-Pack
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: No deployment
+        run: echo "Emergency candidate deployment is disabled; use local preview only."
