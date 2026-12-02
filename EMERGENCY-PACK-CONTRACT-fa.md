@@ -46,3 +46,20 @@
 - وضعیت manualBrowserQa و humanAcceptance تا ثبت شواهد واقعی همچنان PENDING است.
 
 این اصلاحیه با دستور مستقیم مالک در 2026-12-02 ثبت شده و بخش‌های ناسازگار قرارداد اولیه را از این تاریخ supersede می‌کند.
+
+
+## ثبت رخداد انتشار ناخواسته — 2026-12-02
+
+پس از ثبت commitهای خط دو مشخص شد workflow قدیمی `push: main` هنوز فعال بوده و commitها به‌صورت خودکار اجرای Pages را آغاز کرده‌اند؛ این با اصلاحیهٔ مالک (Emergency فقط candidate، بدون deployment) مغایر است.
+
+- Repository metadata در 2026-12-02 مقدار `has_pages=true` را نشان داد.
+- اجرای `46938871897` روی commit `338089cb3e57cd08c23a356dd872d83614301a4a`: SUCCESS.
+- اجرای `46939078577` روی commit `7a3dc5d7ee30ec5c0b620b07435fafc35725f34d`: SUCCESS؛ گام `Deploy Emergency Live-Pack` نیز SUCCESS ثبت شد.
+- اجرای `46939758709` روی commit `d909b304473568aef9bb9f725bba52dc8da88672`: SUCCESS.
+- اجراهای `46939197879`, `46939343293`, `46939370741`, `46939412805` لغو شدند.
+- اجرای قدیمی `46939532688` با head `edc28fd58e914e2a59da875e355dadf9f5bf8d8e` در زمان ثبت این گزارش هنوز PENDING بود و از دسترسی فعلی امکان لغو مستقیم آن فراهم نبود.
+- workflow مخزن به یک no-op safety guard بدون مجوز Pages تبدیل شد؛ commit آخر guard: `6585963d8fc06c8d6aab7de447f4e0ec3b951fa8`. این اصلاح از اجرای آیندهٔ deployment جلوگیری می‌کند، اما deploymentهای تکمیل‌شده را پس نمی‌گیرد و به‌تنهایی Pages site را خاموش نمی‌کند.
+
+**اقدام لازم مالک/مدیر مخزن:** از Actions، اجرای pending `46939532688` را لغو کنید؛ از Settings → Pages، Pages این مخزن کاندید را غیرفعال کنید یا منبع انتشار آن را حذف کنید. تا انجام این اقدام، وضعیت `EMERGENCY-PAGES-INCIDENT-OPEN` باقی می‌ماند. این رخداد فقط به Emergency مربوط است؛ هیچ deployment یا تغییری در Main Live-Pack از این عملیات انجام نشده است.
+
+این رخداد به‌عنوان خطای trigger/workflow ثبت می‌شود، نه مجوز انتشار یا پذیرش محصول. Human QA و owner acceptance همچنان PENDING هستند.
