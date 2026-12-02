@@ -1,10 +1,10 @@
 # N.U Emergency Live-Pack
 
-**Temporary, separate browser QA pack.** This repository is intentionally distinct from the Main Live-Pack and is not a second production source of truth.
+**Temporary Line-2 candidate workspace.** This repository is not a live pack, not a second deployment, and not a parallel production source of truth.
 
 - Main Live-Pack: https://github.com/mobinabinshun-beep/Live-Pack
 - Emergency Live-Pack: https://github.com/mobinabinshun-beep/Emergency-Live-Pack
-- Browser entry: https://mobinabinshun-beep.github.io/Emergency-Live-Pack/emergency-demo.html
+- Local preview entry: `http://localhost:8000/emergency-demo.html` after starting a local static server.
 - Source snapshot: `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43` from `mobinabinshun-beep/Live-Pack`
 - State: manual browser demo candidate; Pages deployment and human QA must be verified separately.
 
@@ -25,3 +25,8 @@ Line 2 maintains this pack manually so emergency browser testing can continue. L
 ## Canonical product identity
 
 The official native product name is **N.U-G.S (Andreas)**. This repository follows the binding [Product Naming Authority](./PRODUCT-NAMING-AUTHORITY.md).
+
+
+## Owner clarification — 2026-12-02
+
+Emergency is only the temporary Line-2 candidate workspace. `Live-Pack` remains the single live pack and sole Pages destination. No parallel live pack or public deployment is authorized. Line 3 owns the later audit and any promotion into the single Main slot.
