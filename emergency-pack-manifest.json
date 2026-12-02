@@ -1,7 +1,7 @@
 {
   "schema": "NUGS-EMERGENCY-PACK/1",
   "packId": "NUGS-EMERGENCY-LIVE-PACK",
-  "packVersion": "EMERGENCY-SNAPSHOT-2026-12-01.2",
+  "packVersion": "EMERGENCY-SNAPSHOT-2026-12-02.1",
   "status": "MANUAL-DEMO-CANDIDATE",
   "temporary": true,
   "createdDate": "2026-12-01",
@@ -9,7 +9,7 @@
   "mainLivePackRepository": "mobinabinshun-beep/Live-Pack",
   "sourceRuntimeRef": "main",
   "sourceRuntimeCommit": "fef2eccca1cb0cb39b1e8a26040326f5b3f17f43",
-  "sourceFileCount": 62,
+  "sourceFileCount": 63,
   "files": [
     {
       "path": ".nojekyll",
@@ -211,8 +211,8 @@
     },
     {
       "path": "nu-games.js",
-      "gitBlobSha": "174258e1a6e50e58d24d13670fbbfdc733ad3fd8",
-      "bytes": 62077,
+      "gitBlobSha": "8fe0fa5f2dfce5f2862d8aa463059d5c9a65b954",
+      "bytes": 62439,
       "verify": true
     },
     {
@@ -366,6 +366,12 @@
       "verify": true
     },
     {
+      "path": "random-games.html",
+      "gitBlobSha": "18b87def99b53e8b7bf2d52400d01665703f176d",
+      "bytes": 13160,
+      "verify": true
+    },
+    {
       "path": "sim-pixel-demo.html",
       "gitBlobSha": "113fec09d407efc904276dcb687943f56a4db680",
       "bytes": 12533,
@@ -430,5 +436,6 @@
     "nu-games.js",
     "nu-exchange-sw.js"
   ],
-  "integrityCheckedFileCount": 61
+  "integrityCheckedFileCount": 61,
+  "updatedDate": "2026-12-02"
 }
