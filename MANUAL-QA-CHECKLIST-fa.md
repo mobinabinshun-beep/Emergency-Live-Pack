@@ -4,10 +4,10 @@ Build identity: `EMERGENCY-SNAPSHOT-2026-12-02.1`
 Local preview entry: `http://localhost:8000/emergency-demo.html`
 
 ## A. بارگذاری پک
-- [ ] صفحه از URL مستقل Emergency باز می‌شود.
+- [ ] صفحه از پیش‌نمایش محلی Emergency باز می‌شود.
 - [ ] نسخه و Main source commit نمایش داده می‌شود.
 - [ ] health probe برابر status=ok است.
-- [ ] 61 فایل runtime با Git blob SHA-1 و byte-size تأیید می‌شوند؛ `.nojekyll` metadata از payload check مستثناست.
+- [ ] 62 فایل runtime با Git blob SHA-1 و byte-size تأیید می‌شوند؛ `.nojekyll` metadata از payload check مستثناست.
 - [ ] در صورت hash mismatch یا HTTP error بازی بارگذاری نمی‌شود.
 - [ ] هشدار asset اختیاریِ حذف‌شده نمایش داده می‌شود و fallback رندرر کار می‌کند.
 
