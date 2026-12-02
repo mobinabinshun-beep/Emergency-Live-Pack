@@ -32,4 +32,4 @@ The official native product name is **N.U-G.S (Andreas)**. This repository follo
 Emergency is only the temporary Line-2 candidate workspace. `Live-Pack` remains the single live pack and sole Pages destination. No parallel live pack or public deployment is authorized. Line 3 owns the later audit and any promotion into the single Main slot.
 
 
-The repository workflow is a no-op safety guard. Pushes to this candidate workspace must not create Pages deployments; the workflow reuses the former deployment concurrency group to cancel stale queued deployment attempts.
+The repository workflow is a no-op safety guard. Pushes to this candidate workspace must not create Pages deployments; the workflow reuses the former deployment concurrency group to supersede stale queued deployment attempts.
