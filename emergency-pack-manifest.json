@@ -420,7 +420,7 @@
   "deployment": {
     "pages": "UNAUTHORIZED-DEPLOYMENT-INCIDENT-OPEN",
     "url": "https://mobinabinshun-beep.github.io/Emergency-Live-Pack/emergency-demo.html",
-    "blocker": "Owner/admin action required: cancel pending Actions run 46939532688 and disable this candidate repository's Pages site in Settings. The old push-triggered workflow has been replaced with a no-op guard; successful old runs 46938871897, 46939078577 and 46939758709 were not owner-approved releases.",
+    "blocker": "Owner/admin action required: disable this candidate repository's Pages site in Settings. Pending old run 46939532688 has been CANCELLED by the no-op guard. The old push-triggered workflow's successful deployments remain historical and were not owner-approved releases.",
     "failedRunId": 46608237381,
     "incidentRuns": [
       {
@@ -441,7 +441,21 @@
       {
         "runId": 46939532688,
         "headCommit": "edc28fd58e914e2a59da875e355dadf9f5bf8d8e",
-        "conclusion": "pending"
+        "conclusion": "cancelled"
+      }
+    ],
+    "guardRuns": [
+      {
+        "runId": 46940038692,
+        "conclusion": "success"
+      },
+      {
+        "runId": 46940293586,
+        "conclusion": "success"
+      },
+      {
+        "runId": 46940404391,
+        "conclusion": "success"
       }
     ]
   },
