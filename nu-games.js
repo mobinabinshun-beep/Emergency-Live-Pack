@@ -549,12 +549,10 @@ function closeShop(){ $("shop-view").classList.remove("active");$("home-view").c
 
 function renderLibrary(){
  const painting='<article class="glass game-card"><span class="tag ready">GEN 1 · CREATIVE</span><h3>Painting</h3><p>Pixel Art &amp; Vector Studio for local drawing, image editing and vector artwork.</p><div class="card-actions"><span class="tag">ART</span><a class="text-btn" href="./pixel-art-studio.html">Open Painting →</a></div></article>';
- const random='<article class="glass game-card"><span class="tag ready">GEN 1 · RANDOM</span><h3>Random Game</h3><p>Launch one of the three core games, selected randomly.</p><div class="card-actions"><span class="tag">RANDOM</span><button class="text-btn" data-random-game>Play Random →</button></div></article>';
- const classics='<article class="glass game-card"><span class="tag ready">GEN 1 · RANDOM GAMES</span><h3>Classic MiniGames</h3><p>Four independent pixel mini-games: F1, Tank Battle, Blocks and Pong.</p><div class="card-actions"><span class="tag">MINIGAME</span><a class="text-btn" href="./random-games.html">Open Random Games →</a></div></article>';
+ const random='<article class="glass game-card"><span class="tag ready">GEN 1 · RANDOM</span><h3>Random Game</h3><p>Launch a Generation 1 MiniGame, selected randomly.</p><div class="card-actions"><span class="tag">MINIGAME</span><a class="text-btn" href="./random-games.html">Play Random →</a></div></article>';
  const core=games.map(g=>'<article class="glass game-card"><span class="tag ready">GEN 1 · PLAYABLE</span><h3>'+g.name+'</h3><p>'+g.desc+'</p><div class="card-actions"><span class="tag">'+g.id.toUpperCase()+'</span><button class="text-btn" data-game="'+g.id+'">Launch →</button></div></article>').join("");
- $("game-library").innerHTML=painting+random+classics+core;
+ $("game-library").innerHTML=painting+random+core;
  $("game-library").querySelectorAll("[data-game]").forEach(b=>b.addEventListener("click",()=>chooseGame(b.dataset.game)));
- $("game-library").querySelectorAll("[data-random-game]").forEach(b=>b.addEventListener("click",()=>chooseGame()));
 }
 $("back-home").addEventListener("click",showHome);
 // Gateway pause ownership is centralized in NUGatewayPause; no parallel pause state exists.
@@ -583,7 +581,7 @@ menuRoot.addEventListener("keydown",event=>{
 $("menu-open").addEventListener("click",openMenu);$("menu-close").addEventListener("click",()=>closeMenu(true));$("menu").addEventListener("click",event=>{if(event.target===$("menu"))closeMenu(true);});
 function focusActiveViewHeading(){const heading=document.querySelector(".view.active .view-head h2");if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}}
 $("menu-store").addEventListener("click",()=>{closeMenu(false,false);showShop();focusActiveViewHeading();});
-$("menu-random").addEventListener("click",()=>{closeMenu(false,false);chooseGame();focusActiveViewHeading();});
+$("menu-random").addEventListener("click",()=>{closeMenu(false,false);window.location.href="./random-games.html";});
 $("menu-bubble").addEventListener("click",()=>{closeMenu(false,false);chooseGame("bubble");focusActiveViewHeading();});
 $("menu-mana").addEventListener("click",()=>{closeMenu(false,false);chooseGame("mana");focusActiveViewHeading();});
 $("menu-chaos").addEventListener("click",()=>{closeMenu(false,false);chooseGame("chaos");focusActiveViewHeading();});$("shop-back").addEventListener("click",closeShop);$("arcane-shield-charge").addEventListener("click",chargeArcaneShieldInGame);$("quest-open-store").addEventListener("click",()=>{localStorage.setItem("nu-emergency-shop-guide-seen","1");$("shop-quest").classList.add("hidden");$("shop-empty").classList.remove("hidden");renderShop();});
