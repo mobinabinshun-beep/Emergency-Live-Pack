@@ -20,7 +20,7 @@ GitHub Pages is not enabled yet. The first deployment attempt failed because the
 
 ## Temporary lifecycle
 
-Line 2 maintains this pack manually so emergency browser testing can continue. Line 3 automation is responsible for a gated merge/promotion into Main Live-Pack at the earliest safe opportunity. Until that occurs, keep the two repositories separate and record the exact source and destination commits.
+Line 2 maintains this repository only as a temporary candidate workspace and performs local/manual checks. Line 3 audits provenance, dependencies, security and quality before deciding whether to promote accepted changes into the single Main Live-Pack slot. No second live pack or public deployment is created.
 
 ## Canonical product identity
 
