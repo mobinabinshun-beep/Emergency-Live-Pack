@@ -18,7 +18,7 @@
 - `.github/workflows/emergency-machine-qa.yml`: اجرای خودکار در Pull Request، push به main و اجرای دستی.
 - گزارش‌های `artifacts/emergency-machine-qa.json` و `artifacts/emergency-machine-qa.md`: artifact با نگهداری محدود ۱۴ روز.
 
-آزمون مرورگر با static server محلی و Chromium اجرا می‌شود؛ wrapper اضطراری باید manifest و فایل‌های runtime را بررسی کند، سپس library نمایش داده شود، حداقل یک Game باز شود و بازگشت به Library کار کند. دو viewport دسکتاپ و موبایل بررسی می‌شوند. داده بازیکن در context موقت مرورگر است و به GitHub ارسال نمی‌شود.
+آزمون مرورگر با static server محلی و Chromium اجرا می‌شود؛ wrapper اضطراری باید manifest و فایل‌های runtime را بررسی کند، سپس library نمایش داده شود، حداقل یک Game با فعال‌سازی دسترس‌پذیر صفحه‌کلید باز شود و بازگشت به Library کار کند. دو viewport دسکتاپ و موبایل بررسی می‌شوند. داده بازیکن در context موقت مرورگر است و به GitHub ارسال نمی‌شود.
 
 ## 3. خروجی و تفسیر
 
