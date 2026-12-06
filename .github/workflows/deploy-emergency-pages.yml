@@ -6,6 +6,14 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    paths:
+      - "emergency-demo.html"
+      - "emergency-pack-manifest.json"
+      - "nu-emergency-cleanup.js"
+      - "nu-player-ui.js"
+      - "tests/**"
+      - ".github/workflows/deploy-emergency-pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -21,5 +29,13 @@ jobs:
   blocked:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check Emergency cleanup module syntax
+        run: node --check nu-emergency-cleanup.js
+      - name: Run Emergency isolation and manifest tests
+        run: node --test tests/*.test.js
       - name: No deployment
-        run: echo "Emergency candidate deployment is disabled; use local preview only."
+        run: echo "Emergency candidate deployment is disabled; this workflow validates only and never publishes Pages."
