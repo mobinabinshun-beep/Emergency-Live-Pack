@@ -32,7 +32,7 @@ test("Emergency wrapper uses isolated runtime directory and verified cleanup",()
   assert.match(wrapper,/frame\.src=RUNTIME\+"index\.html/);
   assert.match(wrapper,/nu-return-main/);
   assert.match(wrapper,/emergency-cleanup=pending/);
-  assert.match(wrapper,/emergencyOnlyChanges/);
+  assert.match(wrapper,/emergencyOnlyChanges/);\n  assert.match(wrapper,/qaChecklist/);\n  assert.match(wrapper,/qa-progress/);
   assert.match(wrapper,/stage-record\.json/);
   assert.match(wrapper,/record\.manifestGitBlobSha/);
   assert.match(wrapper,/safePath/);
@@ -45,6 +45,13 @@ test("Emergency wrapper inline JavaScript parses",()=>{
   const end=wrapper.indexOf("</script>",start);
   assert.ok(start>=0&&end>start);
   assert.doesNotThrow(()=>new vm.Script(wrapper.slice(start+8,end)));
+});
+
+test("Manifest carries the required manual QA coverage",()=>{
+  assert.ok(Array.isArray(manifest.qaChecklist));
+  assert.ok(manifest.qaChecklist.length>=10);
+  const labels=manifest.qaChecklist.map(item=>item.label).join(" ");
+  for(const term of ["اقتصاد","Mana","Ki","Attack","Arcane Shield","Gateway","Sim Pixel","کیف پول","Exchange","کازینو","موبایل"])assert.ok(labels.includes(term),term);
 });
 
 test("Emergency wallet UI listens to Emergency save keys only",()=>{
