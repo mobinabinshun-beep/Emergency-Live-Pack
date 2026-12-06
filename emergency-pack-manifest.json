@@ -529,5 +529,62 @@
     "broadcastChannels": [],
     "serviceWorkerScript": "./runtime/nu-exchange-sw.js",
     "executionLifetime": "Full navigation unload stops document timers and animation frames; Emergency service worker is explicitly unregistered on return."
-  }
+  },
+  "qaChecklist": [
+    {
+      "id": "economy",
+      "label": "اقتصاد بازی، حباب‌ها و تغییرات قیمت",
+      "status": "PENDING"
+    },
+    {
+      "id": "mana-ki-attack",
+      "label": "Mana، Ki و Attack",
+      "status": "PENDING"
+    },
+    {
+      "id": "health-shield",
+      "label": "Health Bar و Arcane Shield",
+      "status": "PENDING"
+    },
+    {
+      "id": "graphics-background",
+      "label": "گرافیک، پس‌زمینه، انیمیشن و افکت‌ها",
+      "status": "PENDING"
+    },
+    {
+      "id": "capacity-load",
+      "label": "ظرفیت‌ها، بارها و محدودیت‌ها",
+      "status": "PENDING"
+    },
+    {
+      "id": "gateway",
+      "label": "Gateway داخل بازی و مسیرهای ورود/خروج",
+      "status": "PENDING"
+    },
+    {
+      "id": "sim-pixel-drawing",
+      "label": "Sim Pixel، نقاشی و ابزارهای استودیو",
+      "status": "PENDING"
+    },
+    {
+      "id": "wallet-exchange",
+      "label": "خرید، کردیت، کوین، کیف پول و Exchange",
+      "status": "PENDING"
+    },
+    {
+      "id": "casino-games",
+      "label": "کازینو و بازی‌های دیگر",
+      "status": "PENDING"
+    },
+    {
+      "id": "storage-isolation",
+      "label": "جدایی ذخیره‌های Emergency و حفظ کامل Main",
+      "status": "PENDING"
+    },
+    {
+      "id": "desktop-mobile",
+      "label": "آزمون مرورگر دسکتاپ و موبایل",
+      "status": "PENDING"
+    }
+  ]
 }
