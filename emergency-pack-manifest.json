@@ -9,7 +9,7 @@
   "mainLivePackRepository": "mobinabinshun-beep/Live-Pack",
   "sourceRuntimeRef": "main",
   "sourceRuntimeCommit": "fef2eccca1cb0cb39b1e8a26040326f5b3f17f43",
-  "sourceFileCount": 63,
+  "sourceFileCount": 64,
   "files": [
     {
       "path": ".nojekyll",
@@ -135,6 +135,12 @@
       "path": "nu-dynamic-layers.js",
       "gitBlobSha": "159770a616085bf6d38066893719710a3a0450ed",
       "bytes": 4477,
+      "verify": true
+    },
+    {
+      "path": "nu-emergency-cleanup.js",
+      "gitBlobSha": "1bcb6eeffb89fc6d2b793048c83d08f8862a8627",
+      "bytes": 3238,
       "verify": true
     },
     {
@@ -313,8 +319,8 @@
     },
     {
       "path": "nu-player-ui.js",
-      "gitBlobSha": "73126c93387d416c3799fccc54b3ea810b38753b",
-      "bytes": 33458,
+      "gitBlobSha": "36f856dc7ab8c53698a50bbbc65e41cd847e02f4",
+      "bytes": 33478,
       "verify": true
     },
     {
@@ -399,13 +405,13 @@
     }
   ],
   "dataModel": {
-    "delivery": "same-origin static files served by Emergency-Live-Pack",
+    "delivery": "Canonical /emergency/ staging is planned; standalone Emergency Pages remains unauthorized and must stay disabled before promotion.",
     "saveProvider": "browser localStorage",
     "serverAuthoritativeWallet": false,
     "crossDeviceSync": false,
-    "storageNamespace": "Emergency-only keys: nu-emergency-* and nu.emergency.*",
+    "storageNamespace": "localStorage/sessionStorage: nu-emergency-*; nu.emergency.*; nu_emergency_*; CacheStorage: nu-emergency-exchange-offline-*; service-worker scope: /emergency/runtime/.",
     "serviceWorkerCachePrefix": "nu-emergency-exchange-offline-*",
-    "mainOriginIsolation": "Emergency Save/Wallet/preferences/cache keys are namespaced because Main and Emergency GitHub Pages project sites share the same origin."
+    "mainOriginIsolation": "Canonical staging shares the Main origin. Emergency storage keys, cache names and service-worker scope are strictly namespaced; Main keys and root service workers are excluded from cleanup."
   },
   "promotion": {
     "target": "mobinabinshun-beep/Live-Pack",
@@ -470,8 +476,35 @@
     "nu-exchange-lock.js",
     "nu-exchange-visuals.js",
     "nu-games.js",
-    "nu-exchange-sw.js"
+    "nu-exchange-sw.js",
+    "nu-player-ui.js",
+    "nu-emergency-cleanup.js"
   ],
   "integrityCheckedFileCount": 61,
-  "updatedDate": "2026-12-02"
+  "updatedDate": "2026-12-06",
+  "storageInventory": {
+    "localStorageAndSessionStoragePrefixes": [
+      "nu-emergency-",
+      "nu.emergency.",
+      "nu_emergency_"
+    ],
+    "observedKeys": [
+      "nu-emergency-world-save-v1",
+      "nu-emergency-shop-guide-seen",
+      "nu-emergency-launcher-calibration-v1",
+      "nu-emergency-launcher-preferences-v1",
+      "nu-emergency-motion-level-v1",
+      "nu-emergency-health-records-v1",
+      "nu_emergency_exchange_cache_v3",
+      "nu_emergency_exchange_chart_preferences_v1",
+      "nu_emergency_exchange_cooldown_until_v1",
+      "nu_emergency_exchange_transfer_locked_v1",
+      "nu_emergency_exchange_chart_annotations_v1"
+    ],
+    "cacheStoragePrefixes": [
+      "nu-emergency-exchange-offline-"
+    ],
+    "serviceWorkerScopePrefix": "/emergency/",
+    "mainKeysAreExcluded": true
+  }
 }
