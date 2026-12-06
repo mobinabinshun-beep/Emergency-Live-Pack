@@ -49,3 +49,16 @@ Local preview entry: `http://localhost:8000/emergency-demo.html`
 - [ ] No console errors, missing resources or unexpected network calls.
 
 These are manual checks, not auto-PASS. Record browser, viewport, exact candidate commit and evidence. Keep human acceptance PENDING until an actual tester report is recorded.
+
+
+## E. قفل دامنهٔ جاری — 2026-12-06
+
+- [ ] تست فقط از local static preview انجام می‌شود؛ GitHub Pages یا URL عمومی Emergency استفاده نمی‌شود.
+- [ ] پیش از تست، candidate commit و packVersion دقیق در گزارش ثبت می‌شوند.
+- [ ] snapshot با Main فعلی یکی فرض نمی‌شود؛ 17 مسیر مشترک در ممیزی 2026-12-06 متفاوت بوده‌اند.
+- [ ] هیچ دادهٔ واقعی بازیکن، secret یا save شخصی وارد گزارش/مخزن نمی‌شود.
+- [ ] نتیجهٔ machine validator از نتیجهٔ browser QA و human acceptance جدا ثبت می‌شود.
+- [ ] اگر Pages در Settings هنوز فعال است، آن را blocker امنیتی/حاکمیتی ثبت کنید؛ فقط owner/admin می‌تواند خاموش کند.
+- [ ] promotion یا merge فقط از مسیر Line 3 و با تأیید مالک مجاز است.
+
+تا تکمیل موارد انسانی، وضعیت Human QA و Acceptance برابر PENDING باقی می‌ماند.
