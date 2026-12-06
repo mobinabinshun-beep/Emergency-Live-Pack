@@ -38,6 +38,8 @@ test("Emergency wrapper uses isolated runtime directory and verified cleanup",()
   assert.match(wrapper,/stage-record\.json/);
   assert.match(wrapper,/record\.manifestGitBlobSha/);
   assert.match(wrapper,/safePath/);
+  assert.match(wrapper,/pendingCleanup/);
+  assert.match(wrapper,/nu\\.emergency\\.cleanup\\.pending/);
   assert.match(wrapper,/window\.location\.assign\(MAIN_URL\)/);
 });
 
