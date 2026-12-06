@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: emergency-machine-qa-\${{ github.ref }}
+  group: emergency-machine-qa-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -37,6 +37,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Run unit tests for the QA arm
+        run: python -m unittest discover -s tests -p 'test_emergency_machine_qa.py' -v
+
       - name: Install pinned browser test dependency
         run: |
           python -m pip install --disable-pip-version-check playwright==1.56.0
@@ -53,7 +56,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: emergency-machine-qa-\${{ github.run_id }}
+          name: emergency-machine-qa-${{ github.run_id }}
           path: artifacts/emergency-machine-qa.*
           if-no-files-found: warn
           retention-days: 14
