@@ -96,6 +96,16 @@ def browser_smoke(root=ROOT):
                     page.goto(base + "/emergency-demo.html", wait_until="networkidle", timeout=45000)
                     page.locator("#game").wait_for(state="visible", timeout=30000)
                     assert page.locator("#status").inner_text() == "EMERGENCY PACK VERIFIED"
+
+                    # Exercise the actual first-visit flow: the intro overlay sits above
+                    # the game UI and must be dismissed before testing game navigation.
+                    intro = page.locator("#intro")
+                    if intro.is_visible():
+                        close_intro = page.locator("#intro-close")
+                        assert close_intro.is_visible(), "first-visit guide is visible but has no usable close control"
+                        close_intro.click()
+                        intro.wait_for(state="hidden", timeout=5000)
+
                     game = page.frame_locator("#game")
                     game.locator("#game-library .game-card").first.wait_for(state="visible", timeout=30000)
                     count = game.locator("#game-library .game-card").count()
@@ -106,7 +116,8 @@ def browser_smoke(root=ROOT):
                     game.locator("#game-view.active").wait_for(state="visible", timeout=15000)
                     game.locator("#game-canvas").wait_for(state="visible", timeout=15000)
                     back = game.locator("#back-home")
-                    back.click(force=True)
+                    back.wait_for(state="visible", timeout=5000)
+                    back.click()
                     game.locator("#home-view.active").wait_for(state="visible", timeout=15000)
                     assert not errors, "JavaScript page error"
                     results.append({"name": name, "status": "PASS", "game_cards": count,
