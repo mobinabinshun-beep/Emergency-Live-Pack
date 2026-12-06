@@ -23,3 +23,22 @@ https://github.com/mobinabinshun-beep/mobinabinshun-beep/blob/Official-public-in
 
 ## Current known Line 3 blocker
 Product Source Actions reports an invalid/unauthorized `NUGS_ARCHIVE_TOKEN` during private Archive clone. An authorized owner must rotate the credential and rerun the documented baseline and promotion workflows. This does not invalidate already-passing code regression checks, but it does mean the canonical deployment is not yet verified.
+
+
+## اصلاحیهٔ تقدم اسناد — 2026-12-06
+
+این فایل یک handoff تاریخی و pointer است. بخش‌های قدیمی آن و runbook متصل در Product Source که Emergency را پک زندهٔ دوم، مقصد Pages یا deployment مستقل معرفی می‌کنند، با الحاقیهٔ مالک در پروتکل مصوب `REL-SINGLEPACK-001` بخش 11 مورخ 2026-12-02 تعارض دارند.
+
+**تعریف فعال:** Emergency فقط candidate workspace موقت خط دو است؛ local preview مجاز، public Pages/deployment ممنوع، و Live-Pack تنها مقصد زنده است. خط سه مسئول promotion کنترل‌شده به همان اسلات یگانه است.
+
+در `Live-Pack/main/index.html` هنوز انتخابگر Emergency به URL عمومی `Emergency-Live-Pack/emergency-demo.html` اشاره می‌کند. این ناسازگاری در Main باید جداگانه و با مجوز مخزن مالک اصلاح شود؛ این شاخه Main را تغییر نمی‌دهد.
+
+وضعیت مشاهده‌شده در 2026-12-06:
+- Emergency HEAD: `ffa75152b93a20d3e87254e5326378e5dd5bad13`.
+- Live-Pack HEAD: `907ed843bdd00f9237afcc0ba74a0543f58d076c`.
+- 17 مسیر مشترک اختلاف دارند؛ snapshot فعلی برای promotion آماده نیست.
+- Emergency repository metadata: `has_pages=true`; اقدام owner/admin هنوز لازم است.
+- workflow no-op [46966377328](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/46966377328) موفق است، اما فقط guard است و deployment نیست.
+- Human QA و owner acceptance همچنان PENDING هستند.
+
+گزارش و طرح بازمهندسی: [EMERGENCY-CANDIDATE-REENGINEERING-001-fa.md](../EMERGENCY-CANDIDATE-REENGINEERING-001-fa.md).
