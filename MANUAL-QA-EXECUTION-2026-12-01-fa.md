@@ -114,3 +114,18 @@ https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/466082373
 - asset اختیاری `assets/nu-celestial-city.png` در این snapshot وجود ندارد؛ Manifest حذف آن را ثبت کرده و fallback رندرر را اعلام می‌کند.
 - این build دمو/محیط QA است، نه release محصول.
 
+
+
+## الحاقیهٔ اصلاح دامنه — 2026-12-06 (تاریخچه حفظ شده)
+
+این گزارش، وضعیت و دستورهای زمان 2026-12-01 را ثبت می‌کند و بازنویسی تاریخی نمی‌شود. پس از آن، الحاقیهٔ مالک در پروتکل `REL-SINGLEPACK-001` بخش 11 (2026-12-02) تعریف Emergency را به workspace کاندید موقت خط دو تغییر داده است.
+
+بنابراین:
+- بخش 5 این گزارش که پیشنهاد می‌کند Pages فعال شود و workflow انتشار Emergency اجرا گردد، دیگر دستور معتبر اجرا نیست و superseded است.
+- Emergency فقط از پیش‌نمایش محلی/آفلاین استفاده می‌کند؛ Pages عمومی Emergency نباید فعال یا منتشر شود.
+- `Live-Pack` تنها پک زنده و مقصد Pages باقی می‌ماند.
+- اعداد 62 ورودی manifest و HEAD این گزارش، فقط snapshot تاریخی 2026-12-01 هستند. وضعیت جدید manifest در گزارش بازمهندسی 2026-12-06 ثبت شده است.
+- GitHub metadata در ممیزی 2026-12-06 هنوز `has_pages=true` را نشان داد. owner/admin باید تنظیم Pages را خاموش کند؛ موفقیت no-op guard این اقدام را اثبات نمی‌کند.
+- هیچ‌یک از وضعیت‌های PENDING در این گزارش به PASS تبدیل نشده‌اند.
+
+مرجع: [گزارش ممیزی و بازمهندسی کاندید 2026-12-06](./docs/EMERGENCY-CANDIDATE-REENGINEERING-001-fa.md).
