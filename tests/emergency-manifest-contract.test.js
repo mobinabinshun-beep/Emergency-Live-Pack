@@ -6,7 +6,7 @@ const path=require("node:path");
 
 const root=path.resolve(__dirname,"..");
 const manifest=JSON.parse(fs.readFileSync(path.join(root,"emergency-pack-manifest.json"),"utf8"));
-const blobSha=bytes=>crypto.createHash("sha1").update(Buffer.concat([Buffer.from("blob "+bytes.length+"\\0"),bytes])).digest("hex");
+const blobSha=bytes=>crypto.createHash("sha1").update(Buffer.concat([Buffer.from("blob "+bytes.length+"\0"),bytes])).digest("hex");
 
 test("manifest inventory matches every tracked Emergency runtime file",()=>{
   assert.equal(manifest.sourceFileCount,manifest.files.length);
