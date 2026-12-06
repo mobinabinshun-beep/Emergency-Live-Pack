@@ -175,3 +175,8 @@ Workflow جدید `.github/workflows/emergency-candidate-validation.yml` فقط 
 - نتیجهٔ CI فقط static integrity و policy consistency است؛ browser QA، human acceptance، خاموش‌شدن Pages در Settings یا مجوز promotion را ثابت نمی‌کند.
 
 PR #3 همچنان Draft و ادغام‌نشده است. هیچ Main/Pages/runtime write انجام نشده است.
+
+
+### یادداشت زنجیرهٔ شواهد پس از CI
+
+پس از اجرای موفق `47595475251` روی commit `c8a6dcd7c4b1d27e2766b3c171cf93d2da88bee3`، دو commit مستنداتی به شاخه افزوده شد. مقایسهٔ Git نشان داد تنها فایل‌های تغییرکرده پس از آن CI عبارت‌اند از `README.md` و همین گزارش؛ هیچ کد validator، manifest، runtime یا workflow تغییر نکرده است. HEAD فعلی شاخه پس از این اصلاحات مستنداتی `dc2c91c4cfd12da25fadafff4550a588495a0545` است. اجرای CI روی این HEAD نهایی مشاهده نشده؛ بنابراین CI موفق را دقیقاً به commit `c8a6...` نسبت می‌دهیم، نه به‌عنوان آزمون exact-head برای `dc2c...`.
