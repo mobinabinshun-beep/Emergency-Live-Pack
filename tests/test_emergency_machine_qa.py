@@ -1,0 +1,60 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools.emergency_machine_qa import blob_sha, inspect
+
+
+class EmergencyMachineQATests(unittest.TestCase):
+    def test_git_blob_sha_uses_git_object_format(self):
+        self.assertEqual(blob_sha(b"hello\n"), "ce013625030ba8dba906f756967f9e9ca394464a")
+
+    def test_machine_pass_does_not_authorize_publication(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            payload = b"fixture\n"
+            (root / "fixture.txt").write_bytes(payload)
+            (root / "health.txt").write_text("status=ok\n", encoding="utf-8")
+            (root / "emergency-demo.html").write_text(
+                "emergency-pack-manifest.json crypto.subtle health.txt index.html", encoding="utf-8"
+            )
+            manifest = {
+                "schema": "NUGS-EMERGENCY-PACK/1",
+                "packId": "NUGS-EMERGENCY-LIVE-PACK",
+                "status": "MANUAL-DEMO-CANDIDATE",
+                "sourceRuntimeCommit": "a" * 40,
+                "sourceFileCount": 1,
+                "files": [{"path": "fixture.txt", "bytes": len(payload),
+                           "gitBlobSha": blob_sha(payload), "verify": True}],
+                "deployment": {"pages": "UNAUTHORIZED-DEPLOYMENT-INCIDENT-OPEN", "blocker": "owner action pending"},
+            }
+            (root / "emergency-pack-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            report = inspect(root)
+            self.assertEqual(report["machine_qa_status"], "PASS")
+            self.assertEqual(report["publication_gate"], "BLOCKED")
+
+    def test_path_traversal_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "health.txt").write_text("status=ok\n", encoding="utf-8")
+            (root / "emergency-demo.html").write_text(
+                "emergency-pack-manifest.json crypto.subtle health.txt index.html", encoding="utf-8"
+            )
+            manifest = {
+                "schema": "NUGS-EMERGENCY-PACK/1",
+                "packId": "NUGS-EMERGENCY-LIVE-PACK",
+                "status": "MANUAL-DEMO-CANDIDATE",
+                "sourceRuntimeCommit": "b" * 40,
+                "sourceFileCount": 1,
+                "files": [{"path": "../outside.txt", "bytes": 0, "gitBlobSha": "0" * 40, "verify": True}],
+                "deployment": {"pages": "UNAUTHORIZED-DEPLOYMENT-INCIDENT-OPEN", "blocker": "pending"},
+            }
+            (root / "emergency-pack-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            report = inspect(root)
+            self.assertEqual(report["machine_qa_status"], "FAIL")
+            self.assertTrue(any("Unsafe or duplicate" in item["detail"] for item in report["checks"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
