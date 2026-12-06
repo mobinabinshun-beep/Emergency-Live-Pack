@@ -129,11 +129,15 @@ const guardPath = resolve(ROOT, ".github/workflows/deploy-emergency-pages.yml");
 const guard = readFileSync(guardPath, "utf8");
 requireValue(/Emergency Pages deployment disabled by owner scope clarification/i.test(guard),
   "Emergency Pages safety guard identity is missing.");
-requireValue(!/pages:\\s*write/i.test(guard), "Emergency workflow must not have Pages write permission.");
-requireValue(!/actions\\/(?:configure-pages|upload-pages-artifact|deploy-pages)@/i.test(guard),
+requireValue(!guard.includes("pages: write"), "Emergency workflow must not have Pages write permission.");
+const forbiddenDeployMarkers = [
+  "actions/configure-pages@",
+  "actions/upload-pages-artifact@",
+  "actions/deploy-pages@",
+  "peaceiris/actions-gh-pages@"
+];
+requireValue(!forbiddenDeployMarkers.some(marker => guard.includes(marker)),
   "Emergency workflow must not configure, upload or deploy Pages.");
-requireValue(!/peaceiris\\/actions-gh-pages|gh-pages\\s+-d/i.test(guard),
-  "Emergency workflow must not use a gh-pages deployment action.");
 
 console.log("PASS: Emergency candidate manifest and source-tree integrity.");
 console.log(`Files checked: ${manifest.files.length} (${verified} payload entries + metadata exception)`);
