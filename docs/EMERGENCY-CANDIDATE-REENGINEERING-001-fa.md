@@ -163,3 +163,15 @@ Workflow جدید `.github/workflows/emergency-candidate-validation.yml` فقط 
 
 ---
 **نتیجهٔ ممیزی:** INTERNAL-MANIFEST-INTEGRITY-PASS / MAIN-SNAPSHOT-DRIFT-17-FILES / PAGES-SETTINGS-ACTION-REQUIRED / HUMAN-QA-PENDING / PROMOTION-BLOCKED / NO-PRODUCTION-CHANGE.
+
+
+## 9. شواهد CI بازمهندسی — 2026-12-06
+
+- [Emergency Candidate Integrity — run 47595475251](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47595475251): completed / success روی exact PR head `c8a6dcd7c4b1d27e2766b3c171cf93d2da88bee3`.
+- checkout action به نسخهٔ `v5.0.0` با SHA ثابت `08c6903cd8c0fde910a37f88322edcfb5dd907a8` pin شده است.
+- آزمون fixtureها: 1 حالت معتبر پذیرفته شد و 6 حالت نامعتبر رد شدند: path traversal، مسیر تکراری، Git blob hash دستکاری‌شده، فایل ضروری مفقود، فعال‌شدن public deployment policy و وجود Pages write permission در guard.
+- validator نهایی 63 ورودی manifest را بررسی کرد: 62 فایل payload به‌علاوهٔ استثنای metadata برای `.nojekyll`.
+- مجموع byteهای بررسی‌شده: 640,422.
+- نتیجهٔ CI فقط static integrity و policy consistency است؛ browser QA، human acceptance، خاموش‌شدن Pages در Settings یا مجوز promotion را ثابت نمی‌کند.
+
+PR #3 همچنان Draft و ادغام‌نشده است. هیچ Main/Pages/runtime write انجام نشده است.
