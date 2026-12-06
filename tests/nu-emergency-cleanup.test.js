@@ -20,7 +20,16 @@ test("cleanup removes only Emergency keys, cache names and scoped worker",async(
     "nu_emergency_exchange_cache_v3":"temporary",
     "nu.emergency.session.active":"1",
     "nu-world-save-v1":"MAIN-SAVE",
-    "nu-health-records-v1":"MAIN-HEALTH"
+    "nu-shop-guide-seen":"MAIN-SHOP",
+    "nu-launcher-calibration-v1":"MAIN-CALIBRATION",
+    "nu-launcher-preferences-v1":"MAIN-PREFERENCES",
+    "nu-motion-level-v1":"MAIN-MOTION",
+    "nu-health-records-v1":"MAIN-HEALTH",
+    "nu_exchange_cache_v3":"MAIN-EXCHANGE-CACHE",
+    "nu_exchange_chart_preferences_v1":"MAIN-CHART-PREFS",
+    "nu_exchange_cooldown_until_v1":"MAIN-COOLDOWN",
+    "nu_exchange_transfer_locked_v1":"MAIN-TRANSFER-LOCK",
+    "nu_exchange_chart_annotations_v1":"MAIN-ANNOTATIONS"
   });
   const sessionStorage=storage({"nu-emergency-launcher-calibration-v1":"temporary","main-session":"keep"});
   const cacheNames=["nu-emergency-exchange-offline-v1","nu-exchange-offline-v1","other-cache"];
@@ -34,8 +43,19 @@ test("cleanup removes only Emergency keys, cache names and scoped worker",async(
   const serviceWorker={async getRegistrations(){return registrations.filter(r=>!r.removed);}};
   const env={localStorage,sessionStorage,caches,navigator:{serviceWorker},location:{origin:"https://example.test",href:"https://example.test/emergency/"}};
   const result=await cleanup(env);
-  assert.equal(localStorage.getItem("nu-world-save-v1"),"MAIN-SAVE");
-  assert.equal(localStorage.getItem("nu-health-records-v1"),"MAIN-HEALTH");
+  for(const [key,value] of Object.entries({
+    "nu-world-save-v1":"MAIN-SAVE",
+    "nu-shop-guide-seen":"MAIN-SHOP",
+    "nu-launcher-calibration-v1":"MAIN-CALIBRATION",
+    "nu-launcher-preferences-v1":"MAIN-PREFERENCES",
+    "nu-motion-level-v1":"MAIN-MOTION",
+    "nu-health-records-v1":"MAIN-HEALTH",
+    "nu_exchange_cache_v3":"MAIN-EXCHANGE-CACHE",
+    "nu_exchange_chart_preferences_v1":"MAIN-CHART-PREFS",
+    "nu_exchange_cooldown_until_v1":"MAIN-COOLDOWN",
+    "nu_exchange_transfer_locked_v1":"MAIN-TRANSFER-LOCK",
+    "nu_exchange_chart_annotations_v1":"MAIN-ANNOTATIONS"
+  }))assert.equal(localStorage.getItem(key),value,key+" must remain untouched");
   assert.equal(localStorage.getItem("nu-emergency-world-save-v1"),null);
   assert.equal(sessionStorage.getItem("main-session"),"keep");
   assert.equal(sessionStorage.getItem("nu-emergency-launcher-calibration-v1"),null);
