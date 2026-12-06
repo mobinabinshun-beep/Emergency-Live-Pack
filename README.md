@@ -65,3 +65,10 @@ The repository workflow is a no-op safety guard. Pushes to this candidate worksp
 - [اعتبارسنج خودکار manifest](./scripts/validate-emergency-pack.mjs) و [workflow فقط‌خواندنی](./.github/workflows/emergency-candidate-validation.yml)
 
 CI این مخزن فقط یکپارچگی فایل‌ها و قرارداد candidate را بررسی می‌کند؛ deployment، browser QA، human acceptance یا owner approval محسوب نمی‌شود.
+
+
+### شواهد اعتبارسنجی بازمهندسی — 2026-12-06
+
+- [CI run 47595475251](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47595475251): PASS روی exact PR head `c8a6dcd7c4b1d27e2766b3c171cf93d2da88bee3`.
+- 1 fixture معتبر پذیرفته و 6 ورودی نامعتبر رد شدند؛ 63 ورودی manifest نیز بررسی شدند.
+- این PASS فقط validator و یکپارچگی snapshot است؛ به معنی browser QA، owner acceptance، خاموش‌شدن Pages یا آمادگی promotion نیست.
