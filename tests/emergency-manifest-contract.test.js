@@ -27,7 +27,7 @@ test("manifest inventory matches every tracked Emergency runtime file",()=>{
 
 test("Emergency wrapper uses isolated runtime directory and verified cleanup",()=>{
   const wrapper=fs.readFileSync(path.join(root,"emergency-demo.html"),"utf8");
-  assert.match(wrapper,/var RUNTIME="\.\/runtime\//);
+  assert.match(wrapper,/RUNTIME="\.\/runtime\//);
   assert.match(wrapper,/urlFor\("nu-emergency-cleanup\.js"/);
   assert.match(wrapper,/frame\.src=RUNTIME\+"index\.html/);
   assert.match(wrapper,/nu-return-main/);
