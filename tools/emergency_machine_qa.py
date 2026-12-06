@@ -100,10 +100,14 @@ def browser_smoke(root=ROOT):
                     game.locator("#game-library .game-card").first.wait_for(state="visible", timeout=30000)
                     count = game.locator("#game-library .game-card").count()
                     assert count >= 3, "game cards missing"
-                    game.locator("#game-library button[data-game]").first.click()
+                    launch = game.locator("#game-library button[data-game]").first
+                    launch.focus()
+                    launch.press("Enter")
                     game.locator("#game-view.active").wait_for(state="visible", timeout=15000)
                     game.locator("#game-canvas").wait_for(state="visible", timeout=15000)
-                    game.locator("#back-home").click()
+                    back = game.locator("#back-home")
+                    back.focus()
+                    back.press("Enter")
                     game.locator("#home-view.active").wait_for(state="visible", timeout=15000)
                     assert not errors, "JavaScript page error"
                     results.append({"name": name, "status": "PASS", "game_cards": count,
