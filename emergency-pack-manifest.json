@@ -466,19 +466,20 @@
     ]
   },
   "emergencyOnlyChanges": [
+    "nu-emergency-cleanup.js",
     "nu-engine.js",
-    "nu-health.js",
-    "nu-motion.js",
-    "nu-launcher.js",
-    "nu-exchange.js",
     "nu-exchange-engines.js",
     "nu-exchange-guard.js",
     "nu-exchange-lock.js",
-    "nu-exchange-visuals.js",
-    "nu-games.js",
     "nu-exchange-sw.js",
+    "nu-exchange-visuals.js",
+    "nu-exchange.js",
+    "nu-games.js",
+    "nu-health.js",
+    "nu-launcher.js",
+    "nu-motion.js",
     "nu-player-ui.js",
-    "nu-emergency-cleanup.js"
+    "random-games.html"
   ],
   "integrityCheckedFileCount": 61,
   "updatedDate": "2026-12-06",
@@ -489,17 +490,18 @@
       "nu_emergency_"
     ],
     "observedKeys": [
-      "nu-emergency-world-save-v1",
-      "nu-emergency-shop-guide-seen",
+      "nu-emergency-health-records-v1",
       "nu-emergency-launcher-calibration-v1",
       "nu-emergency-launcher-preferences-v1",
       "nu-emergency-motion-level-v1",
-      "nu-emergency-health-records-v1",
+      "nu-emergency-random-games-v1",
+      "nu-emergency-shop-guide-seen",
+      "nu-emergency-world-save-v1",
       "nu_emergency_exchange_cache_v3",
+      "nu_emergency_exchange_chart_annotations_v1",
       "nu_emergency_exchange_chart_preferences_v1",
       "nu_emergency_exchange_cooldown_until_v1",
-      "nu_emergency_exchange_transfer_locked_v1",
-      "nu_emergency_exchange_chart_annotations_v1"
+      "nu_emergency_exchange_transfer_locked_v1"
     ],
     "cacheStoragePrefixes": [
       "nu-emergency-exchange-offline-"
