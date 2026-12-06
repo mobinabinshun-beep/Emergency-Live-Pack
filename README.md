@@ -52,3 +52,16 @@ The repository workflow is a no-op safety guard. Pushes to this candidate worksp
 **اقدام لازم مالک/مدیر مخزن:** اجرای `46939532688` اکنون CANCELLED است؛ اقدام باقی‌ماندهٔ مالک/مدیر: از Settings → Pages، Pages این مخزن کاندید را غیرفعال کنید یا منبع انتشار آن را حذف کنید. تا انجام این اقدام، وضعیت `EMERGENCY-PAGES-INCIDENT-OPEN` باقی می‌ماند. این رخداد فقط به Emergency مربوط است؛ هیچ deployment یا تغییری در Main Live-Pack از این عملیات انجام نشده است.
 
 این رخداد به‌عنوان خطای trigger/workflow ثبت می‌شود، نه مجوز انتشار یا پذیرش محصول. Human QA و owner acceptance همچنان PENDING هستند.
+
+
+## وضعیت اصلاح‌شدهٔ کاندید — 2026-12-06
+
+- مرجع حاکم: پروتکل مصوب `REL-SINGLEPACK-001`، بخش 11؛ Emergency فقط workspace کاندید موقت خط دو است، نه پک زنده یا مقصد Pages.
+- تنها runtime authority و مقصد Pages: [Live-Pack](https://github.com/mobinabinshun-beep/Live-Pack).
+- Emergency فقط از پیش‌نمایش محلی/آفلاین استفاده می‌کند. URL عمومی Emergency برای تست یا انتشار مجاز نیست.
+- manifest فعلی از نظر Git tree داخلی منطبق است، اما نسبت به Main فعلی 17 مسیر مشترک اختلاف دارد؛ این snapshot برای promotion آماده نیست.
+- GitHub metadata هنوز `has_pages=true` گزارش می‌کند؛ owner/admin باید Pages این مخزن را در Settings غیرفعال کند. no-op workflow این تنظیم را خاموش نمی‌کند.
+- [گزارش ممیزی و بازمهندسی candidate](./docs/EMERGENCY-CANDIDATE-REENGINEERING-001-fa.md)
+- [اعتبارسنج خودکار manifest](./scripts/validate-emergency-pack.mjs) و [workflow فقط‌خواندنی](./.github/workflows/emergency-candidate-validation.yml)
+
+CI این مخزن فقط یکپارچگی فایل‌ها و قرارداد candidate را بررسی می‌کند؛ deployment، browser QA، human acceptance یا owner approval محسوب نمی‌شود.
