@@ -32,7 +32,9 @@ test("Emergency wrapper uses isolated runtime directory and verified cleanup",()
   assert.match(wrapper,/frame\.src=RUNTIME\+"index\.html/);
   assert.match(wrapper,/nu-return-main/);
   assert.match(wrapper,/emergency-cleanup=pending/);
-  assert.match(wrapper,/emergencyOnlyChanges/);\n  assert.match(wrapper,/qaChecklist/);\n  assert.match(wrapper,/qa-progress/);
+  assert.match(wrapper,/emergencyOnlyChanges/);
+  assert.match(wrapper,/qaChecklist/);
+  assert.match(wrapper,/qa-progress/);
   assert.match(wrapper,/stage-record\.json/);
   assert.match(wrapper,/record\.manifestGitBlobSha/);
   assert.match(wrapper,/safePath/);
