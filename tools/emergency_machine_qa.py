@@ -115,28 +115,14 @@ def browser_smoke(root=ROOT):
                     launch.press("Enter")
                     game.locator("#game-view.active").wait_for(state="visible", timeout=15000)
                     game.locator("#game-canvas").wait_for(state="visible", timeout=15000)
-                    back = game.locator("#back-home")
-                    if not back.is_visible():
-                        diagnostic = game.locator("body").evaluate("""body => {
-                            const inspect = selector => {
-                                const el = document.querySelector(selector);
-                                if (!el) return null;
-                                const style = getComputedStyle(el);
-                                const rect = el.getBoundingClientRect();
-                                return {selector, className: el.className, hidden: el.hidden,
-                                    display: style.display, visibility: style.visibility, opacity: style.opacity,
-                                    rect: {x: rect.x, y: rect.y, width: rect.width, height: rect.height}};
-                            };
-                            return {bodyClass: body.className,
-                                gameView: inspect("#game-view"),
-                                viewHead: inspect("#game-view .view-head"),
-                                backHome: inspect("#back-home"),
-                                articleMode: body.classList.contains("article-mode")};
-                        }""")
-                        page.screenshot(path=f"artifacts/emergency-machine-qa-browser-{name}.png", full_page=True)
-                        raise AssertionError("back-home hidden after game launch; visibility diagnostic=" +
-                                             json.dumps(diagnostic, ensure_ascii=False))
-                    back.click()
+                    # The Gateway is the canonical in-game navigation surface.
+                    # nu-hex-gateway.css intentionally hides #back-home while nu-game-active.
+                    gateway_trigger = game.locator("#nu-hex-gateway .nu-gateway-trigger")
+                    gateway_trigger.focus()
+                    gateway_trigger.press("Enter")
+                    gateway_back = game.locator("#nu-hex-gateway .nu-gateway-item[data-action='back']")
+                    gateway_back.wait_for(state="visible", timeout=5000)
+                    gateway_back.click()
                     game.locator("#home-view.active").wait_for(state="visible", timeout=15000)
                     assert not errors, "JavaScript page error"
                     results.append({"name": name, "status": "PASS", "game_cards": count,
