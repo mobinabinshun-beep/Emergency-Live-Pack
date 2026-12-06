@@ -497,6 +497,8 @@
       "nu-emergency-random-games-v1",
       "nu-emergency-shop-guide-seen",
       "nu-emergency-world-save-v1",
+      "nu.emergency.cleanup.pending",
+      "nu.emergency.session.active",
       "nu_emergency_exchange_cache_v3",
       "nu_emergency_exchange_chart_annotations_v1",
       "nu_emergency_exchange_chart_preferences_v1",
@@ -521,6 +523,11 @@
       "nu_exchange_cooldown_until_v1",
       "nu_exchange_transfer_locked_v1",
       "nu_exchange_chart_annotations_v1"
-    ]
+    ],
+    "indexedDBDatabases": [],
+    "dedicatedWorkers": [],
+    "broadcastChannels": [],
+    "serviceWorkerScript": "./runtime/nu-exchange-sw.js",
+    "executionLifetime": "Full navigation unload stops document timers and animation frames; Emergency service worker is explicitly unregistered on return."
   }
 }
