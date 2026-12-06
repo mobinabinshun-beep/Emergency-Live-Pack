@@ -3,6 +3,7 @@ const assert=require("node:assert/strict");
 const crypto=require("node:crypto");
 const fs=require("node:fs");
 const path=require("node:path");
+const vm=require("node:vm");
 
 const root=path.resolve(__dirname,"..");
 const manifest=JSON.parse(fs.readFileSync(path.join(root,"emergency-pack-manifest.json"),"utf8"));
@@ -32,6 +33,17 @@ test("Emergency wrapper uses isolated runtime directory and verified cleanup",()
   assert.match(wrapper,/nu-return-main/);
   assert.match(wrapper,/emergency-cleanup=pending/);
   assert.match(wrapper,/emergencyOnlyChanges/);
+  assert.match(wrapper,/stage-record\\.json/);
+  assert.match(wrapper,/record\\.manifestGitBlobSha/);
+  assert.match(wrapper,/safePath/);
+  assert.match(wrapper,/window\\.location\\.assign\\(MAIN_URL\\)/);
+});
+
+test("Emergency wrapper inline JavaScript parses",()=>{
+  const start=wrapper.indexOf("<script>");
+  const end=wrapper.indexOf("</script>",start);
+  assert.ok(start>=0&&end>start);
+  assert.doesNotThrow(()=>new vm.Script(wrapper.slice(start+8,end)));
 });
 
 test("Emergency wallet UI listens to Emergency save keys only",()=>{
