@@ -504,7 +504,21 @@
     "cacheStoragePrefixes": [
       "nu-emergency-exchange-offline-"
     ],
-    "serviceWorkerScopePrefix": "/emergency/",
-    "mainKeysAreExcluded": true
+    "serviceWorkerScopePrefix": "/emergency/runtime/",
+    "mainKeysAreExcluded": true,
+    "cleanupScopeRoot": "/emergency/",
+    "mainEquivalentKeysPreserved": [
+      "nu-world-save-v1",
+      "nu-shop-guide-seen",
+      "nu-launcher-calibration-v1",
+      "nu-launcher-preferences-v1",
+      "nu-motion-level-v1",
+      "nu-health-records-v1",
+      "nu_exchange_cache_v3",
+      "nu_exchange_chart_preferences_v1",
+      "nu_exchange_cooldown_until_v1",
+      "nu_exchange_transfer_locked_v1",
+      "nu_exchange_chart_annotations_v1"
+    ]
   }
 }
