@@ -21,7 +21,7 @@ concurrency:
 jobs:
   machine-qa:
     name: Verify candidate integrity and browser experience
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
       contents: read
@@ -42,7 +42,7 @@ jobs:
 
       - name: Install pinned browser test dependency
         run: |
-          python -m pip install --disable-pip-version-check playwright==1.56.0
+          python -m pip install --disable-pip-version-check -r requirements-machine-qa.txt
           python -m playwright install --with-deps chromium
 
       - name: Run manifest, integrity and desktop/mobile browser QA
