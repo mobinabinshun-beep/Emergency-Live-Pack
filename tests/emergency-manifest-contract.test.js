@@ -33,13 +33,14 @@ test("Emergency wrapper uses isolated runtime directory and verified cleanup",()
   assert.match(wrapper,/nu-return-main/);
   assert.match(wrapper,/emergency-cleanup=pending/);
   assert.match(wrapper,/emergencyOnlyChanges/);
-  assert.match(wrapper,/stage-record\\.json/);
-  assert.match(wrapper,/record\\.manifestGitBlobSha/);
+  assert.match(wrapper,/stage-record\.json/);
+  assert.match(wrapper,/record\.manifestGitBlobSha/);
   assert.match(wrapper,/safePath/);
-  assert.match(wrapper,/window\\.location\\.assign\\(MAIN_URL\\)/);
+  assert.match(wrapper,/window\.location\.assign\(MAIN_URL\)/);
 });
 
 test("Emergency wrapper inline JavaScript parses",()=>{
+  const wrapper=fs.readFileSync(path.join(root,"emergency-demo.html"),"utf8");
   const start=wrapper.indexOf("<script>");
   const end=wrapper.indexOf("</script>",start);
   assert.ok(start>=0&&end>start);
