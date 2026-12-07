@@ -26,7 +26,7 @@ Line 2 maintains this repository only as a temporary candidate workspace and per
 
 ## Canonical product identity
 
-The official native product name is **N.U-G.S (Andreas)**. This repository follows the binding [Product Naming Authority](./PRODUCT-NAMING-AUTHORITY.md).
+This candidate belongs to **N.U.G.S (N.U Game Studio)** within N.U. It is not the independent project N.U-G.S (Andreas). See the active [NUGS-PROJECT-BOUNDARIES-001](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-PROJECT-BOUNDARIES-001-fa.md).
 
 
 ## Owner clarification — 2026-12-02
@@ -62,3 +62,13 @@ The repository workflow is a no-op safety guard. Pushes to this candidate worksp
 - گزارش: artifact شامل JSON و Markdown با run ID و commit SHA؛ retention برابر ۱۴ روز.
 - Machine QA و Publication Gate مستقل‌اند؛ با وضعیت فعلی manifest، آزمون محلی می‌تواند PASS شود اما انتشار همچنان BLOCKED می‌ماند.
 - Human QA و پذیرش مالک همچنان مستقل و دستی هستند.
+
+
+## Machine QA gate — merged and enabled (2026-12-07)
+
+- PR #5 merged into Emergency `main`: `dd542321ad9674e16f6b88bea2c9b2c646d5af6c`.
+- The non-publishing machine QA workflow is now present on `main`: `.github/workflows/emergency-machine-qa.yml`.
+- Exact pre-merge candidate head `9287698df7703ee986cb3ea73601ffe7b40dda06` passed run [47705664853](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47705664853): unit tests, manifest/file integrity, health probe, desktop Chromium and mobile Chromium smoke tests.
+- Evidence artifact: `emergency-machine-qa-47705664853`, ID `16009954418`, SHA-256 `3bee02e698fbeb41e703a0982ab5c44e564370aa95ff82482629c19015cc661f`, retained until 2026-12-20.
+- The post-merge main commit has not yet produced a new Actions run through the available connection. The exact PR head above is the tested code; the merged workflow will run for subsequent PR/push events.
+- Machine QA is not Human QA, Owner Approval, publication authorization or a promotion gate. Emergency Pages remains unauthorized and the no-op deployment guard remains unchanged.
