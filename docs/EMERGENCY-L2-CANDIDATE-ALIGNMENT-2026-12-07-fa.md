@@ -115,7 +115,7 @@ Line-level review of the differing paths establishes that the drift is not exclu
 
 - **Emergency-specific storage/cache adaptations (expected and must be retained unless a tested replacement is approved):** `nu-engine.js`, `nu-exchange-engines.js`, `nu-exchange-guard.js`, `nu-exchange-lock.js`, `nu-exchange-sw.js`, `nu-exchange-visuals.js`, `nu-exchange.js`, and `nu-health.js` differ in Emergency-prefixed localStorage/cache identifiers. These prevent collisions on the shared GitHub Pages origin.
 - **Gameplay behavior drift:** `nu-games.js` differs beyond storage keys. Emergency exposes a separate `random-games.html` route and links Random Game to that route; current Main instead wires an inline random-game action and describes a different selection pool. Emergency also retains the old shop-guide storage key. This is a functional/version difference, not merely namespace isolation.
-- **Launcher feature drift:** Emergency `nu-launcher.js` is substantially shorter (28 lines versus 67) and contains the older calibration-only behavior. Current Main `launcher.html`, `nu-launcher.js`, and `nu-launcher.css` include an Identities tab and identity registry presentation. Emergency does not contain that feature set. Copying Main launcher code verbatim would also overwrite Emergency storage namespace; a deliberate port and tests are required.
+- **Launcher feature drift:** At baseline, Emergency lacked the Identities tab and current identity registry presentation. This gap has now been ported in the working branch: `launcher.html` and `nu-launcher.css` match the current Main presentation; `nu-launcher.js` includes identity loading/copy actions while retaining Emergency-specific calibration, preferences and motion storage keys. Browser and behavior tests are still required.
 - **Main entry divergence:** current Main `index.html` includes the Main/Emergency picker and iframe integration. Emergency `index.html` is the older runtime entry loaded by the Emergency integrity wrapper. This dependency must be treated as an explicit integration decision, not blindly synchronized.
 - **Pixel Art Studio:** current Main and Emergency differ only by a visible test-candidate banner in the fetched line diff; the historical GAME LIBRARY-link issue from the older 2026-12-01 audit is not present as a difference between these two current file blobs.
 - **Build metadata:** Emergency build-info has older source/QA references and a much smaller schema than current Main build-info; it must be regenerated for the actual Emergency candidate rather than copied as-is.
@@ -123,8 +123,20 @@ Line-level review of the differing paths establishes that the drift is not exclu
 ### Required corrections before the candidate can be called aligned
 
 1. Preserve and test Emergency storage/cache isolation across all shared-origin modules.
-2. Port the current Launcher Identities capability while retaining Emergency-specific key namespaces and adding the identity data contract to the manifest.
+2. Port the current Launcher Identities capability while retaining Emergency-specific key namespaces and adding the identity data contract to the manifest — IMPLEMENTED IN BRANCH; browser/behavior QA PENDING.
 3. Resolve the Random Game route/model difference; either port the current Main behavior or document an approved Emergency-only route with dependency closure.
 4. Decide whether the Main/Emergency picker belongs only in the canonical public shell; do not make Emergency runtime recursively or independently public.
-5. Regenerate build-info and manifest from the completed candidate tree and exact source provenance.
-6. Re-run the full static, route, dependency, storage-isolation and browser/device test matrix.
+5. Build-info and manifest have been regenerated for this partial candidate (`EMERGENCY-L2-CANDIDATE-2026-12-07.1`), with exact SHA/byte entries for the four updated runtime files. Rebuild them again after any further runtime changes and after the full source reconciliation.
+6. Re-run the full static, route, dependency, storage-isolation and browser/device test matrix — NOT YET RUN.
+
+
+## L2 functional implementation update — 2026-12-07
+
+In addition to the demo-shell alignment, the branch now ports the current Main Launcher Identities capability:
+
+- `launcher.html` and `nu-launcher.css` are synchronized to the current Live-Pack versions containing the CALIBRATION / IDENTITIES tabs and identity cards.
+- `nu-launcher.js` is ported from current Main and explicitly adapted to preserve `nu-emergency-launcher-calibration-v1`, `nu-emergency-launcher-preferences-v1`, and `nu-emergency-motion-level-v1`.
+- `build-info.json` now identifies the Emergency candidate source as Live-Pack commit `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43`, removes unrelated historical machine-run claims, and reports exact-candidate machine QA as NOT-RUN.
+- `emergency-pack-manifest.json` is refreshed to `EMERGENCY-L2-CANDIDATE-2026-12-07.1`; SHA-1 Git blob and byte-count entries were recomputed for `launcher.html`, `nu-launcher.js`, `nu-launcher.css`, and `build-info.json`.
+
+Static read-back of these files and namespace strings is pending final confirmation. No browser test or full candidate gate is claimed.
