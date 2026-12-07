@@ -31,7 +31,7 @@ This candidate belongs to **N.U.G.S (N.U Game Studio)** within N.U. It is not th
 
 ## Owner clarification — 2026-12-02
 
-Emergency is only the temporary Line-2 candidate workspace. `Live-Pack` remains the single live pack and sole Pages destination. No parallel live pack or public deployment is authorized. Line 3 owns the later audit and any promotion into the single Main slot.
+Emergency is only the temporary Line-2 candidate workspace. `Live-Pack` remains the single canonical runtime source and sole Main slot. The public demo Pages address is hosted by `mobinabinshun-beep/mobinabinshun-beep`; its gated deployment workflow publishes only the exact, validated Live-Pack runtime. Emergency itself has no public deployment path and must not be selectable from the public demo. Line 3 owns the candidate audit and any approved promotion into the single Main slot.
 
 
 The repository workflow is a no-op safety guard. Pushes to this candidate workspace must not create Pages deployments; the workflow reuses the former deployment concurrency group to supersede stale queued deployment attempts.
@@ -135,3 +135,13 @@ The manifest and build-info preserve the original Emergency bootstrap source com
 - No-Deploy Guard PASS: [run 47776325987](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47776325987).
 - Source bootstrap remains `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43`; Main comparison reference remains `907ed843bdd00f9237afcc0ba74a0543f58d076c`.
 - Human QA, Owner Product Approval and public deployment remain PENDING / UNAUTHORIZED.
+
+
+## Current architecture correction — 2026-12-07
+
+- Public demo URL: `https://mobinabinshun-beep.github.io/mobinabinshun-beep/` (Product repository Pages host).
+- Canonical live runtime source: `mobinabinshun-beep/Live-Pack` (`main`).
+- Product's `deploy-live-pack-pages.yml` is the only public delivery path; it pins the exact Live-Pack SHA and expected source SHA, runs the publication guard, and publishes only the allowlisted runtime.
+- Emergency is local Line-2 candidate QA only. The public demo must never link, embed, or offer a selector for this repository.
+- The Emergency no-deploy guard remains enabled. It does not block Product's separate, gated deployment from Live-Pack.
+- Candidate 0.5 has machine gates PASS, but Human QA and Owner Product Approval are PENDING and promotion eligibility is false.
