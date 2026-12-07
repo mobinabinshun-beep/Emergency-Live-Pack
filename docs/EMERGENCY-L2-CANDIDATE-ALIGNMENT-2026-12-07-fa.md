@@ -1,0 +1,66 @@
+# Emergency L2 Candidate Alignment — 2026-12-07
+
+- Operation: `NUGS-L2-EMERGENCY-ALIGNMENT-20261207-001`
+- Line 1: ChatGPT — requirements, governance, evidence reconciliation and acceptance criteria.
+- Line 2: Emergency — manual candidate implementation and preview.
+- Target repository: `mobinabinshun-beep/Emergency-Live-Pack`
+- Working branch: `l2/emergency-demo-alignment-2026-12-07`
+- Baseline: `main` (pre-change candidate snapshot; branch created before writes).
+- First implementation commit: `733508c7acab09874f340ce075a041ed976891d2`
+- Status: `PARTIAL-CANDIDATE / STATIC-CHANGE-ONLY / HUMAN-QA-PENDING`
+
+## Governing interpretation
+
+1. `NUGS-3LINE-ARCH-001` defines Line 1 as ChatGPT project governance/design and Line 2 as manual Emergency demo production. Line 3 is the audited main-production line; this task does not activate or bypass it.
+2. `REL-SINGLEPACK-001` (RATIFIED / ACTIVE), including the 2026-12-02 owner addendum, keeps `Live-Pack` as the sole live runtime and Pages destination. `Emergency-Live-Pack` is only a temporary Line-2 candidate workspace. No second public runtime, Pages activation, or direct Main promotion is authorized.
+3. `NU-ENG-REV-001` requires evidence-backed claims, preservation of history, explicit coverage gaps, reversible changes and read-back.
+4. `NUGS-PROJECT-BOUNDARIES-001` governs project identity. Do not attribute N.U.G.S work to the separate `N.U-G.S (Andreas)` project.
+
+## Confirmed defects and inconsistencies
+
+| Area | Evidence | Finding | Required disposition |
+|---|---|---|---|
+| Demo presentation | Previous `emergency-demo.html` | Exposed Emergency pack name, temporary environment label, version/source identifiers and infrastructure-oriented status copy. It did not follow the canonical N.U demo presentation. | Candidate shell updated to N.U public-demo styling and welcome copy; verify visually on desktop/mobile. |
+| Source provenance | `emergency-pack-manifest.json` | Manifest still points to Live-Pack source `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43`, pack version `EMERGENCY-SNAPSHOT-2026-12-02.2`, and 63 source files. | Reconcile against current Live-Pack exact HEAD and regenerate the entire dependency-closed candidate; do not relabel old bytes as current. |
+| Build identity | `build-info.json` | Its source repository is the product repo and source commit is `2b80544b35e2be4145c6b696521859fcc46399d6`; this does not match the Emergency manifest source ref. | Regenerate build-info from verified candidate provenance; preserve old evidence as historical. |
+| Binary asset | Manifest `missingOptionalAssets` | `assets/nu-celestial-city.png` (2,467,298 bytes) was not transferred; fallback is declared but visual parity is incomplete. | Obtain/transfer from an authorized source, or record owner-approved omission and verify fallback. |
+| Integrity coverage | Manifest | 61 files marked verify=true; `.nojekyll` is verify=false. The manifest does not prove current source parity. | Rebuild path-by-path with byte count, Git blob SHA, dependency closure and read-back. |
+| Historical code deviation | L1/L2 static audit 2026-12-01 | `pixel-art-studio.html` had an undeclared removal of the GAME LIBRARY header link. | Re-check current source/candidate and restore or document only after exact comparison. |
+| Deployment governance | README + manifest | Historical Emergency Pages deployments occurred without owner release approval; no-op guard prevents new workflow deploys but does not disable the Pages site or erase past deployments. | Keep the guard; owner/admin must independently disable candidate Pages in Settings. No deployment from this branch. |
+| QA and acceptance | Manifest, README, QA ledger | Browser QA, independent Human QA and owner acceptance remain pending. | Run local browser/device matrix, record evidence, then independent tester and owner decisions separately. |
+| Feedback intake | QA report 2026-12-03 | Initial high-volume complaint estimates are not independently verified; raw messages/evidence were not supplied to the QA process. | Do not invent defect counts or causes. Import authorized, privacy-filtered evidence and deduplicate by source. |
+
+## Implemented in this branch
+
+- Updated `emergency-demo.html` presentation shell to use the N.U dark visual language, responsive layout and public-demo welcome copy.
+- Removed visible pack-version and source-commit fields.
+- Removed visible Emergency/infrastructure-specific status text.
+- Kept the manifest, health probe and Git blob integrity checks before runtime load.
+- Kept a user-facing generic failure message so unverified runtime is not opened.
+- Kept a generic optional-asset fallback notice.
+- No game runtime module, wallet/save data, manifest source identity, workflow, Pages setting, secret, permission or Main Live-Pack file was changed.
+
+## Validation performed
+
+- GitHub read-back of the original candidate page and manifest.
+- Static transformation checks: welcome copy present; visible version/source fields absent.
+- Update written only to the L2 feature branch.
+- No browser execution, HTTP deployment verification, mobile visual QA or full runtime integrity run was performed in this operation.
+
+## Required L2 build sequence
+
+1. Pin and read the current Live-Pack HEAD and all applicable project instructions.
+2. Produce a complete source-to-candidate file inventory; compare every runtime file and dependency, not a sample.
+3. Resolve the 63-file manifest, missing binary, build-info provenance and all undeclared deviations.
+4. Preserve Emergency-specific storage/cache namespace. Do not migrate or merge browser-local saves into Main.
+5. Align all routes and shared UI with the canonical N.U demo design; ensure no infrastructure/CI/commit/QA metadata is exposed in the public-facing surface.
+6. Run static integrity, dependency closure, route/link checks, local browser desktop/mobile smoke and storage-isolation tests against the exact candidate SHA.
+7. Record every failure and correction with evidence; do not convert pending gates to pass.
+8. Hand off the exact candidate SHA, manifest, diff, test evidence, rollback and unresolved blockers to Line 3 for independent audit.
+
+## Release / rollback
+
+- Candidate only; not a live pack and not approved for deployment.
+- Rollback: discard this feature branch or revert commit `733508c7acab09874f340ce075a041ed976891d2`; `main` was not modified.
+- Pages remains prohibited for this candidate. The owner/admin Pages setting is a separate unresolved action.
+- Human QA: PENDING. Owner acceptance: PENDING. Line 3 reconciliation: NOT STARTED.
