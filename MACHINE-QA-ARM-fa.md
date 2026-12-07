@@ -129,3 +129,12 @@
 - `907ed843bdd00f9237afcc0ba74a0543f58d076c` is recorded separately as `comparisonMainCommit` / `sourceComparisonCommit`; the Launcher Identities port is explicitly attributed to this reference.
 - The current candidate is not declared fully rebased. Line 2 preserves provenance; any later full rebase/merge belongs to the Line-3 gated process.
 - Candidate version 0.5: `EMERGENCY-L2-CANDIDATE-2026-12-07.5`. Exact-candidate static/machine/no-deploy gates are pending after this metadata correction; previous 0.4 PASS evidence remains historical.
+
+
+## 14. Candidate 0.5 exact-SHA evidence — 2026-12-07
+
+- Machine QA PASS: [run 47776325949](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47776325949), exact commit `e0975611500284f1a327836eecdbe17bdf231fb0`, artifact `16040815772`, SHA-256 `6163d54cafd96cecb50944880a28c8cd7db0be193e252e1ab50baba5c665be3c`.
+- Static Integrity Gate PASS: [run 47776326126](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47776326126).
+- No-Deploy Guard PASS: [run 47776325987](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47776325987).
+- Bootstrap provenance preserved at `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43`; `907ed843bdd00f9237afcc0ba74a0543f58d076c` remains comparison/ported-feature reference only.
+- Manual QA, Human QA and Owner Approval remain PENDING; Pages setting remains enabled and requires owner/admin action.

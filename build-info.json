@@ -3,8 +3,10 @@
   "sourceRepository": "mobinabinshun-beep/Live-Pack",
   "sourceCommit": "fef2eccca1cb0cb39b1e8a26040326f5b3f17f43",
   "status": "TEMPORARY L2 CANDIDATE — NOT HUMAN-APPROVED",
-  "machineQaStatus": "NOT-RUN-ON-EXACT-CANDIDATE-SHA",
-  "machineQaRunIds": [],
+  "machineQaStatus": "PASS",
+  "machineQaRunIds": [
+    47776325949
+  ],
   "humanQa": "PENDING",
   "ownerProductApproval": "PENDING",
   "baselineArchiveCommit": "a9668afc7f806aae634b0fd361f724a46a1f00b4",
@@ -158,12 +160,12 @@
       }
     ]
   },
-  "notes": "Bootstrap provenance is preserved: sourceRuntimeCommit remains Live-Pack snapshot fef2eccca1cb0cb39b1e8a26040326f5b3f17f43. Live-Pack main 907ed843bdd00f9237afcc0ba74a0543f58d076c is a comparison reference only; Launcher Identities was ported from it while preserving Emergency-only storage keys. The candidate has not been fully rebased. Exact-candidate gates after this provenance correction are pending; Human QA and owner approval remain pending.",
+  "notes": "Bootstrap provenance is preserved: sourceRuntimeCommit remains Live-Pack snapshot fef2eccca1cb0cb39b1e8a26040326f5b3f17f43. Live-Pack main 907ed843bdd00f9237afcc0ba74a0543f58d076c is a comparison reference only; Launcher Identities was ported from it while preserving Emergency-only storage keys. The candidate has not been fully rebased. Exact-candidate gates after this provenance correction are pending; Human QA and owner approval remain pending. Candidate 0.5 passed Machine QA, Static Integrity Gate and No-Deploy Guard on exact commit e0975611500284f1a327836eecdbe17bdf231fb0. Human QA, owner approval and public deployment remain pending/unauthorized.",
   "machineQaEvidence": {
-    "exactCommit": "bdacf2715fb6fea2656657278ba1d617845d7fd9",
-    "runId": 47775694619,
-    "artifactId": 16040540544,
-    "artifactSha256": "d04018be0c3874137aaf65e88fa2aa9c262cf1bab4c754d6b72e8eca4be8a761"
+    "exactCommit": "e0975611500284f1a327836eecdbe17bdf231fb0",
+    "runId": 47776325949,
+    "artifactId": 16040815772,
+    "artifactSha256": "6163d54cafd96cecb50944880a28c8cd7db0be193e252e1ab50baba5c665be3c"
   },
   "sourceComparisonCommit": "907ed843bdd00f9237afcc0ba74a0543f58d076c",
   "portedFeaturesFromCommit": "907ed843bdd00f9237afcc0ba74a0543f58d076c",

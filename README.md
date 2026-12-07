@@ -125,3 +125,13 @@ Candidate version: `EMERGENCY-L2-CANDIDATE-2026-12-07.4`. Exact-candidate gates 
 ## Provenance correction — candidate 0.5
 
 The manifest and build-info preserve the original Emergency bootstrap source commit `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43`. The Main commit `907ed843bdd00f9237afcc0ba74a0543f58d076c` is only the comparison reference and the source of the explicitly ported Launcher Identities feature. This candidate has not been fully rebased onto Main; Line 3 owns any later merge/rebase. Candidate `.5` gates are pending after this metadata correction.
+
+
+## Candidate 0.5 — provenance-preserving gate results
+
+- Exact candidate commit: `e0975611500284f1a327836eecdbe17bdf231fb0`.
+- Machine QA PASS: [run 47776325949](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47776325949), artifact ID `16040815772`, SHA-256 `6163d54cafd96cecb50944880a28c8cd7db0be193e252e1ab50baba5c665be3c`.
+- Static Integrity Gate PASS: [run 47776326126](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47776326126).
+- No-Deploy Guard PASS: [run 47776325987](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47776325987).
+- Source bootstrap remains `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43`; Main comparison reference remains `907ed843bdd00f9237afcc0ba74a0543f58d076c`.
+- Human QA, Owner Product Approval and public deployment remain PENDING / UNAUTHORIZED.
