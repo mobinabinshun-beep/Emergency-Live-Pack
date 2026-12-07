@@ -1,7 +1,7 @@
 # بازوی آزمون ماشینی Emergency Live-Pack
 
 - شناسه: NUGS-EMERGENCY-MACHINE-QA-ARM-001
-- وضعیت: IMPLEMENTED-AS-CANDIDATE / NON-PUBLISHING / HUMAN-QA-SEPARATE
+- وضعیت: MERGED-TO-EMERGENCY-MAIN / NON-PUBLISHING / HUMAN-QA-SEPARATE
 - مخزن هدف: mobinabinshun-beep/Emergency-Live-Pack
 - نقش: اجرای آزمون ماشینی مکمل برای کاندید خط دو و تولید شواهد قابل مصرف در ممیزی خط سه
 
@@ -59,3 +59,13 @@
 - [ ] هیچ Pages deployment، تغییر Main، Human QA یا Owner Approval خودکار رخ ندهد.
 
 تا زمانی که workflow روی exact commit اجرا نشده و گزارش واقعی آن بررسی نشده است، این بازو `CODE-ADDED / CI-UNVERIFIED` است، نه MACHINE-PASS.
+
+
+## 7. Merge and verified run — 2026-12-07
+
+- PR #5 was merged to Emergency `main` by commit `dd542321ad9674e16f6b88bea2c9b2c646d5af6c`.
+- Exact tested head before merge: `9287698df7703ee986cb3ea73601ffe7b40dda06`.
+- Run [47705664853](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47705664853) completed successfully. Unit tests, manifest integrity, health probe, wrapper, desktop Chromium and mobile Chromium all passed.
+- Artifact: `emergency-machine-qa-47705664853`, ID `16009954418`, SHA-256 `3bee02e698fbeb41e703a0982ab5c44e564370aa95ff82482629c19015cc661f`, expiry `2026-12-20T21:44:13Z`.
+- The workflow is now installed on Emergency `main`. The merge commit itself has not yet been independently rerun; do not extend the pre-merge PASS to a new SHA without a run.
+- Publication Gate remains BLOCKED; Human QA and Owner Approval remain PENDING.
