@@ -64,3 +64,8 @@
 - Rollback: discard this feature branch or revert commit `733508c7acab09874f340ce075a041ed976891d2`; `main` was not modified.
 - Pages remains prohibited for this candidate. The owner/admin Pages setting is a separate unresolved action.
 - Human QA: PENDING. Owner acceptance: PENDING. Line 3 reconciliation: NOT STARTED.
+
+
+## Additional public-demo integration conflict
+
+The current public product entry `mobinabinshun-beep/mobinabinshun-beep/index.html` contains a two-choice Main/Emergency picker and loads `https://mobinabinshun-beep.github.io/Emergency-Live-Pack/emergency-demo.html?embedded=1` in an iframe. This is directly relevant to the requested demo-page parity, but it conflicts with the active Single-Pack rule and the owner clarification that Emergency is a candidate workspace only. The current operation did not modify the public product repository or the public entry page. Before any public-facing Emergency selector is retained, the owner must resolve this conflict explicitly under the active protocol; absent such an approved exception, the Emergency candidate must remain a local/offline preview and the public demo must use only the canonical Live-Pack runtime.
