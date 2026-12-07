@@ -34,3 +34,12 @@ No runtime modules, manifest provenance, build identity, workflows, Pages config
 ## Rollback
 
 Revert `733508c7acab09874f340ce075a041ed976891d2` or close/discard the feature branch. Base `main` remains unchanged.
+
+
+## Additional implementation in the same candidate branch
+
+- Ported the current Main Launcher Identities UI and registry behavior.
+- Preserved Emergency-only storage keys for calibration, preferences and motion; no Main storage key is reused.
+- Rebuilt `build-info.json` so it reports the actual Emergency source snapshot and explicitly states that exact-candidate machine QA has not run.
+- Refreshed `emergency-pack-manifest.json` to `EMERGENCY-L2-CANDIDATE-2026-12-07.1` and recalculated Git blob SHA-1 / byte counts for every changed manifest-listed file.
+- The Launcher port is implementation-only until local browser, identity rendering, clipboard, and storage-isolation tests pass.
