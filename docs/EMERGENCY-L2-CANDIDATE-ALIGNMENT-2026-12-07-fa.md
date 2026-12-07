@@ -107,3 +107,24 @@ The eleven runtime files listed under `emergencyOnlyChanges` are present among t
 ### Consequence
 
 The current Emergency candidate is not a clean, current snapshot of Live-Pack/main. Do not refresh the source commit field alone, and do not bulk-copy the 16 differing files: the eleven emergency-specific files carry namespace/cache isolation changes that must be preserved or deliberately redesigned. Line 2 must inspect semantic diffs, dependency closure and route references, then regenerate the manifest/build identity from the final exact candidate tree. Line 3 must independently reconcile the handoff before any promotion.
+
+
+## Semantic review of differing blobs — 2026-12-07
+
+Line-level review of the differing paths establishes that the drift is not exclusively storage namespacing:
+
+- **Emergency-specific storage/cache adaptations (expected and must be retained unless a tested replacement is approved):** `nu-engine.js`, `nu-exchange-engines.js`, `nu-exchange-guard.js`, `nu-exchange-lock.js`, `nu-exchange-sw.js`, `nu-exchange-visuals.js`, `nu-exchange.js`, and `nu-health.js` differ in Emergency-prefixed localStorage/cache identifiers. These prevent collisions on the shared GitHub Pages origin.
+- **Gameplay behavior drift:** `nu-games.js` differs beyond storage keys. Emergency exposes a separate `random-games.html` route and links Random Game to that route; current Main instead wires an inline random-game action and describes a different selection pool. Emergency also retains the old shop-guide storage key. This is a functional/version difference, not merely namespace isolation.
+- **Launcher feature drift:** Emergency `nu-launcher.js` is substantially shorter (28 lines versus 67) and contains the older calibration-only behavior. Current Main `launcher.html`, `nu-launcher.js`, and `nu-launcher.css` include an Identities tab and identity registry presentation. Emergency does not contain that feature set. Copying Main launcher code verbatim would also overwrite Emergency storage namespace; a deliberate port and tests are required.
+- **Main entry divergence:** current Main `index.html` includes the Main/Emergency picker and iframe integration. Emergency `index.html` is the older runtime entry loaded by the Emergency integrity wrapper. This dependency must be treated as an explicit integration decision, not blindly synchronized.
+- **Pixel Art Studio:** current Main and Emergency differ only by a visible test-candidate banner in the fetched line diff; the historical GAME LIBRARY-link issue from the older 2026-12-01 audit is not present as a difference between these two current file blobs.
+- **Build metadata:** Emergency build-info has older source/QA references and a much smaller schema than current Main build-info; it must be regenerated for the actual Emergency candidate rather than copied as-is.
+
+### Required corrections before the candidate can be called aligned
+
+1. Preserve and test Emergency storage/cache isolation across all shared-origin modules.
+2. Port the current Launcher Identities capability while retaining Emergency-specific key namespaces and adding the identity data contract to the manifest.
+3. Resolve the Random Game route/model difference; either port the current Main behavior or document an approved Emergency-only route with dependency closure.
+4. Decide whether the Main/Emergency picker belongs only in the canonical public shell; do not make Emergency runtime recursively or independently public.
+5. Regenerate build-info and manifest from the completed candidate tree and exact source provenance.
+6. Re-run the full static, route, dependency, storage-isolation and browser/device test matrix.
