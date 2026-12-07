@@ -78,4 +78,16 @@
 - Manifest inventory read-back: 63 entries; 62 payload files (`verify=true`); empty `.nojekyll` is the only `verify=false` metadata exception. `integrityCheckedFileCount` was corrected to 62.
 - The manifest now explicitly records `NO_PUBLIC_DEPLOYMENT`, the historical incident URL (not an active test URL), and the observed repository setting `has_pages=true` with owner/admin action required.
 - The validator is not allowed to clear the Pages incident, alter QA states or promote the candidate.
-- Static validator workflow result on the new exact head is pending; do not mark it PASS until the run is read back.
+- Static validator run [47773869259](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47773869259) passed on exact SHA `fe62b395232cfb0d852bed8445c2bed60c0fa005`; the new `.2` runtime candidate requires a fresh run.
+
+
+## 9. Emergency demo shell and Launcher Identities alignment — 2026-12-07
+
+- `emergency-demo.html` now uses the same public demo visual language and approved welcome text: `Welcome to N.U — Public Test Demo`.
+- Pack version/source identifiers are kept out of the visible demo shell; exact build identity remains available in the manifest and Launcher Identities registry.
+- Current Main `launcher.html` and `nu-launcher.css` are ported; `nu-launcher.js` is ported with Emergency-only calibration, preference and motion keys.
+- `build-info.json` now matches the Emergency manifest source snapshot and package version and includes the current identity registry.
+- The machine QA wrapper check accepts the public demo status `DEMO READY` as well as the previous `EMERGENCY PACK VERIFIED` status.
+- The static validator now checks build-info/manifest consistency, Launcher Identities markup/registry UI and Emergency-only storage namespaces.
+- Generation-1 Random Games remains an intentional Emergency-only MiniGame chooser per the Line-1 classification and manual checklist; it is not to be deleted just because Main lacks that route.
+- Candidate version: `EMERGENCY-L2-CANDIDATE-2026-12-07.2`. Exact-candidate machine/static QA is pending until workflows finish on the new main SHA. Human QA and owner approval remain PENDING.

@@ -115,6 +115,24 @@ for (const file of manifest.files) {
 }
 for (const path of requiredPaths) requireValue(seen.has(path), `Required runtime file is absent from manifest: ${path}`);
 
+const buildInfo = JSON.parse(readFileSync(resolve(ROOT, "build-info.json"), "utf8"));
+requireValue(buildInfo.packageVersion === manifest.packVersion, "build-info packageVersion must match manifest packVersion.");
+requireValue(buildInfo.sourceCommit === manifest.sourceRuntimeCommit, "build-info sourceCommit must match manifest sourceRuntimeCommit.");
+requireValue(typeof buildInfo.identityId === "string" && buildInfo.identityId.length > 0, "Emergency build identity is missing.");
+const launcherHtml = readFileSync(resolve(ROOT, "launcher.html"), "utf8");
+const launcherJs = readFileSync(resolve(ROOT, "nu-launcher.js"), "utf8");
+const launcherCss = readFileSync(resolve(ROOT, "nu-launcher.css"), "utf8");
+const motionJs = readFileSync(resolve(ROOT, "nu-motion.js"), "utf8");
+requireValue(launcherHtml.includes('data-launcher-tab="identities"') && launcherHtml.includes('id="identity-view"'),
+  "Launcher Identities tab markup is missing.");
+requireValue(launcherJs.includes("loadIdentities") && launcherCss.includes(".identity-card"),
+  "Launcher Identities registry UI is incomplete.");
+requireValue(launcherJs.includes("nu-emergency-launcher-calibration-v1")
+  && launcherJs.includes("nu-emergency-launcher-preferences-v1")
+  && launcherJs.includes("nu-emergency-motion-level-v1")
+  && motionJs.includes("nu-emergency-motion-level-v1"),
+  "Emergency Launcher/motion storage namespaces are missing.");
+
 const optional = manifest.missingOptionalAssets || [];
 requireValue(Array.isArray(optional), "missingOptionalAssets must be an array.");
 for (const item of optional) {

@@ -1,11 +1,11 @@
 # چک‌لیست تست دستی Emergency Live-Pack
 
-Build identity: `EMERGENCY-SNAPSHOT-2026-12-02.2`
+Build identity: `EMERGENCY-L2-CANDIDATE-2026-12-07.2`
 Local preview entry: `http://localhost:8000/emergency-demo.html`
 
 ## A. بارگذاری پک
 - [ ] صفحه از پیش‌نمایش محلی Emergency باز می‌شود.
-- [ ] نسخه و Main source commit نمایش داده می‌شود.
+- [ ] متن Welcome مطابق مرجع نمایش داده می‌شود؛ شناسهٔ build و commit در گزارش tester ثبت می‌شود و در UI عمومی نمایش داده نمی‌شود.
 - [ ] health probe برابر status=ok است.
 - [ ] 62 فایل runtime با Git blob SHA-1 و byte-size تأیید می‌شوند؛ `.nojekyll` metadata از payload check مستثناست.
 - [ ] در صورت hash mismatch یا HTTP error بازی بارگذاری نمی‌شود.
@@ -36,7 +36,7 @@ Local preview entry: `http://localhost:8000/emergency-demo.html`
 نتیجهٔ انسانی تا زمان ثبت گزارش tester برابر PENDING است. هیچ‌یک از checkboxها به‌صورت خودکار PASS نمی‌شوند.
 
 
-## E. Generation 1 Random Games — Line-2 candidate checks
+## E. Generation 1 Random Games — intentional Emergency-only MiniGame chooser
 - [ ] Random Game card is visible in Generation 1 Library and opens the MiniGame chooser.
 - [ ] Pixel F1 Overtake starts, lane changes work, score increases on overtakes, collision ends the run.
 - [ ] Pixel Tank Battle starts, movement and firing work, targets can be cleared.
@@ -49,3 +49,14 @@ Local preview entry: `http://localhost:8000/emergency-demo.html`
 - [ ] No console errors, missing resources or unexpected network calls.
 
 These are manual checks, not auto-PASS. Record browser, viewport, exact candidate commit and evidence. Keep human acceptance PENDING until an actual tester report is recorded.
+
+
+## G. Launcher Identities — Line-2 candidate checks
+
+- [ ] Launcher opens and the CALIBRATION / IDENTITIES tabs are available.
+- [ ] IDENTITIES tab loads the registry from `build-info.json`.
+- [ ] Emergency candidate card displays the exact identity ID and pack version.
+- [ ] Machine QA, Human QA, Owner Approval and deployment states are not conflated.
+- [ ] COPY IDENTITY control copies the identity record without exposing local save data.
+- [ ] Launcher calibration, preferences and motion state use Emergency-only storage keys.
+- [ ] Main canonical storage keys remain untouched.

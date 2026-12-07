@@ -82,3 +82,14 @@ The repository workflow is a no-op safety guard. Pushes to this candidate worksp
 - The manifest now records candidate-only lifecycle, the current Pages settings observation (`has_pages=true`), stale-source comparisons, and the latest exact-main machine QA evidence.
 - Manifest inventory: 63 entries; 62 payload entries verified; empty `.nojekyll` is the sole metadata exception.
 - This gate is independent of browser QA, Human QA, Owner Approval and Line-3 promotion.
+
+
+## Local browser preview — Line 2 only
+
+From the repository root, run:
+
+```bash
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000/emergency-demo.html`. Use the local preview only; do not use the historical GitHub Pages URL. The Emergency Pages setting is still reported as enabled, and the owner/admin must disable it in Settings. The no-op guard blocks new deployment jobs but does not disable the Pages setting or remove historical deployments.

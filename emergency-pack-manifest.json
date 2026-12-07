@@ -1,7 +1,7 @@
 {
   "schema": "NUGS-EMERGENCY-PACK/1",
   "packId": "NUGS-EMERGENCY-LIVE-PACK",
-  "packVersion": "EMERGENCY-SNAPSHOT-2026-12-02.2",
+  "packVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.2",
   "status": "MANUAL-DEMO-CANDIDATE",
   "temporary": true,
   "createdDate": "2026-12-01",
@@ -67,8 +67,8 @@
     },
     {
       "path": "build-info.json",
-      "gitBlobSha": "8d9c5fb0838f6a27314b00d8de6451113d829aa8",
-      "bytes": 618,
+      "gitBlobSha": "efd1eddecfda6508ad2b034abe71af2d8132fd3e",
+      "bytes": 7085,
       "verify": true
     },
     {
@@ -97,8 +97,8 @@
     },
     {
       "path": "launcher.html",
-      "gitBlobSha": "231dd8210329d310ad2accf6f47c45a943c331ca",
-      "bytes": 10289,
+      "gitBlobSha": "fa52f4de79bf6cdd0e6884ace373fe7385401a71",
+      "bytes": 11490,
       "verify": true
     },
     {
@@ -271,14 +271,14 @@
     },
     {
       "path": "nu-launcher.css",
-      "gitBlobSha": "3e67e7907e4ea4321f8447a2e7bca00cc5c4ecaf",
-      "bytes": 6005,
+      "gitBlobSha": "92dbc31398e5e570acdd6f0a9496b5ed25c7c1b0",
+      "bytes": 8601,
       "verify": true
     },
     {
       "path": "nu-launcher.js",
-      "gitBlobSha": "c57bdc89b423d1724998237d96ba66947692c6e4",
-      "bytes": 10555,
+      "gitBlobSha": "5935d04fd9f82c1b9cda21c047c4bdd480722fa3",
+      "bytes": 18085,
       "verify": true
     },
     {
@@ -418,20 +418,33 @@
     "manualBrowserQa": "PENDING",
     "humanAcceptance": "PENDING",
     "lastMachineQa": {
-      "status": "PASS",
-      "exactCommit": "8093d84d2522ddf79c4bb93c44733335c2f9ebac",
-      "runId": 47773549044,
-      "artifactId": 16038808500,
-      "artifactName": "emergency-machine-qa-47773549044",
-      "artifactSha256": "32eaee2486a038877bc16dccf09a07a66183d9f8605e6658de4f93082ae868fc",
-      "artifactExpiresAt": "2026-12-21T07:39:57Z",
-      "checks": {
-        "unitTests": "PASS",
-        "manifestIntegrity": "PASS",
-        "healthProbe": "PASS",
-        "wrapper": "PASS",
-        "desktopChromium": "PASS",
-        "mobileChromium": "PASS"
+      "status": "PENDING",
+      "candidateVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.2",
+      "reason": "Runtime and wrapper files changed after the previous successful run.",
+      "previousSuccessfulRun": {
+        "status": "PASS",
+        "exactCommit": "fe62b395232cfb0d852bed8445c2bed60c0fa005",
+        "machineRunId": 47773869151,
+        "artifactId": 16039402477,
+        "artifactSha256": "6814c88877d0e6919681ffed17c94c5f026872d72219b9dec08148721b1f911a"
+      }
+    },
+    "lastStaticValidation": {
+      "status": "PENDING",
+      "candidateVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.2",
+      "previousSuccessfulRun": {
+        "status": "PASS",
+        "exactCommit": "fe62b395232cfb0d852bed8445c2bed60c0fa005",
+        "runId": 47773869259
+      }
+    },
+    "lastNoDeployGuard": {
+      "status": "PENDING",
+      "candidateVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.2",
+      "previousSuccessfulRun": {
+        "status": "PASS",
+        "exactCommit": "fe62b395232cfb0d852bed8445c2bed60c0fa005",
+        "runId": 47773869254
       }
     }
   },
@@ -495,7 +508,8 @@
     "nu-exchange-lock.js",
     "nu-exchange-visuals.js",
     "nu-games.js",
-    "nu-exchange-sw.js"
+    "nu-exchange-sw.js",
+    "random-games.html"
   ],
   "integrityCheckedFileCount": 62,
   "updatedDate": "2026-12-07",
@@ -508,7 +522,7 @@
     "line3PromotionRequired": true,
     "promotionEligible": false,
     "assessedAt": "2026-12-07",
-    "currentEmergencyHead": "ffa75152b93a20d3e87254e5326378e5dd5bad13",
+    "currentEmergencyHead": "fe62b395232cfb0d852bed8445c2bed60c0fa005",
     "currentMainHead": "907ed843bdd00f9237afcc0ba74a0543f58d076c",
     "candidateRepositoryHeadAtGateInstall": "8093d84d2522ddf79c4bb93c44733335c2f9ebac",
     "sourceSnapshotAssessment": "STALE_RELATIVE_TO_CURRENT_MAIN",
@@ -519,18 +533,23 @@
     },
     "manifestPathComparison": {
       "verifiedPaths": 62,
-      "identicalBlobPaths": 45,
-      "differentBlobPaths": 16,
+      "identicalBlobPaths": 47,
+      "differentBlobPaths": 14,
       "missingInMain": [
         "random-games.html"
-      ]
+      ],
+      "missingInMainDisposition": "INTENTIONAL EMERGENCY-ONLY GENERATION-1 MINIGAME CHOOSER per MANUAL-QA-CHECKLIST-fa.md and Line-1 classification; preserve."
     },
     "blockers": [
-      "17 shared paths differ from the current Main Live-Pack tree and have not all been dispositioned",
-      "The 62 manifest-verified runtime paths include 16 differing blobs and random-games.html is absent from current Main",
-      "Manual browser QA and Human Acceptance remain PENDING",
-      "Emergency repository Pages setting remains enabled (has_pages=true); owner/admin action is required",
-      "Main Live-Pack currently exposes an Emergency selector that points to the historical Emergency Pages URL; that Main-side route conflicts with the ratified candidate-only policy and requires separate owner-governed correction"
-    ]
+      "14 shared manifest-verified runtime paths still differ from current Main and require per-file disposition; Emergency storage/cache namespaces must be preserved.",
+      "random-games.html is an intentional Emergency-only Generation-1 MiniGame chooser per Line-1 classification and the manual checklist; do not remove it as an orphan.",
+      "Emergency source runtime remains based on Main snapshot fef2eccca1cb0cb39b1e8a26040326f5b3f17f43; full provenance/functional reconciliation with current Main 907ed843bdd00f9237afcc0ba74a0543f58d076c remains open.",
+      "Exact candidate machine/static QA for version EMERGENCY-L2-CANDIDATE-2026-12-07.2 is pending.",
+      "Manual browser QA and Human Acceptance remain PENDING.",
+      "Emergency repository Pages setting remains enabled (has_pages=true); owner/admin action is required.",
+      "Main Live-Pack still exposes an Emergency selector pointing to the historical Emergency Pages URL; Main-side correction is outside Line-2 write scope.",
+      "Optional visual asset assets/nu-celestial-city.png remains absent; procedural fallback requires manual browser confirmation."
+    ],
+    "candidateRepositoryHeadBeforeRuntimeRefresh": "fe62b395232cfb0d852bed8445c2bed60c0fa005"
   }
 }
