@@ -90,4 +90,13 @@
 - The machine QA wrapper check accepts the public demo status `DEMO READY` as well as the previous `EMERGENCY PACK VERIFIED` status.
 - The static validator now checks build-info/manifest consistency, Launcher Identities markup/registry UI and Emergency-only storage namespaces.
 - Generation-1 Random Games remains an intentional Emergency-only MiniGame chooser per the Line-1 classification and manual checklist; it is not to be deleted just because Main lacks that route.
-- Candidate version: `EMERGENCY-L2-CANDIDATE-2026-12-07.2`. Exact-candidate machine/static QA is pending until workflows finish on the new main SHA. Human QA and owner approval remain PENDING.
+- Candidate version: `EMERGENCY-L2-CANDIDATE-2026-12-07.3`. Exact-candidate machine/static QA is pending until workflows finish on the new main SHA. Human QA and owner approval remain PENDING.
+
+
+## 10. Error diagnostics and expanded browser gate — 2026-12-07
+
+- Failure panel now preserves the exact failed path and reason; the game iframe remains closed on verification failure.
+- Optional-asset warning lists the missing asset path and fallback reason.
+- Desktop/mobile Chromium smoke now opens Launcher Identities, checks the Emergency identity card and COPY IDENTITY control, in addition to the game-launch/Gateway-return path.
+- Static validator checks the same wrapper diagnostic contract and includes a negative fixture for generic-only error output.
+- Candidate version: `EMERGENCY-L2-CANDIDATE-2026-12-07.3`. Exact-candidate machine QA, static validation and no-deploy guard are pending.

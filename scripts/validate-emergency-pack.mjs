@@ -132,6 +132,11 @@ requireValue(launcherJs.includes("nu-emergency-launcher-calibration-v1")
   && launcherJs.includes("nu-emergency-motion-level-v1")
   && motionJs.includes("nu-emergency-motion-level-v1"),
   "Emergency Launcher/motion storage namespaces are missing.");
+const demoWrapper = readFileSync(resolve(ROOT, "emergency-demo.html"), "utf8");
+requireValue(demoWrapper.includes("Welcome to N.U — Public Test Demo")
+  && demoWrapper.includes("String(message")
+  && demoWrapper.includes("missing.map"),
+  "Local demo wrapper must show exact verification errors and optional-asset paths.");
 
 const optional = manifest.missingOptionalAssets || [];
 requireValue(Array.isArray(optional), "missingOptionalAssets must be an array.");

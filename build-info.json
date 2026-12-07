@@ -11,7 +11,7 @@
   "candidateArchiveCommit": "ffb728488fe0412f17179434f9ebf3f1eb03328c",
   "product": "N.U Interactive World",
   "generation": 1,
-  "packageVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.2",
+  "packageVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.3",
   "launcherVersion": "0.1.1-preview",
   "entry": "index.html",
   "modules": [
@@ -158,5 +158,5 @@
       }
     ]
   },
-  "notes": "Emergency candidate remains based on Live-Pack snapshot fef2eccca1cb0cb39b1e8a26040326f5b3f17f43. The current Main Launcher Identities presentation and registry are ported from Live-Pack main 907ed843bdd00f9237afcc0ba74a0543f58d076c while retaining Emergency-only browser storage keys. Generation-1 Random Games remains an intentional Emergency-only MiniGame chooser. Exact-candidate machine QA, Human QA and owner approval are pending; local preview only."
+  "notes": "Emergency candidate remains based on Live-Pack snapshot fef2eccca1cb0cb39b1e8a26040326f5b3f17f43. The current Main Launcher Identities presentation and registry are ported from Live-Pack main 907ed843bdd00f9237afcc0ba74a0543f58d076c while retaining Emergency-only browser storage keys. Generation-1 Random Games remains an intentional Emergency-only MiniGame chooser. Exact-candidate machine QA, Human QA and owner approval are pending; local preview only. Wrapper diagnostics now report exact failed file paths/reasons and optional asset paths; browser smoke includes the Launcher Identities view. Exact-candidate machine/static QA is pending."
 }

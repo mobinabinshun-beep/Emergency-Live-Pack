@@ -10,7 +10,7 @@
 <script>
 (function(){"use strict";
 var statusEl=document.getElementById("status"),headline=document.getElementById("headline"),detail=document.getElementById("detail"),bar=document.getElementById("bar"),warning=document.getElementById("warning"),failure=document.getElementById("failure"),frame=document.getElementById("game");
-function fail(message){statusEl.textContent="PACK CHECK FAILED";statusEl.style.color="#ff9b9b";headline.textContent="Welcome to N.U — Public Test Demo";failure.style.display="block";failure.textContent="The demo could not be verified and was not opened. Please try again later.";frame.hidden=true;}
+function fail(message){statusEl.textContent="PACK CHECK FAILED";statusEl.style.color="#ff9b9b";headline.textContent="Welcome to N.U — Public Test Demo";failure.style.display="block";failure.textContent="The demo could not be verified and was not opened: "+String(message||"unknown verification error");frame.hidden=true;}
 function hex(buffer){return Array.from(new Uint8Array(buffer)).map(function(x){return x.toString(16).padStart(2,"0");}).join("");}
 function gitBlobSha(bytes){var prefix=new TextEncoder().encode("blob "+bytes.length+"\0"),all=new Uint8Array(prefix.length+bytes.length);all.set(prefix);all.set(bytes,prefix.length);return crypto.subtle.digest("SHA-1",all).then(hex);}
 function urlFor(path,version){return "./"+path.split("/").map(encodeURIComponent).join("/")+"?emergency-pack="+encodeURIComponent(version);}
@@ -25,7 +25,7 @@ async function run(){
  var queue=manifest.files.filter(function(file){return file.verify!==false;}),cursor=0,verified=0,errors=[];headline.textContent="Welcome to N.U — Public Test Demo";detail.textContent="Preparing the interactive demo. Please wait.";
  async function worker(){while(true){var index=cursor++;if(index>=queue.length)return;var file=queue[index];try{await verifyFile(file,manifest.packVersion);verified++;}catch(e){errors.push(String(e.message||e));}var pct=Math.round(((verified+errors.length)/queue.length)*100);bar.style.width=pct+"%";detail.textContent="Preparing the interactive demo. Please wait.";}}
  await Promise.all([worker(),worker(),worker(),worker()]);if(errors.length){fail(errors.slice(0,5).join(" | "));return;}
- var missing=manifest.missingOptionalAssets||[];if(missing.length){warning.style.display="block";warning.textContent="Some optional visual elements are unavailable. The demo will use its built-in visual fallback.";}
+ var missing=manifest.missingOptionalAssets||[];if(missing.length){warning.style.display="block";warning.textContent="Optional visual assets unavailable: "+missing.map(function(item){return item.path+" — "+(item.reason||"not present");}).join("; ")+". The built-in visual fallback will be used.";}
  statusEl.textContent="DEMO READY";statusEl.style.color="#a7ff62";headline.textContent="Welcome to N.U — Public Test Demo";detail.textContent="The interactive demo is ready.";
  frame.src="./index.html?emergency-pack="+encodeURIComponent(manifest.packVersion);frame.hidden=false;
 }

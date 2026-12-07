@@ -56,7 +56,7 @@ def inspect(root=ROOT):
     add("health", health_ok, "health.txt status probe")
     try:
         wrapper = (root / "emergency-demo.html").read_text(encoding="utf-8")
-        wrapper_ok = all(token in wrapper for token in ("emergency-pack-manifest.json", "crypto.subtle", "health.txt", "index.html"))
+        wrapper_ok = (all(token in wrapper for token in ("emergency-pack-manifest.json", "crypto.subtle", "health.txt", "index.html", "Welcome to N.U — Public Test Demo", "String(message", "missing.map")) and "id=\"version\"" not in wrapper and "id=\"source\"" not in wrapper)
     except Exception:
         wrapper_ok = False
     add("wrapper", wrapper_ok, "Integrity wrapper prerequisites")

@@ -93,3 +93,11 @@ python3 -m http.server 8000
 ```
 
 Open `http://localhost:8000/emergency-demo.html`. Use the local preview only; do not use the historical GitHub Pages URL. The Emergency Pages setting is still reported as enabled, and the owner/admin must disable it in Settings. The no-op guard blocks new deployment jobs but does not disable the Pages setting or remove historical deployments.
+
+
+## Candidate 0.3 — error diagnostics and browser QA
+
+- Version: `EMERGENCY-L2-CANDIDATE-2026-12-07.3`.
+- Local preview shell now shows the exact failed file path/reason and names each missing optional asset with its fallback reason.
+- The machine browser smoke now opens Launcher Identities, verifies the Emergency identity card and copy control on desktop and mobile, in addition to game launch and Gateway return.
+- Exact-candidate machine/static QA is pending; prior candidate 0.2 passed all three gates on its exact SHA.

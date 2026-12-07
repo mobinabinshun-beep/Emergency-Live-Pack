@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.emergency_machine_qa import blob_sha, inspect
+from tools.emergency_machine_qa import ROOT, blob_sha, inspect
 
 
 class EmergencyMachineQATests(unittest.TestCase):
@@ -33,6 +33,24 @@ class EmergencyMachineQATests(unittest.TestCase):
             report = inspect(root)
             self.assertEqual(report["machine_qa_status"], "PASS")
             self.assertEqual(report["publication_gate"], "BLOCKED")
+
+    def test_failure_report_preserves_path_and_optional_asset_reason(self):
+        wrapper = (ROOT / "emergency-demo.html").read_text(encoding="utf-8")
+        self.assertIn("String(message", wrapper)
+        self.assertIn("missing.map", wrapper)
+
+    def test_launcher_identity_contract_is_present(self):
+        launcher_html = (ROOT / "launcher.html").read_text(encoding="utf-8")
+        launcher_js = (ROOT / "nu-launcher.js").read_text(encoding="utf-8")
+        launcher_css = (ROOT / "nu-launcher.css").read_text(encoding="utf-8")
+        motion_js = (ROOT / "nu-motion.js").read_text(encoding="utf-8")
+        self.assertIn('data-launcher-tab="identities"', launcher_html)
+        self.assertIn("loadIdentities", launcher_js)
+        self.assertIn(".identity-card", launcher_css)
+        self.assertIn("nu-emergency-launcher-calibration-v1", launcher_js)
+        self.assertIn("nu-emergency-launcher-preferences-v1", launcher_js)
+        self.assertIn("nu-emergency-motion-level-v1", launcher_js)
+        self.assertIn("nu-emergency-motion-level-v1", motion_js)
 
     def test_path_traversal_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:

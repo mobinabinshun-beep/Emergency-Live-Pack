@@ -19,6 +19,7 @@ function copyFixture() {
   }
   mkdirSync(resolve(dir, ".github/workflows"), { recursive: true });
   writeFileSync(resolve(dir, ".github/workflows/deploy-emergency-pages.yml"), sourceGuard);
+  writeFileSync(resolve(dir, "emergency-demo.html"), readFileSync(resolve(root, "emergency-demo.html"), "utf8"));
   return dir;
 }
 function runFixture(change) {
@@ -58,6 +59,10 @@ expectReject("missing required file", runFixture((m, dir) => {
   rmSync(resolve(dir, "health.txt"), { force: true });
 }));
 expectReject("public deployment policy enabled", runFixture(m => { m.candidateLifecycle.publicDeploymentAllowed = true; }));
+expectReject("generic-only demo failure message", runFixture((m, dir) => {
+  const path = resolve(dir, "emergency-demo.html");
+  writeFileSync(path, readFileSync(path, "utf8").replace("String(message", "generic error"));
+}));
 expectReject("Pages write permission in deployment guard", runFixture((m, dir) => {
   writeFileSync(resolve(dir, ".github/workflows/deploy-emergency-pages.yml"), "permissions:\n  pages: write\n");
 }));

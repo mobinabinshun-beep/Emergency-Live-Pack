@@ -1,7 +1,7 @@
 {
   "schema": "NUGS-EMERGENCY-PACK/1",
   "packId": "NUGS-EMERGENCY-LIVE-PACK",
-  "packVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.2",
+  "packVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.3",
   "status": "MANUAL-DEMO-CANDIDATE",
   "temporary": true,
   "createdDate": "2026-12-01",
@@ -67,8 +67,8 @@
     },
     {
       "path": "build-info.json",
-      "gitBlobSha": "efd1eddecfda6508ad2b034abe71af2d8132fd3e",
-      "bytes": 7085,
+      "gitBlobSha": "af7e434f2c0516abc3c1f5de3ce13dd3505c661c",
+      "bytes": 7273,
       "verify": true
     },
     {
@@ -419,32 +419,32 @@
     "humanAcceptance": "PENDING",
     "lastMachineQa": {
       "status": "PENDING",
-      "candidateVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.2",
-      "reason": "Runtime and wrapper files changed after the previous successful run.",
+      "candidateVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.3",
+      "reason": "Wrapper diagnostics and browser smoke expanded; exact candidate gates must rerun.",
       "previousSuccessfulRun": {
         "status": "PASS",
-        "exactCommit": "fe62b395232cfb0d852bed8445c2bed60c0fa005",
-        "machineRunId": 47773869151,
-        "artifactId": 16039402477,
-        "artifactSha256": "6814c88877d0e6919681ffed17c94c5f026872d72219b9dec08148721b1f911a"
+        "exactCommit": "4235acc5a304d92848b00d8ac05a198a6ae78821",
+        "runId": 47774740910,
+        "artifactId": 16038793933,
+        "artifactSha256": "49c28e3c90cc9d5f544912cc33c148c43dfa9bbcdfad4aae85745c12835ceaaa"
       }
     },
     "lastStaticValidation": {
       "status": "PENDING",
-      "candidateVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.2",
+      "candidateVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.3",
       "previousSuccessfulRun": {
         "status": "PASS",
-        "exactCommit": "fe62b395232cfb0d852bed8445c2bed60c0fa005",
-        "runId": 47773869259
+        "exactCommit": "4235acc5a304d92848b00d8ac05a198a6ae78821",
+        "runId": 47774740824
       }
     },
     "lastNoDeployGuard": {
       "status": "PENDING",
-      "candidateVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.2",
+      "candidateVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.3",
       "previousSuccessfulRun": {
         "status": "PASS",
-        "exactCommit": "fe62b395232cfb0d852bed8445c2bed60c0fa005",
-        "runId": 47773869254
+        "exactCommit": "4235acc5a304d92848b00d8ac05a198a6ae78821",
+        "runId": 47774740839
       }
     }
   },
@@ -522,14 +522,58 @@
     "line3PromotionRequired": true,
     "promotionEligible": false,
     "assessedAt": "2026-12-07",
-    "currentEmergencyHead": "fe62b395232cfb0d852bed8445c2bed60c0fa005",
+    "currentEmergencyHead": "4235acc5a304d92848b00d8ac05a198a6ae78821",
     "currentMainHead": "907ed843bdd00f9237afcc0ba74a0543f58d076c",
     "candidateRepositoryHeadAtGateInstall": "8093d84d2522ddf79c4bb93c44733335c2f9ebac",
     "sourceSnapshotAssessment": "STALE_RELATIVE_TO_CURRENT_MAIN",
     "treeComparison": {
       "commonPaths": 64,
-      "identicalBlobPaths": 47,
-      "differentBlobPaths": 17
+      "identicalBlobPaths": 49,
+      "differentBlobPaths": 15,
+      "emergencyOnlyPaths": 18,
+      "mainOnlyPaths": 3,
+      "differentPaths": [
+        "N.U-G.S-NAMING.md",
+        "build-info.json",
+        "index.html",
+        "nu-engine.js",
+        "nu-exchange-engines.js",
+        "nu-exchange-guard.js",
+        "nu-exchange-lock.js",
+        "nu-exchange-sw.js",
+        "nu-exchange-visuals.js",
+        "nu-exchange.js",
+        "nu-games.js",
+        "nu-health.js",
+        "nu-launcher.js",
+        "nu-motion.js",
+        "pixel-art-studio.html"
+      ],
+      "emergencyOnly": [
+        ".github/workflows/deploy-emergency-pages.yml",
+        ".github/workflows/emergency-candidate-validation.yml",
+        ".github/workflows/emergency-machine-qa.yml",
+        "AGENTS.md",
+        "EMERGENCY-PACK-CONTRACT-fa.md",
+        "MACHINE-QA-ARM-fa.md",
+        "MANUAL-QA-CHECKLIST-fa.md",
+        "MANUAL-QA-EXECUTION-2026-12-01-fa.md",
+        "README.md",
+        "docs/operations/MAIN-EMERGENCY-TEAM-HANDOFF-2026-12-03.md",
+        "emergency-demo.html",
+        "emergency-pack-manifest.json",
+        "random-games.html",
+        "requirements-machine-qa.txt",
+        "scripts/test-emergency-pack-validator.mjs",
+        "scripts/validate-emergency-pack.mjs",
+        "tests/test_emergency_machine_qa.py",
+        "tools/emergency_machine_qa.py"
+      ],
+      "mainOnly": [
+        ".github/workflows/continuous-pages-deploy.yml",
+        "N.U-GAME-STUDIO-REPOSITORY-BOUNDARY-fa.md",
+        "assets/nu-celestial-city.png"
+      ]
     },
     "manifestPathComparison": {
       "verifiedPaths": 62,
@@ -544,12 +588,12 @@
       "14 shared manifest-verified runtime paths still differ from current Main and require per-file disposition; Emergency storage/cache namespaces must be preserved.",
       "random-games.html is an intentional Emergency-only Generation-1 MiniGame chooser per Line-1 classification and the manual checklist; do not remove it as an orphan.",
       "Emergency source runtime remains based on Main snapshot fef2eccca1cb0cb39b1e8a26040326f5b3f17f43; full provenance/functional reconciliation with current Main 907ed843bdd00f9237afcc0ba74a0543f58d076c remains open.",
-      "Exact candidate machine/static QA for version EMERGENCY-L2-CANDIDATE-2026-12-07.2 is pending.",
+      "Exact candidate machine/static QA for version EMERGENCY-L2-CANDIDATE-2026-12-07.3 is pending.",
       "Manual browser QA and Human Acceptance remain PENDING.",
       "Emergency repository Pages setting remains enabled (has_pages=true); owner/admin action is required.",
       "Main Live-Pack still exposes an Emergency selector pointing to the historical Emergency Pages URL; Main-side correction is outside Line-2 write scope.",
       "Optional visual asset assets/nu-celestial-city.png remains absent; procedural fallback requires manual browser confirmation."
     ],
-    "candidateRepositoryHeadBeforeRuntimeRefresh": "fe62b395232cfb0d852bed8445c2bed60c0fa005"
+    "candidateRepositoryHeadBeforeRuntimeRefresh": "4235acc5a304d92848b00d8ac05a198a6ae78821"
   }
 }
