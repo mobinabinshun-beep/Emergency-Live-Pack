@@ -139,4 +139,4 @@ In addition to the demo-shell alignment, the branch now ports the current Main L
 - `build-info.json` now identifies the Emergency candidate source as Live-Pack commit `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43`, removes unrelated historical machine-run claims, and reports exact-candidate machine QA as NOT-RUN.
 - `emergency-pack-manifest.json` is refreshed to `EMERGENCY-L2-CANDIDATE-2026-12-07.1`; SHA-1 Git blob and byte-count entries were recomputed for `launcher.html`, `nu-launcher.js`, `nu-launcher.css`, and `build-info.json`.
 
-Static read-back of these files and namespace strings is pending final confirmation. No browser test or full candidate gate is claimed.
+Read-back verified: all four changed manifest-listed runtime files match the refreshed Git blob SHA-1 and byte counts; Emergency Launcher storage keys match the Emergency motion runtime key. The demo wrapper and README were also read back. No browser test or full candidate gate is claimed.
