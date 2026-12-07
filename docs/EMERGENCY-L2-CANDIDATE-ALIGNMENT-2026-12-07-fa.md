@@ -24,7 +24,7 @@
 | Source provenance | `emergency-pack-manifest.json` | Manifest still points to Live-Pack source `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43`, pack version `EMERGENCY-SNAPSHOT-2026-12-02.2`, and 63 source files. | Reconcile against current Live-Pack exact HEAD and regenerate the entire dependency-closed candidate; do not relabel old bytes as current. |
 | Build identity | `build-info.json` | Its source repository is the product repo and source commit is `2b80544b35e2be4145c6b696521859fcc46399d6`; this does not match the Emergency manifest source ref. | Regenerate build-info from verified candidate provenance; preserve old evidence as historical. |
 | Binary asset | Manifest `missingOptionalAssets` | `assets/nu-celestial-city.png` (2,467,298 bytes) was not transferred; fallback is declared but visual parity is incomplete. | Obtain/transfer from an authorized source, or record owner-approved omission and verify fallback. |
-| Integrity coverage | Manifest | 61 files marked verify=true; `.nojekyll` is verify=false. The manifest does not prove current source parity. | Rebuild path-by-path with byte count, Git blob SHA, dependency closure and read-back. |
+| Integrity coverage | Current manifest read-back | 63 entries: 62 marked verify=true and `.nojekyll` verify=false. The historical 2026-12-01 audit recorded 61/61 under the then-current manifest; current manifest count differs. | Rebuild path-by-path with byte count, Git blob SHA, dependency closure and read-back. |
 | Historical code deviation | L1/L2 static audit 2026-12-01 | `pixel-art-studio.html` had an undeclared removal of the GAME LIBRARY header link. | Re-check current source/candidate and restore or document only after exact comparison. |
 | Deployment governance | README + manifest | Historical Emergency Pages deployments occurred without owner release approval; no-op guard prevents new workflow deploys but does not disable the Pages site or erase past deployments. | Keep the guard; owner/admin must independently disable candidate Pages in Settings. No deployment from this branch. |
 | QA and acceptance | Manifest, README, QA ledger | Browser QA, independent Human QA and owner acceptance remain pending. | Run local browser/device matrix, record evidence, then independent tester and owner decisions separately. |
@@ -69,3 +69,41 @@
 ## Additional public-demo integration conflict
 
 The current public product entry `mobinabinshun-beep/mobinabinshun-beep/index.html` contains a two-choice Main/Emergency picker and loads `https://mobinabinshun-beep.github.io/Emergency-Live-Pack/emergency-demo.html?embedded=1` in an iframe. This is directly relevant to the requested demo-page parity, but it conflicts with the active Single-Pack rule and the owner clarification that Emergency is a candidate workspace only. The current operation did not modify the public product repository or the public entry page. Before any public-facing Emergency selector is retained, the owner must resolve this conflict explicitly under the active protocol; absent such an approved exception, the Emergency candidate must remain a local/offline preview and the public demo must use only the canonical Live-Pack runtime.
+
+
+## Full manifest-path pairwise blob comparison — 2026-12-07
+
+Compared every manifest path marked `verify=true` (62 paths) between Emergency-Live-Pack default branch and Live-Pack/main. Live-Pack main was independently pinned to `907ed843bdd00f9237afcc0ba74a0543f58d076c`.
+
+- 45 paths: Emergency and Main Git blob SHA identical.
+- 16 paths: both repositories contain the file, but Git blob SHA differs.
+- 1 path: `random-games.html` exists in Emergency but could not be fetched from Live-Pack/main (source-path absence at the current ref; no inference about older refs).
+- `.nojekyll`: excluded from integrity verification by the manifest.
+- No file contents were overwritten as part of this comparison. Blob inequality is a change signal, not proof that the change is defective; semantic diffs still need review.
+
+### Differing paths (16)
+
+```text
+build-info.json
+index.html
+launcher.html
+nu-engine.js
+nu-exchange-engines.js
+nu-exchange-guard.js
+nu-exchange-lock.js
+nu-exchange-sw.js
+nu-exchange-visuals.js
+nu-exchange.js
+nu-games.js
+nu-health.js
+nu-launcher.css
+nu-launcher.js
+nu-motion.js
+pixel-art-studio.html
+```
+
+The eleven runtime files listed under `emergencyOnlyChanges` are present among these differences. Five additional paths are not listed as emergency-only changes: `build-info.json`, `index.html`, `launcher.html`, `nu-launcher.css`, and `pixel-art-studio.html`. The unlisted differences require explicit disposition. `random-games.html` requires a decision on whether it is an Emergency-only route or an obsolete/orphaned file.
+
+### Consequence
+
+The current Emergency candidate is not a clean, current snapshot of Live-Pack/main. Do not refresh the source commit field alone, and do not bulk-copy the 16 differing files: the eleven emergency-specific files carry namespace/cache isolation changes that must be preserved or deliberately redesigned. Line 2 must inspect semantic diffs, dependency closure and route references, then regenerate the manifest/build identity from the final exact candidate tree. Line 3 must independently reconcile the handoff before any promotion.
