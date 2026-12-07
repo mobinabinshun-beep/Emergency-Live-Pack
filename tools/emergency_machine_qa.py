@@ -125,9 +125,20 @@ def browser_smoke(root=ROOT):
                     gateway_back.wait_for(state="visible", timeout=5000)
                     gateway_back.click()
                     game.locator("#home-view.active").wait_for(state="visible", timeout=15000)
+
+                    launcher_page = context.new_page()
+                    launcher_page.on("pageerror", lambda error: errors.append(str(error)))
+                    launcher_page.goto(base + "/launcher.html", wait_until="networkidle", timeout=45000)
+                    launcher_page.locator("#tab-identities").click()
+                    launcher_page.locator("#identity-view").wait_for(state="visible", timeout=10000)
+                    identity_cards = launcher_page.locator("#candidate-identity-list .identity-card")
+                    identity_cards.first.wait_for(state="visible", timeout=15000)
+                    expected_identity = json.loads((root / "build-info.json").read_text(encoding="utf-8")).get("identityId")
+                    assert expected_identity and expected_identity in identity_cards.first.inner_text(), "Emergency identity card missing exact build identity"
+                    assert identity_cards.first.locator("button", has_text="COPY IDENTITY").is_visible(), "identity copy control missing"
                     assert not errors, "JavaScript page error"
                     results.append({"name": name, "status": "PASS", "game_cards": count,
-                                    "detail": "verified, launched a game and returned to library"})
+                                    "detail": "verified pack, launched a game, returned through Gateway and loaded Launcher Identities"})
                     context.close()
             finally:
                 browser.close()

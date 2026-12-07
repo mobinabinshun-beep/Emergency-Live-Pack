@@ -17,7 +17,7 @@ class EmergencyMachineQATests(unittest.TestCase):
             (root / "fixture.txt").write_bytes(payload)
             (root / "health.txt").write_text("status=ok\n", encoding="utf-8")
             (root / "emergency-demo.html").write_text(
-                "emergency-pack-manifest.json crypto.subtle health.txt index.html", encoding="utf-8"
+                "emergency-pack-manifest.json crypto.subtle health.txt index.html Welcome to N.U — Public Test Demo String(message missing.map", encoding="utf-8"
             )
             manifest = {
                 "schema": "NUGS-EMERGENCY-PACK/1",
@@ -57,7 +57,7 @@ class EmergencyMachineQATests(unittest.TestCase):
             root = Path(temp)
             (root / "health.txt").write_text("status=ok\n", encoding="utf-8")
             (root / "emergency-demo.html").write_text(
-                "emergency-pack-manifest.json crypto.subtle health.txt index.html", encoding="utf-8"
+                "emergency-pack-manifest.json crypto.subtle health.txt index.html Welcome to N.U — Public Test Demo String(message missing.map", encoding="utf-8"
             )
             manifest = {
                 "schema": "NUGS-EMERGENCY-PACK/1",
