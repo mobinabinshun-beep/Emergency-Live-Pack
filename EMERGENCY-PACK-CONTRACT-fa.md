@@ -79,3 +79,17 @@ Emergency فقط در صورت عبور از تمام مراحل زیر می‌�
 
 این نسخهٔ 2.0 از 2026-12-07 به بعد قرارداد جاری Emergency است و تمام عبارات ناسازگار نسخه‌های قبلی، از جمله معرفی Emergency به‌عنوان live pack مستقل یا معرفی Live-Pack به‌عنوان URL عمومی Pages، را supersede می‌کند. گزارش مادر عملیات:
 `Repository/Operations/2026-12-07/NUGS-LIVE-PACK-DELIVERY-AND-EMERGENCY-ROLE-CORRECTION-001-fa.md`.
+
+
+## الحاقیهٔ مالک — محصول خروجی خط دو و نمایش در Demo Hub (2026-12-08)
+
+این بخش تعریف candidate-only محلی و منع نمایش عمومی Emergency در نسخه‌های قبلی را supersede می‌کند.
+
+- Emergency-Live-Pack محصول قابل اجرا و قابل تجربهٔ خروجی خط دو NUGS است؛ ابزار یا صرفاً پیش‌نمایش محلی نیست.
+- خط دو ورودی انسانی و/یا candidate خط یک را با ممیزی سبک‌تر از خط سه، اما با پاک‌سازی امنیتی اجباری، provenance، manifest و تست به محصول Emergency تبدیل می‌کند.
+- محصول Emergency باید برای تسترها از مسیر/سوژهٔ مستقل در همان Demo Hub عمومی اصلی قابل تجربه باشد؛ این امر آن را به Main Live-Pack تبدیل نمی‌کند.
+- Live-Pack تنها Main canonical باقی می‌ماند. Emergency یک محصول خط دو با هویت و artifact جداست؛ Pages مستقل و deployment دوم Emergency ممنوع است.
+- تحویل عمومی Emergency فقط از Demo Hub اصلی و پس از allowlist، sanitization و publication/security gates مجاز است. workflow no-deploy این مخزن حفظ می‌شود.
+- خط دو حق write به Live-Pack ندارد. خط سه تنها مسیر strict validation و promotion خودکار به Main است.
+- Machine QA، Publication Verification، Human QA و Owner Acceptance وضعیت‌های مستقل‌اند؛ هیچ‌کدام از دیگری استنتاج نمی‌شود.
+- هر قاعدهٔ قدیمی در این قرارداد که Emergency را صرفاً local-only یا ممنوع از نمایش در Demo Hub بداند، superseded است.
