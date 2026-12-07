@@ -145,3 +145,8 @@ The manifest and build-info preserve the original Emergency bootstrap source com
 - Emergency is local Line-2 candidate QA only. The public demo must never link, embed, or offer a selector for this repository.
 - The Emergency no-deploy guard remains enabled. It does not block Product's separate, gated deployment from Live-Pack.
 - Candidate 0.5 has machine gates PASS, but Human QA and Owner Product Approval are PENDING and promotion eligibility is false.
+
+
+## نقش قطعی محصول — اصلاحیهٔ مالک 2026-12-08
+
+`Emergency-Live-Pack` محصول خروجی خط دو تولید NUGS است؛ نه ابزار پایش و نه صرفاً پیش‌نمایش محلی. این محصول برای تسترها در مسیر/سوژهٔ جداگانهٔ همان Demo Hub عمومی اصلی نمایش داده می‌شود. هیچ Pages مستقل یا deployment دوم Emergency ایجاد نمی‌شود. `Live-Pack` همچنان تنها Main canonical خط سه است. جزئیات قرارداد در [EMERGENCY-PACK-CONTRACT-fa.md](./EMERGENCY-PACK-CONTRACT-fa.md) و [تعریف سه خط تولید](https://github.com/mobinabinshun-beep/Repository/blob/main/Operations/2026-12-08/NUGS-THREE-LINE-PRODUCTION-OWNER-CLARIFICATION-001-fa.md) ثبت شده است.
