@@ -1,0 +1,67 @@
+name: Emergency Candidate — Machine QA (Non-Publishing)
+
+on:
+  pull_request:
+    paths:
+      - "**"
+  push:
+    branches:
+      - main
+    paths:
+      - "**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: emergency-machine-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  machine-qa:
+    name: Verify candidate integrity and browser experience
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout candidate source only
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+
+      - name: Run unit tests for the QA arm
+        run: python -m unittest discover -s tests -p 'test_emergency_machine_qa.py' -v
+
+      - name: Install pinned browser test dependency
+        run: |
+          python -m pip install --disable-pip-version-check -r requirements-machine-qa.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Run manifest, integrity and desktop/mobile browser QA
+        run: |
+          python tools/emergency_machine_qa.py \
+            --browser \
+            --json-out artifacts/emergency-machine-qa.json \
+            --markdown-out artifacts/emergency-machine-qa.md
+
+      - name: Upload machine QA report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: emergency-machine-qa-${{ github.run_id }}
+          path: artifacts/emergency-machine-qa.*
+          if-no-files-found: warn
+          retention-days: 14
+
+# SAFETY CONTRACT:
+# - Tests only: no Pages deployment, publishing, settings, Main writes or player-save uploads.
+# - Emergency Pages remains disabled by owner policy; tests use local static preview.
+# - Machine PASS never changes manualBrowserQa, humanAcceptance, owner approval or release status.

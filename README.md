@@ -52,3 +52,13 @@ The repository workflow is a no-op safety guard. Pushes to this candidate worksp
 **اقدام لازم مالک/مدیر مخزن:** اجرای `46939532688` اکنون CANCELLED است؛ اقدام باقی‌ماندهٔ مالک/مدیر: از Settings → Pages، Pages این مخزن کاندید را غیرفعال کنید یا منبع انتشار آن را حذف کنید. تا انجام این اقدام، وضعیت `EMERGENCY-PAGES-INCIDENT-OPEN` باقی می‌ماند. این رخداد فقط به Emergency مربوط است؛ هیچ deployment یا تغییری در Main Live-Pack از این عملیات انجام نشده است.
 
 این رخداد به‌عنوان خطای trigger/workflow ثبت می‌شود، نه مجوز انتشار یا پذیرش محصول. Human QA و owner acceptance همچنان PENDING هستند.
+
+
+## بازوی آزمون ماشینی Emergency
+
+- [بازوی آزمون ماشینی و مرز شواهد](./MACHINE-QA-ARM-fa.md)
+- Workflow: [Emergency Candidate — Machine QA (Non-Publishing)](./.github/workflows/emergency-machine-qa.yml)
+- اجرا: Pull Request، push به main و اجرای دستی؛ بدون انتشار یا دسترسی write.
+- گزارش: artifact شامل JSON و Markdown با run ID و commit SHA؛ retention برابر ۱۴ روز.
+- Machine QA و Publication Gate مستقل‌اند؛ با وضعیت فعلی manifest، آزمون محلی می‌تواند PASS شود اما انتشار همچنان BLOCKED می‌ماند.
+- Human QA و پذیرش مالک همچنان مستقل و دستی هستند.

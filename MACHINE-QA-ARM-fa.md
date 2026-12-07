@@ -1,0 +1,61 @@
+# بازوی آزمون ماشینی Emergency Live-Pack
+
+- شناسه: NUGS-EMERGENCY-MACHINE-QA-ARM-001
+- وضعیت: IMPLEMENTED-AS-CANDIDATE / NON-PUBLISHING / HUMAN-QA-SEPARATE
+- مخزن هدف: mobinabinshun-beep/Emergency-Live-Pack
+- نقش: اجرای آزمون ماشینی مکمل برای کاندید خط دو و تولید شواهد قابل مصرف در ممیزی خط سه
+
+## 1. هدف و مرز اختیار
+
+این بازو نسخه Emergency را در محیط محلی و ایزوله بررسی می‌کند. بازو جایگزین کار دستی خط دو نیست؛ آن را تکمیل می‌کند و شواهد ماشینی مستقل تولید می‌کند. نتیجه ماشینی نیز به‌تنهایی Human QA، پذیرش مالک، مجوز انتشار یا promotion به Main نیست.
+
+این workflow صرفاً QA است. با دستور مالک درباره ممنوعیت انتشار Emergency تعارض ندارد و نباید به workflow انتشار تبدیل شود.
+
+## 2. نحوه اجرا
+
+- `tools/emergency_machine_qa.py`: بررسی manifest، هویت پک، Git blob SHA-1، اندازه فایل، مسیرهای امن، health probe و آزمون مرورگر.
+- `tests/test_emergency_machine_qa.py`: آزمون واحد بازو، از جمله رد path traversal و تفکیک Machine PASS از Publication BLOCKED.
+- `.github/workflows/emergency-machine-qa.yml`: اجرای خودکار در Pull Request، push به main و اجرای دستی.
+- گزارش‌های `artifacts/emergency-machine-qa.json` و `artifacts/emergency-machine-qa.md`: artifact با نگهداری محدود ۱۴ روز.
+
+آزمون مرورگر با static server محلی و Chromium اجرا می‌شود؛ wrapper اضطراری باید manifest و فایل‌های runtime را بررسی کند، سپس library نمایش داده شود، حداقل یک Game با فعال‌سازی دسترس‌پذیر صفحه‌کلید باز شود و بازگشت به Library کار کند. دو viewport دسکتاپ و موبایل بررسی می‌شوند. داده بازیکن در context موقت مرورگر است و به GitHub ارسال نمی‌شود.
+
+## 3. خروجی و تفسیر
+
+- `machine_qa_status`: نتیجه آزمون ماشینی؛ PASS یا FAIL.
+- `publication_gate`: مجازبودن مسیر انتشار؛ PASS یا BLOCKED.
+- `overall_status`: نتیجه کلی؛ ممکن است `BLOCKED_FOR_PUBLICATION` باشد حتی وقتی آزمون ماشینی PASS شده است.
+
+در وضعیت فعلی manifest، مقدار deployment.pages برابر `UNAUTHORIZED-DEPLOYMENT-INCIDENT-OPEN` است؛ بنابراین انتظار درست این است که بازو آزمون محلی را اجرا کند، اما Publication Gate را BLOCKED گزارش کند. این دو نتیجه تناقض ندارند.
+
+## 4. ممنوعیت‌ها
+
+- این workflow هرگز GitHub Pages را deploy یا فعال نمی‌کند.
+- workflow قدیمی `deploy-emergency-pages.yml` همچنان safety guard/no-op باقی می‌ماند؛ آن را تغییر ندهید.
+- هیچ فایل یا branch از Main Live-Pack در این مخزن تغییر نمی‌کند.
+- manifest یا وضعیت deployment برای سبز نشان‌دادن نتیجه دستکاری نمی‌شود.
+- Machine PASS به manualBrowserQa یا humanAcceptance منتقل نمی‌شود.
+- هیچ credential، save بازیکن یا داده خصوصی در artifact/log قرار نمی‌گیرد.
+- خطاهای integrity، path traversal، hash mismatch یا runtime browser باید نتیجه FAIL ایجاد کنند؛ نبود شواهد PASS نیست.
+
+## 5. عملیات و مسئولیت‌ها
+
+1. خط دو همچنان ممیزی دستی و گزارش انسانی را طبق `MANUAL-QA-CHECKLIST-fa.md` انجام می‌دهد.
+2. بازوی ماشینی در هر PR، push به main و اجرای دستی آزمون را اجرا می‌کند.
+3. گزارش ماشین با run ID، commit SHA و artifact ثبت می‌شود.
+4. خط سه فقط پس از بررسی provenance، machine report، manual report، manifest و gateهای خودش می‌تواند candidate را ارزیابی کند.
+5. هر تغییر در تست‌ها باید همراه با آزمون منفی و مثبت باشد؛ حذف یا تضعیف gate برای گرفتن PASS ممنوع است.
+
+## 6. معیار پذیرش
+
+- [ ] Unit tests پاس شوند.
+- [ ] تمام فایل‌های manifest مطابق Git blob SHA و byte-size باشند.
+- [ ] مسیرهای نامطمئن و symlink رد شوند.
+- [ ] health probe سالم باشد.
+- [ ] wrapper فقط پس از integrity verification بازی را باز کند.
+- [ ] library، شروع یک Game و بازگشت به Library در Chromium دسکتاپ و موبایل کار کند.
+- [ ] گزارش ماشینی در artifact و Step Summary ثبت شود.
+- [ ] publication gate در وضعیت فعلی Emergency همچنان BLOCKED بماند.
+- [ ] هیچ Pages deployment، تغییر Main، Human QA یا Owner Approval خودکار رخ ندهد.
+
+تا زمانی که workflow روی exact commit اجرا نشده و گزارش واقعی آن بررسی نشده است، این بازو `CODE-ADDED / CI-UNVERIFIED` است، نه MACHINE-PASS.
