@@ -1,6 +1,6 @@
 # چک‌لیست تست دستی Emergency Live-Pack
 
-Build identity: `EMERGENCY-L2-CANDIDATE-2026-12-07.3`
+Build identity: `EMERGENCY-L2-CANDIDATE-2026-12-07.4`
 Local preview entry: `http://localhost:8000/emergency-demo.html`
 
 ## A. بارگذاری پک

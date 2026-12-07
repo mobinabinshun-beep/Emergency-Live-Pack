@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "sourceRepository": "mobinabinshun-beep/Live-Pack",
-  "sourceCommit": "fef2eccca1cb0cb39b1e8a26040326f5b3f17f43",
+  "sourceCommit": "907ed843bdd00f9237afcc0ba74a0543f58d076c",
   "status": "TEMPORARY L2 CANDIDATE — NOT HUMAN-APPROVED",
   "machineQaStatus": "NOT-RUN-ON-EXACT-CANDIDATE-SHA",
   "machineQaRunIds": [],
@@ -11,7 +11,7 @@
   "candidateArchiveCommit": "ffb728488fe0412f17179434f9ebf3f1eb03328c",
   "product": "N.U Interactive World",
   "generation": 1,
-  "packageVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.3",
+  "packageVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.4",
   "launcherVersion": "0.1.1-preview",
   "entry": "index.html",
   "modules": [
@@ -78,7 +78,7 @@
     "sim-pixel-simulation-core.js",
     "sitemap.xml"
   ],
-  "identityId": "NUGS-EMERGENCY-L2-20261207-FEF2ECCCA1CB",
+  "identityId": "NUGS-EMERGENCY-L2-20261207-907ED843",
   "deploymentStatus": "UNAUTHORIZED — LOCAL PREVIEW ONLY",
   "releaseStatus": "NOT-APPROVED",
   "identities": {
@@ -158,5 +158,5 @@
       }
     ]
   },
-  "notes": "Emergency candidate remains based on Live-Pack snapshot fef2eccca1cb0cb39b1e8a26040326f5b3f17f43. The current Main Launcher Identities presentation and registry are ported from Live-Pack main 907ed843bdd00f9237afcc0ba74a0543f58d076c while retaining Emergency-only browser storage keys. Generation-1 Random Games remains an intentional Emergency-only MiniGame chooser. Exact-candidate machine QA, Human QA and owner approval are pending; local preview only. Wrapper diagnostics now report exact failed file paths/reasons and optional asset paths; browser smoke includes the Launcher Identities view. Exact-candidate machine/static QA is pending."
+  "notes": "Source base is current Live-Pack main 907ed843bdd00f9237afcc0ba74a0543f58d076c with documented Emergency-specific deltas: storage/cache namespaces, separate runtime entry, Generation-1 Random Games chooser and candidate QA banner. Launcher Identities UI is aligned with Main and uses Emergency-only keys. Exact-candidate gates, Human QA and owner approval remain pending; local preview only."
 }

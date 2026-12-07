@@ -101,3 +101,12 @@ Open `http://localhost:8000/emergency-demo.html`. Use the local preview only; do
 - Local preview shell now shows the exact failed file path/reason and names each missing optional asset with its fallback reason.
 - The machine browser smoke now opens Launcher Identities, verifies the Emergency identity card and copy control on desktop and mobile, in addition to game launch and Gateway return.
 - Exact-candidate machine/static QA is pending; prior candidate 0.2 passed all three gates on its exact SHA.
+
+
+## Source parity audit — 2026-12-07
+
+The Emergency runtime is now anchored to Live-Pack/main `907ed843bdd00f9237afcc0ba74a0543f58d076c` with documented candidate deltas. Recursive tree comparison: 64 common paths, 49 identical and 15 differing; 18 Emergency-only paths and 3 Main-only paths. Of the 62 manifest-verified runtime paths, 47 match Main, 14 differ intentionally, and `random-games.html` is an intentional Emergency-only Generation-1 MiniGame chooser.
+
+The 14 differing manifest paths are classified: eight modules differ only in Emergency storage/cache namespaces; `nu-launcher.js` and `nu-motion.js` preserve Emergency namespaces; `nu-games.js` routes to the candidate-only Random Games chooser; `index.html` is the Emergency runtime entry rather than the public Main host; `build-info.json` carries candidate identity/QA state; `pixel-art-studio.html` carries its Human-QA candidate banner. Launcher HTML/CSS now match Main. The superseded `N.U-G.S-NAMING.md` historical note is outside the runtime manifest and was not edited.
+
+Candidate version: `EMERGENCY-L2-CANDIDATE-2026-12-07.4`. Exact-candidate gates are pending after the source provenance update.

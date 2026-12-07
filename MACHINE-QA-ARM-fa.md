@@ -100,3 +100,15 @@
 - Desktop/mobile Chromium smoke now opens Launcher Identities, checks the Emergency identity card and COPY IDENTITY control, in addition to the game-launch/Gateway-return path.
 - Static validator checks the same wrapper diagnostic contract and includes a negative fixture for generic-only error output.
 - Candidate version: `EMERGENCY-L2-CANDIDATE-2026-12-07.3`. Exact-candidate machine QA, static validation and no-deploy guard are pending.
+
+
+## 11. Full runtime parity disposition — 2026-12-07
+
+- Source base is now recorded as Live-Pack/main `907ed843bdd00f9237afcc0ba74a0543f58d076c`; the candidate is not a byte-identical mirror because the documented Emergency deltas are required.
+- 62 manifest-verified paths: 47 identical to Main, 14 intentionally different, and `random-games.html` absent from Main by design.
+- Eight files differ only in Emergency localStorage/cache namespaces: `nu-engine.js`, `nu-exchange-engines.js`, `nu-exchange-guard.js`, `nu-exchange-lock.js`, `nu-exchange-sw.js`, `nu-exchange-visuals.js`, `nu-exchange.js`, `nu-health.js`.
+- `nu-launcher.js` and `nu-motion.js` preserve Emergency-specific storage keys. `launcher.html` and `nu-launcher.css` are now aligned with Main.
+- `nu-games.js` retains the separate Generation-1 Random Games chooser and Emergency shop-guide key; `random-games.html` is intentional candidate-only functionality.
+- `index.html` remains the Emergency runtime entry, not the public Main host/picker. `build-info.json` is candidate-specific. `pixel-art-studio.html` retains the Human-QA candidate banner.
+- `N.U-G.S-NAMING.md` is a superseded historical note outside the runtime manifest; it remains untouched.
+- Candidate version: `EMERGENCY-L2-CANDIDATE-2026-12-07.4`. Exact-candidate machine/static QA is pending. Human QA and owner approval remain PENDING.
