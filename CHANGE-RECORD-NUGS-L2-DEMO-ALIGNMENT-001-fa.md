@@ -43,3 +43,10 @@ Revert `733508c7acab09874f340ce075a041ed976891d2` or close/discard the feature b
 - Rebuilt `build-info.json` so it reports the actual Emergency source snapshot and explicitly states that exact-candidate machine QA has not run.
 - Refreshed `emergency-pack-manifest.json` to `EMERGENCY-L2-CANDIDATE-2026-12-07.1` and recalculated Git blob SHA-1 / byte counts for every changed manifest-listed file.
 - The Launcher port is implementation-only until local browser, identity rendering, clipboard, and storage-isolation tests pass.
+
+
+## Handoff identity
+
+- Candidate branch head at this handoff: `17a771cf194e9e7dd56d518637d4dce9162dada7`.
+- Draft PR: https://github.com/mobinabinshun-beep/Emergency-Live-Pack/pull/6
+- No Actions runs were returned for this exact head under `pull_request` or `push`; machine QA remains NOT-RUN.
