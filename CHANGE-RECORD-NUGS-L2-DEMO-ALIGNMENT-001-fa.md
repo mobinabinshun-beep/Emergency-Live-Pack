@@ -47,6 +47,6 @@ Revert `733508c7acab09874f340ce075a041ed976891d2` or close/discard the feature b
 
 ## Handoff identity
 
-- Candidate branch head at this handoff: `17a771cf194e9e7dd56d518637d4dce9162dada7`.
+- Initial implementation snapshot: `17a771cf194e9e7dd56d518637d4dce9162dada7`. The final handoff head is the current head of PR #6.
 - Draft PR: https://github.com/mobinabinshun-beep/Emergency-Live-Pack/pull/6
 - No Actions runs were returned for this exact head under `pull_request` or `push`; machine QA remains NOT-RUN.
