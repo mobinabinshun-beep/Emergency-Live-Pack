@@ -12,21 +12,21 @@ The Emergency demo reads `emergency-pack-manifest.json`, probes `health.txt`, ve
 
 The game save, Wallet, health history, launcher preferences, Exchange preferences and offline cache use an Emergency-specific namespace (`nu-emergency-*` / `nu.emergency.*`). This prevents key collisions with Main Live-Pack even though GitHub Pages project sites share the same browser origin. Data is still browser-local; there is no server-authoritative wallet or cross-device synchronization.
 
-The optional `assets/nu-celestial-city.png` binary was not copied in this bootstrap because the available GitHub file connector did not return binary bytes. The runtime has a procedural-renderer fallback; this omission is explicitly listed in the manifest and surfaced by the demo page.
+The optional `assets/nu-celestial-city.png` binary was not copied in this bootstrap because the available GitHub file connector did not return binary bytes. The runtime has a procedural-renderer fallback; this omission is explicitly listed in the manifest. The local preview presents the N.U demo shell and does not expose source/build identifiers.
 
 ## Deployment status — owner action required
 
 Line 2 is not authorized to publish this candidate. An old `push: main` workflow remained active and candidate commits unintentionally triggered Emergency Pages runs. Runs `46938871897`, `46939078577` and `46939758709` completed successfully; run `46939078577` records a successful Deploy step. This was not an owner-approved release and is not QA or product acceptance.
 
-The workflow has been replaced by a no-op safety guard with no Pages permission. One older run, `46939532688`, was still pending at the time of the incident report and could not be cancelled through the available repository connection. The owner/admin must cancel that run in Actions and disable this candidate repository's Pages site in Settings → Pages. Until then, `EMERGENCY-PAGES-INCIDENT-OPEN` remains.
+The workflow has been replaced by a no-op safety guard with no Pages permission. The older run `46939532688` was subsequently cancelled by the no-op guard. The owner/admin must still disable this candidate repository's Pages site in Settings → Pages; the no-op guard does not change the Pages setting or remove historical deployments. Until that separate owner action is verified, `EMERGENCY-PAGES-INCIDENT-OPEN` remains.
 
 ## Temporary lifecycle
 
 Line 2 maintains this repository only as a temporary candidate workspace and performs local/manual checks. Line 3 audits provenance, dependencies, security and quality before deciding whether to promote accepted changes into the single Main Live-Pack slot. No second live pack or public deployment is created.
 
-## Canonical product identity
+## Project identity
 
-The official native product name is **N.U-G.S (Andreas)**. This repository follows the binding [Product Naming Authority](./PRODUCT-NAMING-AUTHORITY.md).
+This candidate belongs to the N.U.G.S (N.U Game Studio) workflow within N.U. It is not the independent project N.U-G.S (Andreas). See the active [NUGS-PROJECT-BOUNDARIES-001](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-PROJECT-BOUNDARIES-001-fa.md).
 
 
 ## Owner clarification — 2026-12-02
