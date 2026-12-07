@@ -63,3 +63,18 @@ These are manual checks, not auto-PASS. Record browser, viewport, exact candidat
 - [ ] COPY IDENTITY control copies the identity record without exposing local save data.
 - [ ] Launcher calibration, preferences and motion state use Emergency-only storage keys.
 - [ ] Main canonical storage keys remain untouched.
+
+
+## H. Demo Hub — Emergency product tester preview (owner clarification 2026-12-08)
+
+این بخش تعریف local-preview-only در ابتدای checklist را supersede می‌کند.
+
+- [ ] Emergency product از مسیر/سوژهٔ جداگانه در همان Demo Hub عمومی اصلی قابل بازشدن است.
+- [ ] برچسب و هویت محصول صریحاً Emergency / Line 2 است و با Main Live-Pack اشتباه نمی‌شود.
+- [ ] artifact و manifest دقیقاً به همان candidate SHA متصل‌اند.
+- [ ] تمام فایل‌های عمومی از allowlist عبور کرده‌اند و هیچ secret، token، اطلاعات مدیریتی/زیرساختی، log خصوصی یا دادهٔ شخصی در bundle نیست.
+- [ ] Emergency Pages مستقل فعال یا deploy نشده و Main Live-Pack/اسلات canonical تغییر نکرده است.
+- [ ] خطاهای مسیر، بارگذاری، hash و console در گزارش tester ثبت می‌شوند.
+- [ ] Human QA همچنان PENDING می‌ماند تا گزارش واقعی tester دریافت شود.
+
+نمایش Emergency در Demo Hub به معنی ادغام با Main، MACHINE-PASS خط سه یا Owner Acceptance نیست.
