@@ -1,7 +1,10 @@
 # چک‌لیست تست دستی Emergency Live-Pack
 
-Build identity: `EMERGENCY-L2-CANDIDATE-2026-12-07.4`
+Build identity: `EMERGENCY-L2-CANDIDATE-2026-12-07.5`
 Local preview entry: `http://localhost:8000/emergency-demo.html`
+
+> **مرز انتشار:** این چک‌لیست فقط برای پیش‌نمایش محلی Candidate در خط دو است. Emergency نباید در public demo انتخاب، embed یا منتشر شود. آدرس عمومی دمو از Live-Pack canonical تغذیه می‌شود؛ عبور از این چک‌لیست به‌تنهایی مجوز promotion نیست.
+
 
 ## A. بارگذاری پک
 - [ ] صفحه از پیش‌نمایش محلی Emergency باز می‌شود.
