@@ -104,14 +104,14 @@
 
 ## 11. Full runtime parity disposition — 2026-12-07
 
-- Source base is now recorded as Live-Pack/main `907ed843bdd00f9237afcc0ba74a0543f58d076c`; the candidate is not a byte-identical mirror because the documented Emergency deltas are required.
+- Bootstrap provenance remains Live-Pack commit `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43`. Live-Pack/main `907ed843bdd00f9237afcc0ba74a0543f58d076c` is only the comparison reference; no full rebase was performed.
 - 62 manifest-verified paths: 47 identical to Main, 14 intentionally different, and `random-games.html` absent from Main by design.
 - Eight files differ only in Emergency localStorage/cache namespaces: `nu-engine.js`, `nu-exchange-engines.js`, `nu-exchange-guard.js`, `nu-exchange-lock.js`, `nu-exchange-sw.js`, `nu-exchange-visuals.js`, `nu-exchange.js`, `nu-health.js`.
 - `nu-launcher.js` and `nu-motion.js` preserve Emergency-specific storage keys. `launcher.html` and `nu-launcher.css` are now aligned with Main.
 - `nu-games.js` retains the separate Generation-1 Random Games chooser and Emergency shop-guide key; `random-games.html` is intentional candidate-only functionality.
 - `index.html` remains the Emergency runtime entry, not the public Main host/picker. `build-info.json` is candidate-specific. `pixel-art-studio.html` retains the Human-QA candidate banner.
 - `N.U-G.S-NAMING.md` is a superseded historical note outside the runtime manifest; it remains untouched.
-- Candidate version: `EMERGENCY-L2-CANDIDATE-2026-12-07.4`. Exact candidate commit `bdacf2715fb6fea2656657278ba1d617845d7fd9` passed all machine/static/no-deploy gates. Human QA and owner approval remain PENDING.
+- Candidate version 0.4 passed all machine/static/no-deploy gates on its exact SHA. Candidate version 0.5 restores the original bootstrap provenance in Manifest/build-info and must rerun the gates. Human QA and owner approval remain PENDING.
 
 
 ## 12. Candidate 0.4 exact-SHA gate evidence — 2026-12-07
@@ -121,3 +121,11 @@
 - Static Integrity Gate PASS: run [47775694426](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47775694426).
 - No-Deploy Guard PASS: run [47775694504](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47775694504). No public deployment occurred.
 - Human QA and Owner Product Approval remain PENDING; Pages setting remains enabled and requires owner/admin action.
+
+
+## 13. Provenance correction — 2026-12-07
+
+- Per `AGENTS.md` and the Emergency contract, `sourceRuntimeCommit` remains the original bootstrap commit `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43`; it must not be rewritten merely because a newer Main commit was used for comparison.
+- `907ed843bdd00f9237afcc0ba74a0543f58d076c` is recorded separately as `comparisonMainCommit` / `sourceComparisonCommit`; the Launcher Identities port is explicitly attributed to this reference.
+- The current candidate is not declared fully rebased. Line 2 preserves provenance; any later full rebase/merge belongs to the Line-3 gated process.
+- Candidate version 0.5: `EMERGENCY-L2-CANDIDATE-2026-12-07.5`. Exact-candidate static/machine/no-deploy gates are pending after this metadata correction; previous 0.4 PASS evidence remains historical.
