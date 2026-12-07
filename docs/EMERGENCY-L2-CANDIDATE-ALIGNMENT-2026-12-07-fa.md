@@ -144,7 +144,7 @@ Read-back verified: all four changed manifest-listed runtime files match the ref
 
 ## Current handoff identity
 
-- Branch head: `17a771cf194e9e7dd56d518637d4dce9162dada7`.
+- Initial implementation snapshot: `17a771cf194e9e7dd56d518637d4dce9162dada7`. Subsequent audit/change-record commits are included in PR #6; use the PR's current head SHA as the final handoff identity.
 - Draft PR: [Emergency-Live-Pack #6](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/pull/6).
 - Exact-head Actions lookup: no `pull_request` or `push` workflow runs were returned. No automated CI result is claimed.
 - PR remains Draft / unmerged; no deployment or owner acceptance.
