@@ -52,3 +52,13 @@ The repository workflow is a no-op safety guard. Pushes to this candidate worksp
 **اقدام لازم مالک/مدیر مخزن:** اجرای `46939532688` اکنون CANCELLED است؛ اقدام باقی‌ماندهٔ مالک/مدیر: از Settings → Pages، Pages این مخزن کاندید را غیرفعال کنید یا منبع انتشار آن را حذف کنید. تا انجام این اقدام، وضعیت `EMERGENCY-PAGES-INCIDENT-OPEN` باقی می‌ماند. این رخداد فقط به Emergency مربوط است؛ هیچ deployment یا تغییری در Main Live-Pack از این عملیات انجام نشده است.
 
 این رخداد به‌عنوان خطای trigger/workflow ثبت می‌شود، نه مجوز انتشار یا پذیرش محصول. Human QA و owner acceptance همچنان PENDING هستند.
+
+
+## L2 candidate work update — 2026-12-07
+
+- Candidate version: `EMERGENCY-L2-CANDIDATE-2026-12-07.1`.
+- The local preview shell now follows the N.U demo visual language and hides internal source/build identifiers.
+- Launcher Identities has been ported from current Main while retaining Emergency-specific browser storage keys.
+- Build identity and manifest have been refreshed for this partial candidate; exact-candidate machine QA is NOT-RUN, Human QA and owner approval remain PENDING.
+- The source runtime snapshot is still `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43`; full reconciliation against current Live-Pack/main, Random Games behavior, missing optional asset and browser/device QA remain open.
+- No Pages deployment, merge or public release is authorized by this candidate update.
