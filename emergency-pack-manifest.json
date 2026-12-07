@@ -1,7 +1,7 @@
 {
   "schema": "NUGS-EMERGENCY-PACK/1",
   "packId": "NUGS-EMERGENCY-LIVE-PACK",
-  "packVersion": "EMERGENCY-SNAPSHOT-2026-12-02.2",
+  "packVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.1",
   "status": "MANUAL-DEMO-CANDIDATE",
   "temporary": true,
   "createdDate": "2026-12-01",
@@ -67,8 +67,8 @@
     },
     {
       "path": "build-info.json",
-      "gitBlobSha": "8d9c5fb0838f6a27314b00d8de6451113d829aa8",
-      "bytes": 618,
+      "gitBlobSha": "6e89ff749febfd2273722f9b215904caa11f7b78",
+      "bytes": 2622,
       "verify": true
     },
     {
@@ -97,8 +97,8 @@
     },
     {
       "path": "launcher.html",
-      "gitBlobSha": "231dd8210329d310ad2accf6f47c45a943c331ca",
-      "bytes": 10289,
+      "gitBlobSha": "fa52f4de79bf6cdd0e6884ace373fe7385401a71",
+      "bytes": 11490,
       "verify": true
     },
     {
@@ -271,14 +271,14 @@
     },
     {
       "path": "nu-launcher.css",
-      "gitBlobSha": "3e67e7907e4ea4321f8447a2e7bca00cc5c4ecaf",
-      "bytes": 6005,
+      "gitBlobSha": "92dbc31398e5e570acdd6f0a9496b5ed25c7c1b0",
+      "bytes": 8601,
       "verify": true
     },
     {
       "path": "nu-launcher.js",
-      "gitBlobSha": "c57bdc89b423d1724998237d96ba66947692c6e4",
-      "bytes": 10555,
+      "gitBlobSha": "5935d04fd9f82c1b9cda21c047c4bdd480722fa3",
+      "bytes": 18085,
       "verify": true
     },
     {
@@ -473,5 +473,5 @@
     "nu-exchange-sw.js"
   ],
   "integrityCheckedFileCount": 61,
-  "updatedDate": "2026-12-02"
+  "updatedDate": "2026-12-07"
 }
