@@ -140,3 +140,11 @@ In addition to the demo-shell alignment, the branch now ports the current Main L
 - `emergency-pack-manifest.json` is refreshed to `EMERGENCY-L2-CANDIDATE-2026-12-07.1`; SHA-1 Git blob and byte-count entries were recomputed for `launcher.html`, `nu-launcher.js`, `nu-launcher.css`, and `build-info.json`.
 
 Read-back verified: all four changed manifest-listed runtime files match the refreshed Git blob SHA-1 and byte counts; Emergency Launcher storage keys match the Emergency motion runtime key. The demo wrapper and README were also read back. No browser test or full candidate gate is claimed.
+
+
+## Current handoff identity
+
+- Branch head: `17a771cf194e9e7dd56d518637d4dce9162dada7`.
+- Draft PR: [Emergency-Live-Pack #6](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/pull/6).
+- Exact-head Actions lookup: no `pull_request` or `push` workflow runs were returned. No automated CI result is claimed.
+- PR remains Draft / unmerged; no deployment or owner acceptance.
