@@ -110,3 +110,13 @@ The Emergency runtime is now anchored to Live-Pack/main `907ed843bdd00f9237afcc0
 The 14 differing manifest paths are classified: eight modules differ only in Emergency storage/cache namespaces; `nu-launcher.js` and `nu-motion.js` preserve Emergency namespaces; `nu-games.js` routes to the candidate-only Random Games chooser; `index.html` is the Emergency runtime entry rather than the public Main host; `build-info.json` carries candidate identity/QA state; `pixel-art-studio.html` carries its Human-QA candidate banner. Launcher HTML/CSS now match Main. The superseded `N.U-G.S-NAMING.md` historical note is outside the runtime manifest and was not edited.
 
 Candidate version: `EMERGENCY-L2-CANDIDATE-2026-12-07.4`. Exact-candidate gates are pending after the source provenance update.
+
+
+## Candidate 0.4 — exact-SHA gate results
+
+- Candidate: `EMERGENCY-L2-CANDIDATE-2026-12-07.4`
+- Tested commit: `bdacf2715fb6fea2656657278ba1d617845d7fd9`
+- Machine QA: PASS — [run 47775694619](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47775694619); desktop/mobile Chromium verified the demo, game launch, Gateway return and Launcher Identities. Artifact ID `16040540544`, SHA-256 `d04018be0c3874137aaf65e88fa2aa9c262cf1bab4c754d6b72e8eca4be8a761`.
+- Static Integrity Gate: PASS — [run 47775694426](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47775694426).
+- No-Deploy Guard: PASS — [run 47775694504](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47775694504); no Pages deployment occurred.
+- Human QA, Owner Product Approval and public deployment remain PENDING / UNAUTHORIZED.

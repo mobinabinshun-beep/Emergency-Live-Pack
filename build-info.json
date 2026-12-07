@@ -3,8 +3,10 @@
   "sourceRepository": "mobinabinshun-beep/Live-Pack",
   "sourceCommit": "907ed843bdd00f9237afcc0ba74a0543f58d076c",
   "status": "TEMPORARY L2 CANDIDATE — NOT HUMAN-APPROVED",
-  "machineQaStatus": "NOT-RUN-ON-EXACT-CANDIDATE-SHA",
-  "machineQaRunIds": [],
+  "machineQaStatus": "PASS",
+  "machineQaRunIds": [
+    47775694619
+  ],
   "humanQa": "PENDING",
   "ownerProductApproval": "PENDING",
   "baselineArchiveCommit": "a9668afc7f806aae634b0fd361f724a46a1f00b4",
@@ -158,5 +160,11 @@
       }
     ]
   },
-  "notes": "Source base is current Live-Pack main 907ed843bdd00f9237afcc0ba74a0543f58d076c with documented Emergency-specific deltas: storage/cache namespaces, separate runtime entry, Generation-1 Random Games chooser and candidate QA banner. Launcher Identities UI is aligned with Main and uses Emergency-only keys. Exact-candidate gates, Human QA and owner approval remain pending; local preview only."
+  "notes": "Source base is current Live-Pack main 907ed843bdd00f9237afcc0ba74a0543f58d076c with documented Emergency-specific deltas: storage/cache namespaces, separate runtime entry, Generation-1 Random Games chooser and candidate QA banner. Launcher Identities UI is aligned with Main and uses Emergency-only keys. Exact-candidate gates, Human QA and owner approval remain pending; local preview only. Machine QA, static integrity and no-deploy guard passed on exact candidate commit bdacf2715fb6fea2656657278ba1d617845d7fd9. Human QA, owner approval and public deployment remain pending/unauthorized.",
+  "machineQaEvidence": {
+    "exactCommit": "bdacf2715fb6fea2656657278ba1d617845d7fd9",
+    "runId": 47775694619,
+    "artifactId": 16040540544,
+    "artifactSha256": "d04018be0c3874137aaf65e88fa2aa9c262cf1bab4c754d6b72e8eca4be8a761"
+  }
 }

@@ -67,8 +67,8 @@
     },
     {
       "path": "build-info.json",
-      "gitBlobSha": "234d91fc1cecf09e52bb95b30222a1c65e75a20a",
-      "bytes": 7016,
+      "gitBlobSha": "0e63bf9de7c390673a31cb4b07ce977ab1aca68b",
+      "bytes": 7448,
       "verify": true
     },
     {
@@ -418,34 +418,36 @@
     "manualBrowserQa": "PENDING",
     "humanAcceptance": "PENDING",
     "lastMachineQa": {
-      "status": "PENDING",
-      "candidateVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.4",
-      "reason": "Source provenance re-anchored to current Main 907ed; exact candidate gates must rerun.",
-      "previousSuccessfulRun": {
-        "status": "PASS",
-        "exactCommit": "40eab9d9de142abcda14f767eab79724fff70a84",
-        "runId": 47775397991,
-        "artifactId": 16040277176,
-        "artifactSha256": "75b830d6bff433f7be1980f3aff6ced6de37a8ec328b27a18eadc4857a43df79"
+      "status": "PASS",
+      "exactCommit": "bdacf2715fb6fea2656657278ba1d617845d7fd9",
+      "runId": 47775694619,
+      "artifactId": 16040540544,
+      "artifactName": "emergency-machine-qa-47775694619",
+      "artifactSha256": "d04018be0c3874137aaf65e88fa2aa9c262cf1bab4c754d6b72e8eca4be8a761",
+      "artifactExpiresAt": "2026-12-21T07:55:14Z",
+      "checks": {
+        "unitTests": "PASS",
+        "manifestIntegrity": "PASS",
+        "healthProbe": "PASS",
+        "wrapper": "PASS",
+        "desktopChromium": "PASS",
+        "mobileChromium": "PASS",
+        "gameLaunchAndGatewayReturn": "PASS",
+        "launcherIdentities": "PASS",
+        "errorDiagnostics": "PASS"
       }
     },
     "lastStaticValidation": {
-      "status": "PENDING",
-      "candidateVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.4",
-      "previousSuccessfulRun": {
-        "status": "PASS",
-        "exactCommit": "40eab9d9de142abcda14f767eab79724fff70a84",
-        "runId": 47775397892
-      }
+      "status": "PASS",
+      "exactCommit": "bdacf2715fb6fea2656657278ba1d617845d7fd9",
+      "runId": 47775694426,
+      "checks": "Manifest lifecycle, 62 payload hashes, build-info/manifest match, Launcher Identities and Emergency namespaces, wrapper error diagnostics, six negative fixtures"
     },
     "lastNoDeployGuard": {
-      "status": "PENDING",
-      "candidateVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.4",
-      "previousSuccessfulRun": {
-        "status": "PASS",
-        "exactCommit": "40eab9d9de142abcda14f767eab79724fff70a84",
-        "runId": 47775397912
-      }
+      "status": "PASS",
+      "exactCommit": "bdacf2715fb6fea2656657278ba1d617845d7fd9",
+      "runId": 47775694504,
+      "detail": "No deployment step executed; Pages write absent"
     }
   },
   "deployment": {
@@ -525,7 +527,7 @@
     "line3PromotionRequired": true,
     "promotionEligible": false,
     "assessedAt": "2026-12-07",
-    "currentEmergencyHead": "40eab9d9de142abcda14f767eab79724fff70a84",
+    "currentEmergencyHead": "bdacf2715fb6fea2656657278ba1d617845d7fd9",
     "currentMainHead": "907ed843bdd00f9237afcc0ba74a0543f58d076c",
     "candidateRepositoryHeadAtGateInstall": "8093d84d2522ddf79c4bb93c44733335c2f9ebac",
     "sourceSnapshotAssessment": "RECONCILED_TO_CURRENT_MAIN_WITH_DOCUMENTED_EMERGENCY_DELTAS",
@@ -590,14 +592,14 @@
       "missingInMainDisposition": "INTENTIONAL EMERGENCY-ONLY GENERATION-1 MINIGAME CHOOSER per MANUAL-QA-CHECKLIST-fa.md and Line-1 classification; preserve."
     },
     "blockers": [
-      "Exact candidate machine/static QA for version EMERGENCY-L2-CANDIDATE-2026-12-07.4 is pending.",
       "Manual browser QA and Human Acceptance remain PENDING.",
+      "Owner Product Approval remains PENDING.",
       "Emergency repository Pages setting remains enabled (has_pages=true); owner/admin action is required.",
       "Main Live-Pack still exposes an Emergency selector pointing to the historical Emergency Pages URL; Main-side correction is outside Line-2 write scope.",
       "Optional visual asset assets/nu-celestial-city.png remains absent; procedural fallback requires manual browser confirmation.",
       "The N.U-G.S-NAMING.md difference is a superseded historical naming note outside the runtime manifest; preserve without editing."
     ],
     "candidateRepositoryHeadBeforeRuntimeRefresh": "4235acc5a304d92848b00d8ac05a198a6ae78821",
-    "candidateRepositoryHeadAtAssessment": "40eab9d9de142abcda14f767eab79724fff70a84"
+    "candidateRepositoryHeadAtAssessment": "bdacf2715fb6fea2656657278ba1d617845d7fd9"
   }
 }

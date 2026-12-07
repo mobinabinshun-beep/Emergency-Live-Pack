@@ -111,4 +111,13 @@
 - `nu-games.js` retains the separate Generation-1 Random Games chooser and Emergency shop-guide key; `random-games.html` is intentional candidate-only functionality.
 - `index.html` remains the Emergency runtime entry, not the public Main host/picker. `build-info.json` is candidate-specific. `pixel-art-studio.html` retains the Human-QA candidate banner.
 - `N.U-G.S-NAMING.md` is a superseded historical note outside the runtime manifest; it remains untouched.
-- Candidate version: `EMERGENCY-L2-CANDIDATE-2026-12-07.4`. Exact-candidate machine/static QA is pending. Human QA and owner approval remain PENDING.
+- Candidate version: `EMERGENCY-L2-CANDIDATE-2026-12-07.4`. Exact candidate commit `bdacf2715fb6fea2656657278ba1d617845d7fd9` passed all machine/static/no-deploy gates. Human QA and owner approval remain PENDING.
+
+
+## 12. Candidate 0.4 exact-SHA gate evidence — 2026-12-07
+
+- Machine QA PASS: run [47775694619](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47775694619), exact commit `bdacf2715fb6fea2656657278ba1d617845d7fd9`; desktop/mobile browser flow included game launch, Gateway return, Launcher Identities card and copy control visibility, and error-diagnostic contract.
+- Evidence artifact ID `16040540544`, SHA-256 `d04018be0c3874137aaf65e88fa2aa9c262cf1bab4c754d6b72e8eca4be8a761`, expires 2026-12-21.
+- Static Integrity Gate PASS: run [47775694426](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47775694426).
+- No-Deploy Guard PASS: run [47775694504](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47775694504). No public deployment occurred.
+- Human QA and Owner Product Approval remain PENDING; Pages setting remains enabled and requires owner/admin action.
