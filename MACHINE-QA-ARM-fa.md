@@ -69,3 +69,13 @@
 - Artifact: `emergency-machine-qa-47705664853`, ID `16009954418`, SHA-256 `3bee02e698fbeb41e703a0982ab5c44e564370aa95ff82482629c19015cc661f`, expiry `2026-12-20T21:44:13Z`.
 - The workflow is now installed on Emergency `main`. The merge commit itself has not yet been independently rerun; do not extend the pre-merge PASS to a new SHA without a run.
 - Publication Gate remains BLOCKED; Human QA and Owner Approval remain PENDING.
+
+
+## 8. Static integrity gate — installed 2026-12-07
+
+- Added `scripts/validate-emergency-pack.mjs` and six negative/positive fixture checks in `scripts/test-emergency-pack-validator.mjs`.
+- Added read-only workflow `.github/workflows/emergency-candidate-validation.yml`; it checks manifest lifecycle, provenance, safe paths, symlink rejection, file count/size limits, Git blob SHA-1, required files, optional assets and no-publication guard.
+- Manifest inventory read-back: 63 entries; 62 payload files (`verify=true`); empty `.nojekyll` is the only `verify=false` metadata exception. `integrityCheckedFileCount` was corrected to 62.
+- The manifest now explicitly records `NO_PUBLIC_DEPLOYMENT`, the historical incident URL (not an active test URL), and the observed repository setting `has_pages=true` with owner/admin action required.
+- The validator is not allowed to clear the Pages incident, alter QA states or promote the candidate.
+- Static validator workflow result on the new exact head is pending; do not mark it PASS until the run is read back.

@@ -411,15 +411,32 @@
     "target": "mobinabinshun-beep/Live-Pack",
     "owner": "Line 3 automation",
     "automaticSync": false,
-    "mergeRequired": true
+    "mergeRequired": true,
+    "eligible": false
   },
   "qa": {
     "manualBrowserQa": "PENDING",
-    "humanAcceptance": "PENDING"
+    "humanAcceptance": "PENDING",
+    "lastMachineQa": {
+      "status": "PASS",
+      "exactCommit": "8093d84d2522ddf79c4bb93c44733335c2f9ebac",
+      "runId": 47773549044,
+      "artifactId": 16038808500,
+      "artifactName": "emergency-machine-qa-47773549044",
+      "artifactSha256": "32eaee2486a038877bc16dccf09a07a66183d9f8605e6658de4f93082ae868fc",
+      "artifactExpiresAt": "2026-12-21T07:39:57Z",
+      "checks": {
+        "unitTests": "PASS",
+        "manifestIntegrity": "PASS",
+        "healthProbe": "PASS",
+        "wrapper": "PASS",
+        "desktopChromium": "PASS",
+        "mobileChromium": "PASS"
+      }
+    }
   },
   "deployment": {
     "pages": "UNAUTHORIZED-DEPLOYMENT-INCIDENT-OPEN",
-    "url": "https://mobinabinshun-beep.github.io/Emergency-Live-Pack/emergency-demo.html",
     "blocker": "Owner/admin action required: disable this candidate repository's Pages site in Settings. Pending old run 46939532688 has been CANCELLED by the no-op guard. The old push-triggered workflow's successful deployments remain historical and were not owner-approved releases.",
     "failedRunId": 46608237381,
     "incidentRuns": [
@@ -457,7 +474,15 @@
         "runId": 46940404391,
         "conclusion": "success"
       }
-    ]
+    ],
+    "policy": "NO_PUBLIC_DEPLOYMENT",
+    "historicalIncidentUrl": "https://mobinabinshun-beep.github.io/Emergency-Live-Pack/emergency-demo.html",
+    "settingsObservation": {
+      "observedAt": "2026-12-07",
+      "hasPages": true,
+      "ownerActionRequired": true,
+      "note": "The no-op workflow guard does not disable the repository Pages setting or remove historical deployments."
+    }
   },
   "emergencyOnlyChanges": [
     "nu-engine.js",
@@ -472,6 +497,40 @@
     "nu-games.js",
     "nu-exchange-sw.js"
   ],
-  "integrityCheckedFileCount": 61,
-  "updatedDate": "2026-12-02"
+  "integrityCheckedFileCount": 62,
+  "updatedDate": "2026-12-07",
+  "candidateLifecycle": {
+    "role": "LINE2_TEMPORARY_CANDIDATE_WORKSPACE",
+    "runtimeAuthority": "mobinabinshun-beep/Live-Pack",
+    "publicDeploymentAllowed": false,
+    "localPreviewAllowed": true,
+    "line2WriteScope": "Emergency-Live-Pack candidate repository only",
+    "line3PromotionRequired": true,
+    "promotionEligible": false,
+    "assessedAt": "2026-12-07",
+    "currentEmergencyHead": "ffa75152b93a20d3e87254e5326378e5dd5bad13",
+    "currentMainHead": "907ed843bdd00f9237afcc0ba74a0543f58d076c",
+    "candidateRepositoryHeadAtGateInstall": "8093d84d2522ddf79c4bb93c44733335c2f9ebac",
+    "sourceSnapshotAssessment": "STALE_RELATIVE_TO_CURRENT_MAIN",
+    "treeComparison": {
+      "commonPaths": 64,
+      "identicalBlobPaths": 47,
+      "differentBlobPaths": 17
+    },
+    "manifestPathComparison": {
+      "verifiedPaths": 62,
+      "identicalBlobPaths": 45,
+      "differentBlobPaths": 16,
+      "missingInMain": [
+        "random-games.html"
+      ]
+    },
+    "blockers": [
+      "17 shared paths differ from the current Main Live-Pack tree and have not all been dispositioned",
+      "The 62 manifest-verified runtime paths include 16 differing blobs and random-games.html is absent from current Main",
+      "Manual browser QA and Human Acceptance remain PENDING",
+      "Emergency repository Pages setting remains enabled (has_pages=true); owner/admin action is required",
+      "Main Live-Pack currently exposes an Emergency selector that points to the historical Emergency Pages URL; that Main-side route conflicts with the ratified candidate-only policy and requires separate owner-governed correction"
+    ]
+  }
 }

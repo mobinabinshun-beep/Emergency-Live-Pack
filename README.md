@@ -72,3 +72,13 @@ The repository workflow is a no-op safety guard. Pushes to this candidate worksp
 - Evidence artifact: `emergency-machine-qa-47705664853`, ID `16009954418`, SHA-256 `3bee02e698fbeb41e703a0982ab5c44e564370aa95ff82482629c19015cc661f`, retained until 2026-12-20.
 - The post-merge main commit has not yet produced a new Actions run through the available connection. The exact PR head above is the tested code; the merged workflow will run for subsequent PR/push events.
 - Machine QA is not Human QA, Owner Approval, publication authorization or a promotion gate. Emergency Pages remains unauthorized and the no-op deployment guard remains unchanged.
+
+
+## Static candidate gate — installed 2026-12-07
+
+- `scripts/validate-emergency-pack.mjs`: validates manifest lifecycle, provenance fields, safe paths, regular-file/no-symlink constraints, Git blob SHA-1, byte sizes, required runtime paths, payload bounds, missing optional assets and the no-Pages deployment guard.
+- `scripts/test-emergency-pack-validator.mjs`: positive fixture plus six negative fixtures (path traversal, duplicate path, tampered hash, missing required file, public deployment enabled and Pages write permission).
+- `.github/workflows/emergency-candidate-validation.yml`: read-only `contents: read`, runs on PR/push/manual dispatch; never publishes.
+- The manifest now records candidate-only lifecycle, the current Pages settings observation (`has_pages=true`), stale-source comparisons, and the latest exact-main machine QA evidence.
+- Manifest inventory: 63 entries; 62 payload entries verified; empty `.nojekyll` is the sole metadata exception.
+- This gate is independent of browser QA, Human QA, Owner Approval and Line-3 promotion.
