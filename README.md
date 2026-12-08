@@ -1,6 +1,8 @@
 # N.U Emergency Live-Pack
 
-**Temporary Line-2 candidate workspace.** This repository is not a live pack, not a second deployment, and not a parallel production source of truth.
+**محصول مستقل خروجی خط دو NUGS.** Emergency-Live-Pack یک محصول واقعی و قابل اجرا/آزمون با هویت مستقل است؛ ابزار یا پوشهٔ candidate موقت نیست. این محصول Main Live-Pack نیست و حق نوشتن مستقیم در آن را ندارد. نمایش عمومی آن باید به‌صورت مسیر مستقل و برچسب‌خورده در همان Demo Hub و بدون deployment دوم انجام شود.
+
+اصلاحیهٔ الزام‌آور 2026-12-08: [هویت محصول خط دو و قرارداد Demo Hub مشترک](./NUGS-L2-EMERGENCY-PRODUCT-IDENTITY-AND-SHARED-DEMO-HUB-CLARIFICATION-001-fa.md).
 
 - Main Live-Pack: https://github.com/mobinabinshun-beep/Live-Pack
 - Emergency Live-Pack: https://github.com/mobinabinshun-beep/Emergency-Live-Pack
@@ -20,16 +22,20 @@ Line 2 is not authorized to publish this candidate. An old `push: main` workflow
 
 The workflow has been replaced by a no-op safety guard with no Pages permission. One older run, `46939532688`, was still pending at the time of the incident report and could not be cancelled through the available repository connection. The owner/admin must cancel that run in Actions and disable this candidate repository's Pages site in Settings → Pages. Until then, `EMERGENCY-PAGES-INCIDENT-OPEN` remains.
 
-## Temporary lifecycle
+## چرخهٔ جاری خط دو — اصلاحیهٔ مالک 2026-12-08
 
-Line 2 maintains this repository only as a temporary candidate workspace and performs local/manual checks. Line 3 audits provenance, dependencies, security and quality before deciding whether to promote accepted changes into the single Main Live-Pack slot. No second live pack or public deployment is created.
+خط دو در همین مخزن محصول مستقل Emergency-Live-Pack را تولید و قابل اجرا/آزمون نگه می‌دارد. این محصول در Demo Hub عمومی به‌عنوان مسیر مستقل و برچسب‌خورده در کنار Main Live-Pack نمایش داده می‌شود؛ نه در Pages مستقل. خط سه فقط پس از gateهای سخت‌گیرانه می‌تواند candidate مناسب را به Live-Pack canonical ارتقا دهد. جزئیات و مرزهای دقیق در اصلاحیهٔ بالا ثبت شده‌اند.
+
+## Historical lifecycle — 2026-12-02 (superseded)
+
+عبارت‌های قدیمی دربارهٔ temporary candidate workspace و منع انتخاب Emergency در Demo Hub، با اصلاحیهٔ مالک 2026-12-08 superseded شده‌اند. تاریخچه برای provenance حفظ می‌شود؛ از آن به‌عنوان سیاست جاری استفاده نکنید.
 
 ## Canonical product identity
 
 This candidate belongs to **N.U.G.S (N.U Game Studio)** within N.U. It is not the independent project N.U-G.S (Andreas). See the active [NUGS-PROJECT-BOUNDARIES-001](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-PROJECT-BOUNDARIES-001-fa.md).
 
 
-## Owner clarification — 2026-12-02
+## Historical owner clarification — 2026-12-02 (superseded by owner correction 2026-12-08)
 
 Emergency is only the temporary Line-2 candidate workspace. `Live-Pack` remains the single canonical runtime source and sole Main slot. The public demo Pages address is hosted by `mobinabinshun-beep/mobinabinshun-beep`; its gated deployment workflow publishes only the exact, validated Live-Pack runtime. Emergency itself has no public deployment path and must not be selectable from the public demo. Line 3 owns the candidate audit and any approved promotion into the single Main slot.
 
