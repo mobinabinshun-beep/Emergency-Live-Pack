@@ -151,3 +151,7 @@ The manifest and build-info preserve the original Emergency bootstrap source com
 - Emergency is local Line-2 candidate QA only. The public demo must never link, embed, or offer a selector for this repository.
 - The Emergency no-deploy guard remains enabled. It does not block Product's separate, gated deployment from Live-Pack.
 - Candidate 0.5 has machine gates PASS, but Human QA and Owner Product Approval are PENDING and promotion eligibility is false.
+
+
+## NUGS member handoff
+For the cross-repository continuation plan, dependencies, stage gates, tests, and owner-only blockers, follow [NUGS-MEMBER-HANDOFF-IMPLEMENTATION-CHECKLIST-001](https://github.com/mobinabinshun-beep/Repository/blob/codex/nugs-command-center-blueprint-20261208/Operations/2026-12-08/NUGS-MEMBER-HANDOFF-IMPLEMENTATION-CHECKLIST-001-fa.md). This repository's work must remain within that checklist and the canonical three-line semantics correction.
