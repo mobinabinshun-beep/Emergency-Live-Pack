@@ -145,3 +145,15 @@ The manifest and build-info preserve the original Emergency bootstrap source com
 - Emergency is local Line-2 candidate QA only. The public demo must never link, embed, or offer a selector for this repository.
 - The Emergency no-deploy guard remains enabled. It does not block Product's separate, gated deployment from Live-Pack.
 - Candidate 0.5 has machine gates PASS, but Human QA and Owner Product Approval are PENDING and promotion eligibility is false.
+
+
+## Street Stars — candidate 0.1 (2026-12-09)
+
+- Added standalone local-play prototype: `street-stars.html`.
+- Entry point: the `PLAY STREET STARS` action on `index.html`.
+- Candidate branch: `candidate/street-stars-beat-em-up-v1`.
+- Playable prototype includes keyboard/touch movement, melee hit, special pulse, dodge, enemy waves, score, HP, and three abstract equipment-animation states.
+- Player progress is browser-local under `nu-emergency-street-stars-v1`; it is not uploaded or synchronized.
+- Character rendering is temporary procedural pixel art. Supplied model-sheet images have not yet been converted into production sprite sheets.
+- Local preview only. No Emergency Pages deployment, public-demo link, Main Live-Pack change, or promotion is authorized by this candidate commit.
+- Human QA, visual sprite acceptance, accessibility review and owner acceptance remain PENDING.

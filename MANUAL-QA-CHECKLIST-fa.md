@@ -63,3 +63,38 @@ These are manual checks, not auto-PASS. Record browser, viewport, exact candidat
 - [ ] COPY IDENTITY control copies the identity record without exposing local save data.
 - [ ] Launcher calibration, preferences and motion state use Emergency-only storage keys.
 - [ ] Main canonical storage keys remain untouched.
+
+
+## H. Street Stars — Mohammad / S.S (candidate 0.1)
+
+Candidate branch: `candidate/street-stars-beat-em-up-v1`
+Local entry: `http://localhost:8000/street-stars.html`
+
+- [ ] The Street Stars entry appears on the Emergency candidate home page.
+- [ ] Game loads without console errors or missing resources.
+- [ ] Start/restart and pause/resume work.
+- [ ] Keyboard movement (WASD and arrow keys) works.
+- [ ] Touch controls work on mobile portrait and landscape.
+- [ ] Attack, special pulse, dodge and stance-cycle controls respond.
+- [ ] Three animation states display distinctly: SLUNG, TRANSITION, DUAL_READY.
+- [ ] HP reaches zero cleanly; restart restores a fresh run.
+- [ ] Enemy waves, score and wave progression behave consistently.
+- [ ] Save key is limited to `nu-emergency-street-stars-v1`; no Main save or Wallet keys are changed.
+- [ ] Layout remains usable at desktop and mobile viewports; reduced-motion preference is respected.
+- [ ] Replace temporary procedural character art with approved sprite sheets from the supplied model references; verify front/side/back consistency and accessory placement.
+- [ ] Human tester records browser, device, viewport, exact candidate commit and evidence. Do not mark PASS without an actual test.
+
+Human QA and owner acceptance remain PENDING. This checklist is not publication or promotion authorization.
+
+
+## I. Street Stars — Q faction and random gear design checks (planned)
+- [ ] Q SHADE, WARDEN and SCOUT are visually distinct at gameplay scale.
+- [ ] Q faction remains fictional and uses no real extremist insignia, flags, slogans or propaganda imagery.
+- [ ] Random gear state changes occur without requiring a manual weapon switch.
+- [ ] PULSE, GUARD, BURST and ARC are abstract arcade modifiers, not real-world weapon operation.
+- [ ] Random event timing and outcomes are bounded; no unbounded damage, score or health.
+- [ ] Randomness is reproducible in automated tests through a controlled seed.
+- [ ] Reduced-motion preference is respected by flashes and effects.
+- [ ] Human tester confirms enemy readability, difficulty fairness and mobile touch usability.
+
+These checks are NOT complete merely because the design specification exists. Record results against the exact candidate SHA after implementation.

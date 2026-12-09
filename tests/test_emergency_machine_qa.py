@@ -52,6 +52,14 @@ class EmergencyMachineQATests(unittest.TestCase):
         self.assertIn("nu-emergency-motion-level-v1", launcher_js)
         self.assertIn("nu-emergency-motion-level-v1", motion_js)
 
+    def test_street_stars_playable_contract(self):
+        game = (ROOT / "street-stars.html").read_text(encoding="utf-8")
+        for token in ("STREET STARS", "START GAME", "data-move", "sceneNext",
+                      "nu-emergency-street-stars-v1", "prefers-reduced-motion"):
+            self.assertIn(token, game)
+        self.assertNotIn("eval(", game)
+        self.assertNotIn("new Function(", game)
+
     def test_path_traversal_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
