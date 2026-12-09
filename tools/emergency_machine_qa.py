@@ -60,6 +60,16 @@ def inspect(root=ROOT):
     except Exception:
         wrapper_ok = False
     add("wrapper", wrapper_ok, "Integrity wrapper prerequisites")
+    try:
+        game = (root / "street-stars.html").read_text(encoding="utf-8")
+        tokens = ["STREET STARS", "START GAME", "data-move", "sceneNext",
+                  "nu-emergency-street-stars-v1", "prefers-reduced-motion"]
+        game_ok = all(token in game for token in tokens)
+        game_ok = game_ok and "eval(" not in game and "new Function(" not in game
+    except Exception:
+        game_ok = False
+    add("street-stars-playable-contract", game_ok,
+        "Title screen, intro sequence, directional touch controls, local-only build")
     machine = "PASS" if all(item["status"] == "PASS" for item in checks) else "FAIL"
     deployment = m.get("deployment") or {}
     pages = deployment.get("pages", "UNKNOWN")
