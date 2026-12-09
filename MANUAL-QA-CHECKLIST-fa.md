@@ -85,3 +85,16 @@ Local entry: `http://localhost:8000/street-stars.html`
 - [ ] Human tester records browser, device, viewport, exact candidate commit and evidence. Do not mark PASS without an actual test.
 
 Human QA and owner acceptance remain PENDING. This checklist is not publication or promotion authorization.
+
+
+## I. Street Stars — Q faction and random gear design checks (planned)
+- [ ] Q SHADE, WARDEN and SCOUT are visually distinct at gameplay scale.
+- [ ] Q faction remains fictional and uses no real extremist insignia, flags, slogans or propaganda imagery.
+- [ ] Random gear state changes occur without requiring a manual weapon switch.
+- [ ] PULSE, GUARD, BURST and ARC are abstract arcade modifiers, not real-world weapon operation.
+- [ ] Random event timing and outcomes are bounded; no unbounded damage, score or health.
+- [ ] Randomness is reproducible in automated tests through a controlled seed.
+- [ ] Reduced-motion preference is respected by flashes and effects.
+- [ ] Human tester confirms enemy readability, difficulty fairness and mobile touch usability.
+
+These checks are NOT complete merely because the design specification exists. Record results against the exact candidate SHA after implementation.
