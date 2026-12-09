@@ -1,7 +1,7 @@
 {
   "schema": "NUGS-EMERGENCY-PACK/1",
   "packId": "NUGS-EMERGENCY-LIVE-PACK",
-  "packVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.5",
+  "packVersion": "EMERGENCY-L2-CANDIDATE-2026-12-09.1",
   "status": "MANUAL-DEMO-CANDIDATE",
   "temporary": true,
   "createdDate": "2026-12-01",
@@ -9,7 +9,7 @@
   "mainLivePackRepository": "mobinabinshun-beep/Live-Pack",
   "sourceRuntimeRef": "main",
   "sourceRuntimeCommit": "fef2eccca1cb0cb39b1e8a26040326f5b3f17f43",
-  "sourceFileCount": 63,
+  "sourceFileCount": 64,
   "files": [
     {
       "path": ".nojekyll",
@@ -388,6 +388,12 @@
       "gitBlobSha": "b1f34ad702e05d16921f39a6ec22ea6423b79560",
       "bytes": 199,
       "verify": true
+    },
+    {
+      "path": "street-stars.html",
+      "gitBlobSha": "5c6a893161785aea782f2abbda70b7424917033d",
+      "bytes": 10897,
+      "verify": true
     }
   ],
   "missingOptionalAssets": [
@@ -527,7 +533,7 @@
     "line3PromotionRequired": true,
     "promotionEligible": false,
     "assessedAt": "2026-12-07",
-    "currentEmergencyHead": "e0975611500284f1a327836eecdbe17bdf231fb0",
+    "currentEmergencyHead": "bd280265f53f473c1eed40c69bd27c8f8dba39a9",
     "currentMainHead": "907ed843bdd00f9237afcc0ba74a0543f58d076c",
     "candidateRepositoryHeadAtGateInstall": "8093d84d2522ddf79c4bb93c44733335c2f9ebac",
     "sourceSnapshotAssessment": "BOOTSTRAPPED_FROM_FEF2; COMPARED_AGAINST_907ED; NOT_FULLY_REBASED",
@@ -602,5 +608,6 @@
     "candidateRepositoryHeadBeforeRuntimeRefresh": "4235acc5a304d92848b00d8ac05a198a6ae78821",
     "candidateRepositoryHeadAtAssessment": "e0975611500284f1a327836eecdbe17bdf231fb0"
   },
-  "comparisonMainCommit": "907ed843bdd00f9237afcc0ba74a0543f58d076c"
+  "comparisonMainCommit": "907ed843bdd00f9237afcc0ba74a0543f58d076c",
+  "notes": " Street Stars playable prototype registered on candidate branch only; local preview; human QA pending; no deployment or promotion."
 }
