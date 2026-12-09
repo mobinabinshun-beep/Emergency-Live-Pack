@@ -67,8 +67,8 @@
     },
     {
       "path": "build-info.json",
-      "gitBlobSha": "2773e62e25c03b74236042a71cf4b6bc63a0ada3",
-      "bytes": 7935,
+      "gitBlobSha": "73770b45a0fa8b74514d9b5c03c78ae3d0ff2d67",
+      "bytes": 8132,
       "verify": true
     },
     {
@@ -91,8 +91,8 @@
     },
     {
       "path": "index.html",
-      "gitBlobSha": "6a622497348aab73afe826b75acbc307646e2882",
-      "bytes": 36862,
+      "gitBlobSha": "7e5accab067b3ef793fddb323bd3d0c6e83bc2f7",
+      "bytes": 36925,
       "verify": true
     },
     {
@@ -533,7 +533,7 @@
     "line3PromotionRequired": true,
     "promotionEligible": false,
     "assessedAt": "2026-12-07",
-    "currentEmergencyHead": "bd280265f53f473c1eed40c69bd27c8f8dba39a9",
+    "currentEmergencyHead": "b8a457bcdf11d4174d06671473cfc972b67350d3",
     "currentMainHead": "907ed843bdd00f9237afcc0ba74a0543f58d076c",
     "candidateRepositoryHeadAtGateInstall": "8093d84d2522ddf79c4bb93c44733335c2f9ebac",
     "sourceSnapshotAssessment": "BOOTSTRAPPED_FROM_FEF2; COMPARED_AGAINST_907ED; NOT_FULLY_REBASED",
