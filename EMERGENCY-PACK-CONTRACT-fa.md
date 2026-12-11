@@ -3,7 +3,7 @@
 - شناسه: NUGS-EMERGENCY-LIVE-PACK-20261201
 - نسخهٔ قرارداد: 2.0
 - تاریخ اصلاح: 2026-12-07
-- وضعیت: TEMPORARY LINE-2 CANDIDATE / LOCAL QA ONLY / NOT A LIVE PACK
+- وضعیت: TEMPORARY LINE-2 CANDIDATE / PRODUCT-HOSTED PUBLIC QA PREVIEW / NOT A LIVE PACK
 - مخزن کاندید: `mobinabinshun-beep/Emergency-Live-Pack`
 - مخزن مرجع runtime: `mobinabinshun-beep/Live-Pack`
 - میزبان آدرس عمومی دمو: `mobinabinshun-beep/mobinabinshun-beep`
@@ -79,3 +79,18 @@ Emergency فقط در صورت عبور از تمام مراحل زیر می‌�
 
 این نسخهٔ 2.0 از 2026-12-07 به بعد قرارداد جاری Emergency است و تمام عبارات ناسازگار نسخه‌های قبلی، از جمله معرفی Emergency به‌عنوان live pack مستقل یا معرفی Live-Pack به‌عنوان URL عمومی Pages، را supersede می‌کند. گزارش مادر عملیات:
 `Repository/Operations/2026-12-07/NUGS-LIVE-PACK-DELIVERY-AND-EMERGENCY-ROLE-CORRECTION-001-fa.md`.
+
+
+## 8. اصلاحیهٔ مالک — تجربهٔ عمومی QA از طریق Gate Pack (2026-12-11)
+
+این اصلاحیه بر تمام بندهای ناسازگار نسخهٔ 2.0، به‌ویژه ممنوعیت انتخاب یا embed شدن Emergency در دمو عمومی، تقدم دارد. ممنوعیت انتشار مستقیم از Pages خود مخزن Emergency همچنان برقرار است.
+
+1. آدرس ورود تستر همان آدرس canonical محصول است: `https://mobinabinshun-beep.github.io/mobinabinshun-beep/index.html`. ورود همیشه با Main آغاز می‌شود.
+2. فقط در صورت فعال بودن candidate دقیق Emergency، Gate Pack در صفحهٔ Home هر دو پک نمایش داده می‌شود. Gate Pack با Gateway یکی نیست: Gateway فقط Profile، List/Menu و Home را درون پک جاری ارائه می‌کند و هرگز روی Home نمایش داده نمی‌شود؛ Gate Pack فقط روی Home نمایش داده می‌شود.
+3. تغییر پک فقط با نگه‌داشتن کنترل Gate Pack و تأیید صریح انجام می‌شود. Refresh، Gateway و مسیرهای داخلی نباید پک را تغییر دهند.
+4. Product repository می‌تواند SHA دقیق Emergency را برای QA عمومی assemble کند؛ این مجوز فقط QA Preview است، نه Production Release. workflow no-deploy مخزن Emergency تغییر نمی‌کند.
+5. حافظهٔ Main پایدار می‌ماند. حافظهٔ Emergency مستقل، موقت، قابل‌بازیابی پس از refresh و دارای انقضای 24 ساعت عدم فعالیت است؛ خروج تأییدشده از Gate Pack آن را پاک می‌کند. گزارش ارسال‌شده پاک نمی‌شود.
+6. شناسنامهٔ candidate، خلاصهٔ تغییرات، Machine QA، وضعیت Human QA و چک‌لیست تست باید برای تستر قابل‌مشاهده باشند. Machine PASS به معنی Human PASS نیست.
+7. پس از ادغام تأییدشده و بازنشستگی candidate، Gate Pack باید حذف شود؛ سابقه و شواهد candidate حفظ می‌شوند.
+
+این اصلاحیه از 2026-12-11 مرجع جاری است. بندهای قدیمی «LOCAL QA ONLY» فقط به پیش‌نمایش داخلی خط دو و ممنوعیت Pages مستقل Emergency اشاره دارند و دیگر ممنوعیت QA عمومی از مسیر Product محسوب نمی‌شوند.

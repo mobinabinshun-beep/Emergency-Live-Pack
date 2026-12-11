@@ -28,3 +28,19 @@
 - Emergency is only a temporary Line-2 candidate workspace. It must not be selectable from the public demo, must not be deployed to Pages, and must not be described as a second live pack.
 - The no-deploy workflow in this repository is intentional and remains enabled. It blocks Emergency-originated Pages deployment; it does not block the separate, approved Product Pages deployment from canonical Live-Pack.
 - Emergency-to-Main promotion requires candidate audit, explicit owner approval, Line-3 automation, exact provenance, destination regression gates, backup/rollback evidence, and a separate publication decision. Passing Emergency machine QA alone is insufficient.
+
+
+## Owner amendment — public QA preview through Product Gate Pack (2026-12-11)
+
+This owner instruction supersedes every earlier clause in this file that prohibited Emergency from being selectable or embedded in the public tester demo. It does **not** authorize Emergency's own GitHub Pages deployment or production release.
+
+- The canonical tester entry is `https://mobinabinshun-beep.github.io/mobinabinshun-beep/index.html`; it opens Main by default.
+- When, and only when, an exact Emergency candidate is active, the Product-hosted tester experience may expose it through **Gate Pack** on the Home page. Gate Pack is distinct from Gateway. Gateway is intra-pack only, has exactly Profile, List/Menu and Home, and never appears on Home. Gate Pack appears only on Home and nowhere else.
+- Switching requires the defined press-and-hold interaction and explicit confirmation. Declining preserves the current pack. Refresh and all ordinary in-pack navigation preserve the selected pack. Emergency-to-Main also requires explicit Gate Pack confirmation.
+- Emergency remains a temporary Line-2 QA candidate, not a second canonical Live-Pack or a production release. Product Pages may assemble only the exact pinned Emergency SHA with passing integrity and machine-QA evidence. Emergency's own Pages no-deploy guard remains mandatory.
+- The active candidate is visible only while its authoritative candidate status is ACTIVE. After approved integration/retirement, Gate Pack must disappear; the historical candidate and its audit evidence remain archived.
+- Main memory persists across refresh and pack transitions. Emergency memory is isolated and temporary: it survives refresh during the test session, expires after 24 hours of inactivity, and is cleared on confirmed Gate Pack exit. Main saves and already-submitted reports are never cleared by Emergency cleanup.
+- Human QA, owner production acceptance and production promotion remain separate gates. A public QA preview is not a production release and does not imply human approval.
+- Testers need the exact candidate identity, candidate change summary, machine-QA evidence and a usable checklist/report path in the Emergency experience. Report findings through the existing NUGS reporting channels; do not upload private player saves.
+
+The Product-hosted dual-pack build is the only public QA delivery path. No new Emergency Pages workflow or direct Emergency Pages deployment is permitted.

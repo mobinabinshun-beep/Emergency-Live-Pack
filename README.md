@@ -1,10 +1,10 @@
 # N.U Emergency Live-Pack
 
-**Temporary Line-2 candidate workspace.** This repository is not a live pack, not a second deployment, and not a parallel production source of truth.
+**Temporary Line-2 candidate workspace.** It is not a second canonical Live-Pack or production release. It may be exposed as a QA-only candidate through the Product-hosted Gate Pack while its exact candidate status is ACTIVE.
 
 - Main Live-Pack: https://github.com/mobinabinshun-beep/Live-Pack
 - Emergency Live-Pack: https://github.com/mobinabinshun-beep/Emergency-Live-Pack
-- Local preview entry: `http://localhost:8000/emergency-demo.html` after starting a local static server.
+- Public QA tester entry: https://mobinabinshun-beep.github.io/mobinabinshun-beep/index.html (Main default; enter Emergency only through Gate Pack on Home).\n- Internal local preview: `http://localhost:8000/emergency-demo.html` after starting a local static server.
 - Source snapshot: `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43` from `mobinabinshun-beep/Live-Pack`
 - State: temporary L2 candidate; Emergency Pages incident open; manual browser QA and human acceptance pending.
 
@@ -145,3 +145,19 @@ The manifest and build-info preserve the original Emergency bootstrap source com
 - Emergency is local Line-2 candidate QA only. The public demo must never link, embed, or offer a selector for this repository.
 - The Emergency no-deploy guard remains enabled. It does not block Product's separate, gated deployment from Live-Pack.
 - Candidate 0.5 has machine gates PASS, but Human QA and Owner Product Approval are PENDING and promotion eligibility is false.
+
+
+## Owner amendment — public QA preview through Product Gate Pack (2026-12-11)
+
+This owner instruction supersedes every earlier clause in this file that prohibited Emergency from being selectable or embedded in the public tester demo. It does **not** authorize Emergency's own GitHub Pages deployment or production release.
+
+- The canonical tester entry is `https://mobinabinshun-beep.github.io/mobinabinshun-beep/index.html`; it opens Main by default.
+- When, and only when, an exact Emergency candidate is active, the Product-hosted tester experience may expose it through **Gate Pack** on the Home page. Gate Pack is distinct from Gateway. Gateway is intra-pack only, has exactly Profile, List/Menu and Home, and never appears on Home. Gate Pack appears only on Home and nowhere else.
+- Switching requires the defined press-and-hold interaction and explicit confirmation. Declining preserves the current pack. Refresh and all ordinary in-pack navigation preserve the selected pack. Emergency-to-Main also requires explicit Gate Pack confirmation.
+- Emergency remains a temporary Line-2 QA candidate, not a second canonical Live-Pack or a production release. Product Pages may assemble only the exact pinned Emergency SHA with passing integrity and machine-QA evidence. Emergency's own Pages no-deploy guard remains mandatory.
+- The active candidate is visible only while its authoritative candidate status is ACTIVE. After approved integration/retirement, Gate Pack must disappear; the historical candidate and its audit evidence remain archived.
+- Main memory persists across refresh and pack transitions. Emergency memory is isolated and temporary: it survives refresh during the test session, expires after 24 hours of inactivity, and is cleared on confirmed Gate Pack exit. Main saves and already-submitted reports are never cleared by Emergency cleanup.
+- Human QA, owner production acceptance and production promotion remain separate gates. A public QA preview is not a production release and does not imply human approval.
+- Testers need the exact candidate identity, candidate change summary, machine-QA evidence and a usable checklist/report path in the Emergency experience. Report findings through the existing NUGS reporting channels; do not upload private player saves.
+
+The Product-hosted dual-pack build is the only public QA delivery path. No new Emergency Pages workflow or direct Emergency Pages deployment is permitted.

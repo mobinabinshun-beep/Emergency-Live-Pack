@@ -1,13 +1,14 @@
 # چک‌لیست تست دستی Emergency Live-Pack
 
 Build identity: `EMERGENCY-L2-CANDIDATE-2026-12-07.5`
-Local preview entry: `http://localhost:8000/emergency-demo.html`
+Public QA entry: `https://mobinabinshun-beep.github.io/mobinabinshun-beep/index.html` → Main Home → Gate Pack → Emergency.
+Internal Line-2 preview remains available at `http://localhost:8000/emergency-demo.html`.
 
-> **مرز انتشار:** این چک‌لیست فقط برای پیش‌نمایش محلی Candidate در خط دو است. Emergency نباید در public demo انتخاب، embed یا منتشر شود. آدرس عمومی دمو از Live-Pack canonical تغذیه می‌شود؛ عبور از این چک‌لیست به‌تنهایی مجوز promotion نیست.
+> **مرز انتشار:** تسترها از مسیر عمومی Product و Gate Pack استفاده می‌کنند؛ خود مخزن Emergency همچنان Pages مستقل ندارد. این فقط QA Preview است، نه Production Release. عبور از چک‌لیست به‌تنهایی مجوز promotion نیست.
 
 
 ## A. بارگذاری پک
-- [ ] صفحه از پیش‌نمایش محلی Emergency باز می‌شود.
+- [ ] از لینک canonical وارد Main می‌شوم و فقط با Gate Pack وارد candidate دقیق Emergency می‌شوم.
 - [ ] متن Welcome مطابق مرجع نمایش داده می‌شود؛ شناسهٔ build و commit در گزارش tester ثبت می‌شود و در UI عمومی نمایش داده نمی‌شود.
 - [ ] health probe برابر status=ok است.
 - [ ] 62 فایل runtime با Git blob SHA-1 و byte-size تأیید می‌شوند؛ `.nojekyll` metadata از payload check مستثناست.
@@ -63,3 +64,20 @@ These are manual checks, not auto-PASS. Record browser, viewport, exact candidat
 - [ ] COPY IDENTITY control copies the identity record without exposing local save data.
 - [ ] Launcher calibration, preferences and motion state use Emergency-only storage keys.
 - [ ] Main canonical storage keys remain untouched.
+
+
+## H. Gate Pack، حافظهٔ موقت و گزارش انسانی
+- [ ] ورود به لینک canonical همیشه Main را باز می‌کند.
+- [ ] Gate Pack فقط در Home دیده می‌شود و از Gateway از نظر ظاهر و رفتار متمایز است.
+- [ ] سؤال انگلیسی ورود به Emergency نمایش داده می‌شود؛ انصراف در Main می‌ماند.
+- [ ] سؤال انگلیسی بازگشت به Live Pack نمایش داده می‌شود؛ انصراف در Emergency می‌ماند.
+- [ ] Refresh و Gateway داخل Emergency کاربر را به Main برنمی‌گردانند.
+- [ ] حافظهٔ Main پس از رفت‌وآمد حفظ می‌شود.
+- [ ] حافظهٔ موقت Emergency پس از refresh حفظ و پس از 24 ساعت عدم فعالیت منقضی می‌شود.
+- [ ] خروج تأییدشده از Emergency فقط حافظهٔ موقت Emergency را پاک می‌کند؛ ذخیرهٔ Main و گزارش ارسال‌شده باقی می‌ماند.
+- [ ] شناسنامهٔ candidate، خلاصهٔ تغییرات، Machine QA و وضعیت Human QA بررسی می‌شوند.
+- [ ] برای هر تغییر، درستی، خرابی، سودمندی، زیان، حس مثبت/منفی و رفتار پیش‌بینی‌نشده ثبت می‌شود.
+- [ ] گزارش شامل دستگاه، مرورگر، سناریو، انتظار، نتیجهٔ واقعی، مراحل بازتولید و شواهد است.
+- [ ] گزارش از مسیرهای موجود Manual-Testing-and-Reporting-Log ارسال می‌شود؛ local save یا دادهٔ خصوصی بازیکن ارسال نمی‌شود.
+
+نتیجهٔ انسانی فقط پس از گزارش واقعی تستر ثبت می‌شود. Machine QA و public QA preview جایگزین Human QA یا Owner Acceptance نیستند.
