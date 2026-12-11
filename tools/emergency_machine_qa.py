@@ -71,11 +71,40 @@ def inspect(root=ROOT):
                          "declared_files": len(entries), "verified_files": verified, "skipped": skipped}}
 
 class QuietHandler(SimpleHTTPRequestHandler):
+    pack_passport_payload = None
+
+    def do_GET(self):
+        if self.path.split("?", 1)[0] == "/pack-passport.json" and self.pack_passport_payload:
+            body = json.dumps(self.pack_passport_payload, ensure_ascii=False).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        super().do_GET()
+
     def log_message(self, *_args):
         pass
 
 def browser_smoke(root=ROOT):
     from playwright.sync_api import sync_playwright
+    manifest = json.loads((root / "emergency-pack-manifest.json").read_text(encoding="utf-8"))
+    build_info = json.loads((root / "build-info.json").read_text(encoding="utf-8"))
+    QuietHandler.pack_passport_payload = {
+        "packId": manifest.get("packId"),
+        "packCommit": os.getenv("GITHUB_SHA", "local"),
+        "productSourceSha": manifest.get("sourceRuntimeCommit"),
+        "humanQaStatus": "PENDING",
+        "releaseStatus": "QA_ONLY_NOT_PRODUCTION",
+        "deploymentMode": "LOCAL_QA_PREVIEW_ONLY",
+        "machineQaRunId": os.getenv("GITHUB_RUN_ID", "local"),
+        "files": {
+            item.get("path", ""): {"gitBlobSha": item.get("gitBlobSha"), "bytes": item.get("bytes")}
+            for item in manifest.get("files", [])
+        },
+    }
     server = ThreadingHTTPServer(("127.0.0.1", 0),
         lambda *args, **kwargs: QuietHandler(*args, directory=str(root), **kwargs))
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -131,11 +160,15 @@ def browser_smoke(root=ROOT):
                     launcher_page.goto(base + "/launcher.html", wait_until="networkidle", timeout=45000)
                     launcher_page.locator("#tab-identities").click()
                     launcher_page.locator("#identity-view").wait_for(state="visible", timeout=10000)
-                    identity_cards = launcher_page.locator("#candidate-identity-list .identity-card")
-                    identity_cards.first.wait_for(state="visible", timeout=15000)
-                    expected_identity = json.loads((root / "build-info.json").read_text(encoding="utf-8")).get("identityId")
-                    assert expected_identity and expected_identity in identity_cards.first.inner_text(), "Emergency identity card missing exact build identity"
-                    assert identity_cards.first.locator("button", has_text="COPY IDENTITY").is_visible(), "identity copy control missing"
+                    runtime_card = launcher_page.locator("#active-runtime-identity .identity-card")
+                    runtime_card.wait_for(state="visible", timeout=15000)
+                    runtime_text = runtime_card.inner_text()
+                    expected_identity = build_info.get("identityId")
+                    expected_pack_commit = os.getenv("GITHUB_SHA", "local")
+                    assert expected_identity and expected_identity in runtime_text, "Emergency runtime identity card missing exact product identity"
+                    assert manifest.get("packId") in runtime_text, "Emergency runtime identity card missing exact pack ID"
+                    assert expected_pack_commit in runtime_text, "Emergency runtime identity card missing exact pack commit"
+                    assert runtime_card.locator("button", has_text="COPY IDENTITY").is_visible(), "runtime identity copy control missing"
                     assert not errors, "JavaScript page error"
                     results.append({"name": name, "status": "PASS", "game_cards": count,
                                     "detail": "verified pack, launched a game, returned through Gateway and loaded Launcher Identities"})
