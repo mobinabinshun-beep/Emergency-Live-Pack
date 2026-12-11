@@ -97,8 +97,8 @@
     },
     {
       "path": "launcher.html",
-      "gitBlobSha": "fa52f4de79bf6cdd0e6884ace373fe7385401a71",
-      "bytes": 11490,
+      "gitBlobSha": "28786f03982d5646bba91d77216cc4b8c758e7c8",
+      "bytes": 11851,
       "verify": true
     },
     {
@@ -253,8 +253,8 @@
     },
     {
       "path": "nu-hex-gateway.js",
-      "gitBlobSha": "8d45bfd5a7c53a884d6f90f97b996eda3729395b",
-      "bytes": 13416,
+      "gitBlobSha": "890a37394a0d7b29a5323e58720589743990984f",
+      "bytes": 13665,
       "verify": true
     },
     {
@@ -277,8 +277,8 @@
     },
     {
       "path": "nu-launcher.js",
-      "gitBlobSha": "5935d04fd9f82c1b9cda21c047c4bdd480722fa3",
-      "bytes": 18085,
+      "gitBlobSha": "60e251f78fa3d58f60c368b7f8cbb8b6910e0d3b",
+      "bytes": 21234,
       "verify": true
     },
     {
