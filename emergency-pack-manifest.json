@@ -91,14 +91,14 @@
     },
     {
       "path": "index.html",
-      "gitBlobSha": "6a622497348aab73afe826b75acbc307646e2882",
-      "bytes": 36862,
+      "gitBlobSha": "fa8034f460a7c1961c6ae3d5cce2449e373f0ee8",
+      "bytes": 37151,
       "verify": true
     },
     {
       "path": "launcher.html",
-      "gitBlobSha": "fa52f4de79bf6cdd0e6884ace373fe7385401a71",
-      "bytes": 11490,
+      "gitBlobSha": "ce30287efeed3bba4fbe044c0d0103850882a8a8",
+      "bytes": 11792,
       "verify": true
     },
     {
@@ -211,8 +211,8 @@
     },
     {
       "path": "nu-games.js",
-      "gitBlobSha": "72343d8e040f023441f30c1c1fc4039e10864c02",
-      "bytes": 61964,
+      "gitBlobSha": "b672d4ad4eb1f4d1f9217a154d97c5ef38ef42c6",
+      "bytes": 61920,
       "verify": true
     },
     {
@@ -253,8 +253,8 @@
     },
     {
       "path": "nu-hex-gateway.js",
-      "gitBlobSha": "8d45bfd5a7c53a884d6f90f97b996eda3729395b",
-      "bytes": 13416,
+      "gitBlobSha": "a1ce5b585ff8da64284a748d70ff677bb784cdd7",
+      "bytes": 13412,
       "verify": true
     },
     {
@@ -271,14 +271,14 @@
     },
     {
       "path": "nu-launcher.css",
-      "gitBlobSha": "92dbc31398e5e570acdd6f0a9496b5ed25c7c1b0",
-      "bytes": 8601,
+      "gitBlobSha": "757c957231c9bab2a41137c159384e283c2610f1",
+      "bytes": 8981,
       "verify": true
     },
     {
       "path": "nu-launcher.js",
-      "gitBlobSha": "5935d04fd9f82c1b9cda21c047c4bdd480722fa3",
-      "bytes": 18085,
+      "gitBlobSha": "b85c14e28bee47718560cf499801ea7067c01c60",
+      "bytes": 20658,
       "verify": true
     },
     {
@@ -313,8 +313,8 @@
     },
     {
       "path": "nu-player-ui.js",
-      "gitBlobSha": "73126c93387d416c3799fccc54b3ea810b38753b",
-      "bytes": 33458,
+      "gitBlobSha": "a692ef61080ad6980f9a76b3ededd66c4b672688",
+      "bytes": 33921,
       "verify": true
     },
     {
@@ -355,8 +355,8 @@
     },
     {
       "path": "nu-world.css",
-      "gitBlobSha": "35cc816c740bf10dd65e7da98244c8409830e672",
-      "bytes": 84607,
+      "gitBlobSha": "ddb6cb9f02fe94c2c740baeee66ccb7710ebab21",
+      "bytes": 84888,
       "verify": true
     },
     {
