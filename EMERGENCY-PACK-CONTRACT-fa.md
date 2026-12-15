@@ -94,3 +94,39 @@ Emergency فقط در صورت عبور از تمام مراحل زیر می‌�
 7. پس از ادغام تأییدشده و بازنشستگی candidate، Gate Pack باید حذف شود؛ سابقه و شواهد candidate حفظ می‌شوند.
 
 این اصلاحیه از 2026-12-11 مرجع جاری است. بندهای قدیمی «LOCAL QA ONLY» فقط به پیش‌نمایش داخلی خط دو و ممنوعیت Pages مستقل Emergency اشاره دارند و دیگر ممنوعیت QA عمومی از مسیر Product محسوب نمی‌شوند.
+
+
+
+## 9. اصلاحیهٔ اجرایی مالک — مدل سه‌خطی و تفکیک آزمون از تأیید (2026-12-16)
+
+این اصلاحیه بر بندهای ناسازگار قبلی، از جمله هر عبارتی که Human QA یا Human Acceptance را به‌عنوان گیت تأیید داخل Emergency یا پیش‌شرط Machine PASS خط دو تعریف کند، تقدم دارد. تاریخچهٔ قبلی حفظ می‌شود و این اصلاحیه قرارداد اجرایی جاری برای چرخهٔ جدید است.
+
+### 9.1 سه خط
+1. خط یک منابع داخلی و بیرونی، کدها، روش‌ها، طراحی‌ها و شواهد را با provenance، license، نسخه/SHA و محدودیت‌ها گردآوری می‌کند. خروجی خط یک دادهٔ پژوهشی است، نه کد مورد اعتماد یا آمادهٔ اجرا.
+2. خط دو ورودی‌ها را از نظر انطباق، provenance، مجوز، امنیت و privacy ممیزی می‌کند؛ فقط ورودی پاک‌سازی‌شده و غیرحساس را در Emergency به‌عنوان candidate موقت قرار می‌دهد. Emergency محیط تشریح، جراحی، آزمایش و بازخورد است.
+3. خط سه candidateهای واجد Machine Verification و ممیزی را برای ارزیابی و انتقال کنترل‌شده به تنها Live-Pack canonical دریافت می‌کند.
+
+### 9.2 آزمون انسانی در برابر تأیید
+- در Emergency هیچ Human Acceptance، Human PASS یا Owner Product Approval صادر نمی‌شود.
+- تستر انسانی سناریو را اجرا و Finding/Report شامل expected/actual، محیط، candidate ID، exact SHA و شواهد ثبت می‌کند. این گزارش ورودی ممیزی است، نه تأیید.
+- candidate فقط پس از عبور از Machine Verification روی exact SHA، ممیزی خط دو، provenance/license/security checks و نبود یافتهٔ منفی حل‌نشده برای خط سه eligible می‌شود.
+- خط سه حق تبدیل گزارش انسانی به PASS یا نادیده‌گرفتن یافتهٔ منفی را ندارد؛ گزارش‌ها باید triage و در صورت لزوم reproduction/patch/retest شوند.
+- در سطح کل پروژه دو تأیید مستقل وجود دارد: **Machine Verification** و **Final Human Acceptance**. تأیید انسانی نهایی پس از بسته‌بندی خصوصی Driver و بررسی artifact دقیق انجام می‌شود؛ Owner Release Approval فقط در صورت الزام پروتکل انتشار به‌صورت مجوز انتشار ثبت می‌شود و جایگزین این دو تأیید نیست.
+
+### 9.3 فعال‌سازی و reset
+- Emergency در حالت عادی خالی و Park است.
+- وقتی مسیر Live-Pack/Line 3 مسدود است و تست زودهنگام لازم است، میزکار موقت از snapshot/contract معتبر بازیابی و برای scope مشخص فعال می‌شود.
+- مسیر رفت و برگشت tester باید از Gate Pack موجود و روی ورودی canonical محصول باشد؛ Gateway داخل هر Pack باقی می‌ماند و نقش تغییر Pack ندارد.
+- Emergency Pages مستقل، deployment دوم، Runtime canonical دوم یا انتشار محصول از Emergency مجاز نیست.
+- پس از رفع انسداد Live-Pack، بازشدن گیت‌ها و تکمیل مسئولیت‌های Automation و Maya در خط سه، candidateها تعیین تکلیف، محیط کاری تخلیه و Emergency دوباره Park می‌شود. اسناد، manifest، گزارش‌ها، artifactها و provenance حفظ می‌شوند.
+
+### 9.4 وضعیت بازیابی 2026-12-16
+- Emergency main از tree تاریخی commit `13d7e2fff4f72b3796c97733a92ba1659d4101f1` بازیابی شد.
+- Commit بازیابی: `ecd268bcb74a32b567bec8223998a2903390822d`.
+- Machine QA روی exact SHA: PASS، run `49674831565`; artifact ID `16943206904`, SHA-256 `c648e6e44f378f4816594582632dcf7fff87e50db55ad83449c30e12009dd9f5`.
+- Candidate Integrity: PASS، run `49674831573`.
+- Emergency Pages no-op guard: SUCCESS، run `49674831593`.
+- این نتایج فقط candidate integrity و browser machine QA را ثابت می‌کنند؛ هیچ Human Acceptance، انتشار یا promotion انجام نشده است.
+- Repository metadata همچنان `has_pages=true` را نشان می‌دهد؛ no-op guard مانع اجرای deployment workflow است، اما خاموشی تنظیم Pages ادعا نمی‌شود.
+
+مرجع مالک و گزارش جامع: https://github.com/mobinabinshun-beep/Repository/issues/106
