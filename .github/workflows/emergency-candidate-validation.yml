@@ -1,0 +1,28 @@
+name: Emergency Candidate Integrity (No Deployment)
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-candidate:
+    name: Validate candidate manifest and file integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout candidate without persisted credentials
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - name: Test validator rejection paths
+        run: node scripts/test-emergency-pack-validator.mjs
+      - name: Validate manifest, file hashes, lifecycle and deployment guard
+        run: node scripts/validate-emergency-pack.mjs
