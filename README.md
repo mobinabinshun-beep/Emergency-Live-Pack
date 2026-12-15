@@ -6,7 +6,7 @@
 - Emergency Live-Pack: https://github.com/mobinabinshun-beep/Emergency-Live-Pack
 - Public QA tester entry: https://mobinabinshun-beep.github.io/mobinabinshun-beep/index.html (Main default; enter Emergency only through Gate Pack on Home).\n- Internal local preview: `http://localhost:8000/emergency-demo.html` after starting a local static server.
 - Source snapshot: `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43` from `mobinabinshun-beep/Live-Pack`
-- State: temporary L2 candidate; Emergency Pages incident open; manual browser QA and human acceptance pending.
+- State: temporary L2 workbench restored; exact-SHA Machine QA PASS on commit `ecd268bcb74a32b567bec8223998a2903390822d`; no Human Acceptance is performed inside Emergency. Human testers submit findings only. Gate Pack public routing is pending a single-deployment-compatible implementation.
 
 The Emergency demo reads `emergency-pack-manifest.json`, probes `health.txt`, verifies tracked runtime files by Git blob SHA-1, and only then loads `index.html` in an iframe from this same origin. The game runtime and its data files are therefore served from this Emergency-Live-Pack snapshot, not fetched live from Main Live-Pack.
 
@@ -161,3 +161,15 @@ This owner instruction supersedes every earlier clause in this file that prohibi
 - Testers need the exact candidate identity, candidate change summary, machine-QA evidence and a usable checklist/report path in the Emergency experience. Report findings through the existing NUGS reporting channels; do not upload private player saves.
 
 The Product-hosted dual-pack build is the only public QA delivery path. No new Emergency Pages workflow or direct Emergency Pages deployment is permitted.
+
+
+## Owner clarification — three-line workflow (2026-12-16)
+
+- Line 1 researches internal/external sources and records provenance, license, version/SHA and risks. Research outputs are not executable or merge-ready.
+- Line 2 audits and sanitizes material, then uses Emergency as a temporary candidate workbench when the canonical Live-Pack/Line-3 path is blocked and earlier tests are needed.
+- Human testers execute scenarios and submit reports/findings; **there is no Human Acceptance gate inside Emergency**. Machine Verification on the exact candidate SHA plus Line-2 audit determines Line-3 eligibility.
+- Line 3 evaluates and promotes eligible candidates into the single canonical Live-Pack. Final Human Acceptance takes place downstream, after private Driver packaging; public downloadable/installable distribution remains separately gated.
+- Emergency is normally empty/parked. After the Live-Pack path is unblocked and Automation/Maya complete their Line-3 responsibilities, the workbench is emptied and parked again while all audit evidence is retained.
+- Emergency Pages remains non-publishing. Gate Pack must be restored/adapted through the single canonical Product deployment path; the retired dual-pack deployment workflow must not be re-enabled.
+- Operational record: https://github.com/mobinabinshun-beep/Repository/issues/106
+- Machine QA PASS on exact restoration SHA: https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/49674831565
