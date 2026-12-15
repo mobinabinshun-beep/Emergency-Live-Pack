@@ -111,7 +111,7 @@ Emergency فقط در صورت عبور از تمام مراحل زیر می‌�
 - تستر انسانی سناریو را اجرا و Finding/Report شامل expected/actual، محیط، candidate ID، exact SHA و شواهد ثبت می‌کند. این گزارش ورودی ممیزی است، نه تأیید.
 - candidate فقط پس از عبور از Machine Verification روی exact SHA، ممیزی خط دو، provenance/license/security checks و نبود یافتهٔ منفی حل‌نشده برای خط سه eligible می‌شود.
 - خط سه حق تبدیل گزارش انسانی به PASS یا نادیده‌گرفتن یافتهٔ منفی را ندارد؛ گزارش‌ها باید triage و در صورت لزوم reproduction/patch/retest شوند.
-- در سطح کل پروژه دو تأیید مستقل وجود دارد: **Machine Verification** و **Final Human Acceptance**. تأیید انسانی نهایی پس از بسته‌بندی خصوصی Driver و بررسی artifact دقیق انجام می‌شود؛ Owner Release Approval فقط در صورت الزام پروتکل انتشار به‌صورت مجوز انتشار ثبت می‌شود و جایگزین این دو تأیید نیست.
+- در سطح پروژه فقط دو تأیید وجود دارد: **Machine Verification** روی exact SHA و **Final Human Acceptance** پس از بسته‌بندی خصوصی Driver و بررسی artifact دقیق. تأیید انسانی نهایی، gate دوم و آخر پروژه است؛ انتشار عمومی پس از آن و طبق مسیر مجاز انجام می‌شود.
 
 ### 9.3 فعال‌سازی و reset
 - Emergency در حالت عادی خالی و Park است.
