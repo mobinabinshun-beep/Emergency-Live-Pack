@@ -527,7 +527,7 @@
     "line3PromotionRequired": true,
     "promotionEligible": false,
     "assessedAt": "2026-12-16",
-    "currentEmergencyHead": "701bfbcdd3079e2b0912000d0e0c038e7655f406",
+    "currentEmergencyHead": "5069d99e1cf1e4efbe8fa5bdd242722c7d466469",
     "currentMainHead": "fb33e950d726a4f295a083db7e921c3a5352e998",
     "candidateRepositoryHeadAtGateInstall": "8093d84d2522ddf79c4bb93c44733335c2f9ebac",
     "sourceSnapshotAssessment": "BOOTSTRAPPED_FROM_FEF2; COMPARED_AGAINST_FB33; NOT_FULLY_REBASED",
@@ -639,7 +639,8 @@
       "N.U-G.S-NAMING.md differs as a historical naming note; preserve it pending Line-3 classification."
     ],
     "candidateRepositoryHeadBeforeRuntimeRefresh": "4235acc5a304d92848b00d8ac05a198a6ae78821",
-    "candidateRepositoryHeadAtAssessment": "701bfbcdd3079e2b0912000d0e0c038e7655f406"
+    "candidateRepositoryHeadAtAssessment": "701bfbcdd3079e2b0912000d0e0c038e7655f406",
+    "comparisonBasisEmergencyHead": "701bfbcdd3079e2b0912000d0e0c038e7655f406"
   },
   "comparisonMainCommit": "907ed843bdd00f9237afcc0ba74a0543f58d076c"
 }
