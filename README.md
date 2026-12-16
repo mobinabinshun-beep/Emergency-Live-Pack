@@ -1,12 +1,12 @@
 # N.U Emergency Live-Pack
 
-**Temporary Line-2 candidate workspace.** It is not a second canonical Live-Pack or production release. It may be exposed as a QA-only candidate through the Product-hosted Gate Pack while its exact candidate status is ACTIVE.
+**Temporary Line-2 candidate workspace.** It is not a second canonical Live-Pack, public runtime, or production release. It is not currently exposed through Gate Pack. No tester URL, iframe, public route, or independent Pages deployment is authorized.
 
 - Main Live-Pack: https://github.com/mobinabinshun-beep/Live-Pack
 - Emergency Live-Pack: https://github.com/mobinabinshun-beep/Emergency-Live-Pack
-- Public QA tester entry: https://mobinabinshun-beep.github.io/mobinabinshun-beep/index.html (Main default; enter Emergency only through Gate Pack on Home).\n- Internal local preview: `http://localhost:8000/emergency-demo.html` after starting a local static server.
+- Canonical public QA tester entry (Main only): https://mobinabinshun-beep.github.io/mobinabinshun-beep/index.html. Emergency is not reachable from the public demo.\n- Internal local preview: `http://localhost:8000/emergency-demo.html` after starting a local static server.
 - Source snapshot: `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43` from `mobinabinshun-beep/Live-Pack`
-- State: temporary L2 workbench restored; exact-SHA Machine QA PASS on commit `ecd268bcb74a32b567bec8223998a2903390822d`; no Human Acceptance is performed inside Emergency. Human testers submit findings only. Gate Pack public routing is pending a single-deployment-compatible implementation.
+- State: temporary L2 workbench; exact-SHA Machine QA PASS on current commit `a6aa0a72bcdd8822627aabf90ff0ae7bec175fb8` (run `49678996535`); Candidate Integrity PASS (run `49678996427`); no Human Acceptance is performed inside Emergency. Human testers submit findings only. Gate Pack public routing remains disabled pending a single-deployment-compatible implementation and administrative Pages verification.
 
 The Emergency demo reads `emergency-pack-manifest.json`, probes `health.txt`, verifies tracked runtime files by Git blob SHA-1, and only then loads `index.html` in an iframe from this same origin. The game runtime and its data files are therefore served from this Emergency-Live-Pack snapshot, not fetched live from Main Live-Pack.
 
@@ -18,7 +18,7 @@ The optional `assets/nu-celestial-city.png` binary was not copied in this bootst
 
 Line 2 is not authorized to publish this candidate. An old `push: main` workflow remained active and candidate commits unintentionally triggered Emergency Pages runs. Runs `46938871897`, `46939078577` and `46939758709` completed successfully; run `46939078577` records a successful Deploy step. This was not an owner-approved release and is not QA or product acceptance.
 
-The workflow has been replaced by a no-op safety guard with no Pages permission. One older run, `46939532688`, was still pending at the time of the incident report and could not be cancelled through the available repository connection. The owner/admin must cancel that run in Actions and disable this candidate repository's Pages site in Settings → Pages. Until then, `EMERGENCY-PAGES-INCIDENT-OPEN` remains.
+The workflow has been replaced by a no-op safety guard with no Pages permission. One older run, `46939532688`, was still pending at the time of the incident report and could not be cancelled through the available repository connection. The old pending run was cancelled. The owner/admin must still verify/disable this candidate repository's Pages site in Settings → Pages. Until that administrative check is complete, `EMERGENCY-PAGES-INCIDENT-OPEN` remains and no tester route may be exposed.
 
 ## Temporary lifecycle
 
