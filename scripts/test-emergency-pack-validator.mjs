@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
@@ -33,6 +34,18 @@ function runFixture(change) {
     rmSync(dir, { recursive: true, force: true });
   }
 }
+function gitBlobSha(bytes) {
+  const header = Buffer.from(`blob ${bytes.length}\0`, "utf8");
+  return createHash("sha1").update(header).update(bytes).digest("hex");
+}
+function rewriteFixtureFile(manifest, dir, path, from, to) {
+  const full = resolve(dir, path);
+  const changed = Buffer.from(readFileSync(full, "utf8").replace(from, to), "utf8");
+  writeFileSync(full, changed);
+  const entry = manifest.files.find(file => file.path === path);
+  entry.bytes = changed.length;
+  entry.gitBlobSha = gitBlobSha(changed);
+}
 function expectPass(name, result) {
   if (result.status !== 0) {
     console.error(`FAIL: ${name}\n${result.stdout}\n${result.stderr}`);
@@ -59,6 +72,18 @@ expectReject("missing required file", runFixture((m, dir) => {
   rmSync(resolve(dir, "health.txt"), { force: true });
 }));
 expectReject("public deployment policy enabled", runFixture(m => { m.candidateLifecycle.publicDeploymentAllowed = true; }));
+expectReject("Main Save namespace leak", runFixture((m, dir) => {
+  rewriteFixtureFile(m, dir, "nu-engine.js", "nu-emergency-world-save-v1", "nu-world-save-v1");
+}));
+expectReject("Main Exchange cache namespace leak", runFixture((m, dir) => {
+  rewriteFixtureFile(m, dir, "nu-exchange-sw.js", "nu-emergency-exchange-offline-v1", "nu-exchange-offline-v1");
+}));
+expectReject("Main Health namespace leak through player UI", runFixture((m, dir) => {
+  rewriteFixtureFile(m, dir, "nu-player-ui.js", "nu-emergency-health-records-v1", "nu-health-records-v1");
+}));
+expectReject("Main Settings namespace leak through graphics core", runFixture((m, dir) => {
+  rewriteFixtureFile(m, dir, "nu-graphics-core.js", "nu-emergency-settings-v1", "nu-settings-v1");
+}));
 expectReject("generic-only demo failure message", runFixture((m, dir) => {
   const path = resolve(dir, "emergency-demo.html");
   writeFileSync(path, readFileSync(path, "utf8").replace("String(message", "generic error"));

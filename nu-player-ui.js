@@ -80,6 +80,11 @@
       row.append(title,detail);history.appendChild(row);
     });
   }
+  function healthItemDisplayLabel(itemName){
+    const raw=String(itemName||"Health item");
+    const aliases={"Golden HP Capsule":"HP Cap."};
+    return aliases[raw]||raw;
+  }
   function renderHealth(){
     if(!window.NUHealth)return;
     const groups=[
@@ -98,7 +103,12 @@
         const row=document.createElement("div"),title=document.createElement("strong"),detail=document.createElement("small");
         row.className="health-history-row";
         const gameNames={bubble:"Bubble Hunt",mana:"Mana Collector",chaos:"Chaos Attack"};
-        if(group.key==="medicationUses")title.textContent=String(item.itemName||"Health item")+" · "+String(item.effect||"used");
+        if(group.key==="medicationUses"){
+          const itemName=String(item.itemName||"Health item"),effect=String(item.effect||"used");
+          title.textContent=healthItemDisplayLabel(itemName)+" · "+effect;
+          title.title=itemName;
+          title.setAttribute("aria-label",itemName+" · "+effect);
+        }
         else if(group.key==="damage")title.textContent="−"+String(item.amount||0)+" HP · "+String(item.reason||"Damage");
         else if(group.key==="healing")title.textContent="+"+String(item.amount||0)+" HP · "+String(item.source||"Healing");
         else if(group.key==="deaths")title.textContent="DEATH · "+String(item.reason||"Game event");
@@ -161,9 +171,10 @@
     $("player-display-name").textContent=name;
     $("player-callsign").textContent=callsign;
     $("player-level").textContent=String(s.level);
-    $("player-xp").parentElement.hidden=s.xp<1;
-    $("player-xp").textContent=s.xp>0?s.xp+" XP":"";
+    $("player-xp").parentElement.hidden=false;
+    $("player-xp").textContent=s.xp+" / 100 XP";
     $("player-xp-progress").style.width=(s.xp%100)+"%";
+    $("player-xp-progress").setAttribute("aria-valuenow",String(s.xp%100));
     $("player-hp").textContent=s.hp+"/10";
     $("player-mana").parentElement.hidden=s.mana<1;
     $("player-mana").textContent=s.mana>0?String(s.mana):"";
@@ -431,10 +442,12 @@
   window.addEventListener("nu:save-updated",()=>{if(walletView.classList.contains("active")){renderWallet();if(document.querySelector('[data-wallet-panel="mana"]')?.hidden===false)renderManaHistory();}if(inventoryView.classList.contains("active"))renderInventory();if(profileView.classList.contains("active"))renderProfile();});
   window.addEventListener("nu:health-updated",()=>{if(walletView.classList.contains("active")&&document.querySelector('[data-wallet-panel="health"]')?.hidden===false)renderHealth();});
   window.addEventListener("nu:health-updated",()=>{if(walletView.classList.contains("active")&&document.querySelector('[data-wallet-panel="health"]')?.hidden===false)renderHealth();});
-  window.addEventListener("storage",e=>{if(e.key==="nu-health-records-v1"&&walletView.classList.contains("active")&&document.querySelector('[data-wallet-panel="health"]')?.hidden===false)renderHealth();});
-  window.addEventListener("storage",e=>{if(e.key==="nu-world-save-v1"){if(walletView.classList.contains("active"))renderWallet();if(profileView.classList.contains("active"))renderProfile();}});
+  window.addEventListener("storage",e=>{if(e.key==="nu-emergency-health-records-v1"&&walletView.classList.contains("active")&&document.querySelector('[data-wallet-panel="health"]')?.hidden===false)renderHealth();});
+  window.addEventListener("storage",e=>{if(e.key==="nu-emergency-world-save-v1"){if(walletView.classList.contains("active"))renderWallet();if(profileView.classList.contains("active"))renderProfile();}});
   renderWallet();renderInventory();renderProfile();
-})();/* Same-pack Gateway return routes for Launcher pages without local menu/profile controls. */
+})();
+
+/* Same-pack Gateway return routes for Launcher pages without local menu/profile controls. */
 (()=>{
  const params=new URLSearchParams(window.location.search);
  if(params.get("openMenu")==="1")document.getElementById("menu-open")?.click();

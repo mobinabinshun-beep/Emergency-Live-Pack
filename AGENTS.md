@@ -44,3 +44,17 @@ This owner instruction supersedes every earlier clause in this file that prohibi
 - Testers need the exact candidate identity, candidate change summary, machine-QA evidence and a usable checklist/report path in the Emergency experience. Report findings through the existing NUGS reporting channels; do not upload private player saves.
 
 The Product-hosted dual-pack build is the only public QA delivery path. No new Emergency Pages workflow or direct Emergency Pages deployment is permitted.
+
+
+## Owner order — Local-only Gate Pack and Emergency refresh (2026-12-17)
+
+This instruction supersedes the 2026-12-11 public Gate Pack preview clause for this activation cycle:
+- Only the Product-hosted local surgery console at `pack-hub/gate-pack-surgery.html` may open the Emergency wrapper, and only on localhost.
+- No public Gate Pack selector, public Emergency iframe, Product Pages dual-runtime route, Emergency Pages deployment, or second canonical runtime is authorized.
+- Current runtime refresh source is Live-Pack/main `777b71e0a50a18082e8c01ee84f61e1d01f08a14`; original bootstrap provenance `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43` must remain recorded separately.
+- Line 2 may write only to Emergency candidate files and the local-only Gate Pack console metadata/links. Do not write to Live-Pack runtime or Product public runtime.
+- Keep all Emergency storage/cache namespaces isolated. The Exchange syntax correction is Emergency-only.
+- Record human findings using the four presence states and behavior states in `MANUAL-QA-CHECKLIST-fa.md`. “Exists and acceptable” and “works” are observations, not approval.
+- Do not empty Emergency or disable the local console before the owner reports the visual/manual test results and gives the next instruction. After the later reset, preserve archive, exact commits, machine reports and human findings.
+
+- Candidate payload is staged on the non-default branch `emergency/l2-candidate-2026-12-17`; do not merge it to main or change Pages source during this local QA cycle.

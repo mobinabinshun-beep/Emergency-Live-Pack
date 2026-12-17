@@ -1,83 +1,142 @@
-# چک‌لیست تست دستی Emergency Live-Pack
+# چک‌لیست مشاهده و تست انسانی Emergency — چرخهٔ 2026-12-17
 
-Build identity: `EMERGENCY-L2-CANDIDATE-2026-12-07.5`
-Public QA entry: `https://mobinabinshun-beep.github.io/mobinabinshun-beep/index.html` → Main Home → Gate Pack → Emergency.
-Internal Line-2 preview remains available at `http://localhost:8000/emergency-demo.html`.
+- Candidate ID: NUGS-EMERGENCY-L2-20261217-777B71E0
+- Pack version: EMERGENCY-L2-CANDIDATE-2026-12-17.1
+- Candidate branch: emergency/l2-candidate-2026-12-17
+- Runtime refresh source: Live-Pack/main @ 777b71e0a50a18082e8c01ee84f61e1d01f08a14
+- Original bootstrap provenance (preserved): fef2eccca1cb0cb39b1e8a26040326f5b3f17f43
+- Emergency baseline / rollback commit: 57d050a64a4043880604a41eb8950e2fd9814da0
+- Exact Emergency candidate commit: هنگام شروع تست از HEAD مخزن ثبت شود؛ SHA را حدس نزنید.
+- ورود مجاز: Gate Pack محلی روی localhost؛ مسیر عمومی Emergency وجود ندارد.
+- Machine QA: PENDING تا اجرای workflow روی exact candidate SHA.
+- Human findings: PENDING؛ این چک‌لیست فقط گزارش مشاهده است.
+- Owner Approval / Final Human Acceptance: در Emergency صادر نمی‌شود.
 
-> **مرز انتشار:** تسترها از مسیر عمومی Product و Gate Pack استفاده می‌کنند؛ خود مخزن Emergency همچنان Pages مستقل ندارد. این فقط QA Preview است، نه Production Release. عبور از چک‌لیست به‌تنهایی مجوز promotion نیست.
+## کدهای ثبت نتیجه
 
+**وجود**
+- E = وجود دارد.
+- N = وجود ندارد.
+- W = وجود دارد، اما آن چیزی نیست که باید باشد.
+- A = وجود دارد و از نظر تستر قابل قبول به نظر می‌رسد.
 
-## A. بارگذاری پک
-- [ ] از لینک canonical وارد Main می‌شوم و فقط با Gate Pack وارد candidate دقیق Emergency می‌شوم.
-- [ ] متن Welcome مطابق مرجع نمایش داده می‌شود؛ شناسهٔ build و commit در گزارش tester ثبت می‌شود و در UI عمومی نمایش داده نمی‌شود.
-- [ ] health probe برابر status=ok است.
-- [ ] 62 فایل runtime با Git blob SHA-1 و byte-size تأیید می‌شوند؛ `.nojekyll` metadata از payload check مستثناست.
-- [ ] در صورت hash mismatch یا HTTP error بازی بارگذاری نمی‌شود.
-- [ ] هشدار asset اختیاریِ حذف‌شده نمایش داده می‌شود و fallback رندرر کار می‌کند.
+**رفتار**
+- K = در همین آزمون کار می‌کند.
+- NK = در همین آزمون کار نمی‌کند.
+- B = مسدود است یا هنوز تست نشده است.
 
-## B. بازی‌ها
-- [ ] صفحهٔ بازی از همان origin و Emergency-Live-Pack بارگذاری می‌شود.
-- [ ] Bubble Hunt قابل شروع و تعامل است.
-- [ ] Mana Collector قابل شروع و تعامل است.
-- [ ] Chaos Attack قابل شروع و تعامل است.
-- [ ] ناوبری Gateway، برگشت به Library و تغییر بازی کار می‌کند.
-- [ ] خطای کنسول، فایل 404 یا خطای resource ثبت می‌شود.
+A و K فقط نتیجهٔ مشاهده و گزارش تستر هستند؛ نه تأیید مالک، نه Human Acceptance نهایی، نه مجوز Merge، Promotion یا انتشار. برای هر مورد شاهد و توضیح بنویسید.
 
-## C. داده و ذخیره
-- [ ] ذخیرهٔ محلی بعد از refresh باقی می‌ماند.
-- [ ] کلیدهای Emergency با پیشوندهای `nu-emergency-*` و `nu.emergency.*` ذخیره می‌شوند.
-- [ ] کلیدهای Main (`nu-world-save-v1` و سایر کلیدهای canonical) دست‌نخورده باقی می‌مانند.
-- [ ] دادهٔ Emergency با Main origin قاطی نمی‌شود، با وجود origin مشترک GitHub Pages.
-- [ ] رفتار Wallet و تراکنش‌ها بررسی می‌شود.
-- [ ] مشخص است داده‌ها localStorage همین مرورگرند و server sync ندارند.
+## 1. ورود از Gate Pack محلی و هویت Candidate
 
-## D. دستگاه‌ها
-- [ ] Desktop Chromium، viewport معمولی.
-- [ ] Mobile Chromium، portrait.
-- [ ] Mobile Chromium، landscape.
-- [ ] لمس و صفحه‌کلید جداگانه بررسی شوند.
+- [ ] GP-01 — کنسول Gate Pack فقط روی localhost باز می‌شود؛ روی host غیرمحلی باید کنترل‌ها را ببندد. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] GP-02 — کنسول از مسیر Product به Emergency sibling وصل می‌شود؛ Main runtime هم‌زمان اجرا نمی‌شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] GP-03 — Emergency wrapper پیش از بازکردن بازی، manifest، health و SHA فایل‌ها را بررسی می‌کند. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] GP-04 — در wrapper شناسهٔ Candidate، نسخه، Runtime refresh SHA و وضعیت‌های Machine/Human قابل مشاهده‌اند. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] GP-05 — لینک خلاصهٔ تغییرات، همین چک‌لیست و Issue مادر از مسیر Gate Pack قابل دسترسی‌اند. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] GP-06 — در صورت hash mismatch یا health failure، بازی باز نمی‌شود و مسیر خطا/فایل دقیق نشان داده می‌شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] GP-07 — asset اختیاری غایب اعلام می‌شود و fallback بصری قابل مشاهده است. وجود: ___ رفتار: ___ شاهد: ___
 
-نتیجهٔ انسانی تا زمان ثبت گزارش tester برابر PENDING است. هیچ‌یک از checkboxها به‌صورت خودکار PASS نمی‌شوند.
+## 2. جراحی لایه‌ای از زیر به رو
 
+هر لایه را جداگانه خاموش/ایزوله کنید، نتیجه را ببینید، سپس همان لایه را برگردانید. بعد سراغ لایه بعدی بروید. چند لایه را هم‌زمان خاموش نکنید مگر در یک آزمون جداگانه.
 
-## E. Generation 1 Random Games — intentional Emergency-only MiniGame chooser
-- [ ] Random Game card is visible in Generation 1 Library and opens the MiniGame chooser.
-- [ ] Pixel F1 Overtake starts, lane changes work, score increases on overtakes, collision ends the run.
-- [ ] Pixel Tank Battle starts, movement and firing work, targets can be cleared.
-- [ ] Pixel Blocks starts, pieces move/rotate/drop, completed rows clear and score increases.
-- [ ] Pixel Pong starts, player paddle moves, ball rebounds, CPU score/loss is handled.
-- [ ] Random Game selects one of the four mini-games.
-- [ ] Pause/resume, restart and exit work for each mode.
-- [ ] Keyboard and touch controls are usable.
-- [ ] Best scores persist only under `nu-emergency-random-games-v1`; no shared Wallet/Save key is written.
-- [ ] No console errors, missing resources or unexpected network calls.
+- [ ] LYR-01 — Sky و Horizon: فقط لایهٔ بصری مربوطه جدا می‌شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] LYR-02 — Pixel World و World Canvas: رندررها جدا/بازگردانی می‌شوند. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] LYR-03 — Dynamic Layers و افکت‌ها: در صورت وجود API، freeze و restore قابل مشاهده است. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] LYR-04 — Game Canvas: فقط سطح ترسیم پنهان می‌شود؛ این کار به معنی توقف منطق یا loop بازی نیست. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] LYR-05 — HUD و Asset Profile: لایه‌های HP، XP، Mana، Capsule، Shield و پروفایل دارایی جدا/بازگردانی می‌شوند. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] LYR-06 — Hex Gateway: فقط ناوبری درون‌پک جدا می‌شود؛ Gate Pack با Gateway اشتباه نمی‌شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] LYR-07 — Restore All: همهٔ لایه‌های قابل‌کنترل به وضعیت اولیه برمی‌گردند. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] LYR-08 — Reload: پس از بازگردانی و بارگذاری مجدد، runtime سالم و بدون کلاس/استایل تزریق‌شدهٔ باقی‌مانده بالا می‌آید. وجود: ___ رفتار: ___ شاهد: ___
 
-These are manual checks, not auto-PASS. Record browser, viewport, exact candidate commit and evidence. Keep human acceptance PENDING until an actual tester report is recorded.
+## 3. نمایش بصری Gameplay Loop
 
+- [ ] VIS-01 — صفحهٔ gameplay-loop به‌عنوان showcase بصری باز می‌شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] VIS-02 — چرخهٔ نمایشی حدود ۳۰ ثانیه اجرا می‌شود و ۷ بازی/صحنه را نشان می‌دهد. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] VIS-03 — showcase ورودی، کنترل، امتیاز، Save، Wallet یا تراکنش واقعی ندارد؛ فقط پیش‌نمایش بصری است. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] VIS-04 — بازگشت از showcase به Runtime Preview/Gate Pack ممکن است و وضعیت تست از بین نمی‌رود. وجود: ___ رفتار: ___ شاهد: ___
 
-## G. Launcher Identities — Line-2 candidate checks
+## 4. بازی‌های اصلی و MiniGameها
 
-- [ ] Launcher opens and the CALIBRATION / IDENTITIES tabs are available.
-- [ ] IDENTITIES tab loads the registry from `build-info.json`.
-- [ ] Emergency candidate card displays the exact identity ID and pack version.
-- [ ] Machine QA, Human QA, Owner Approval and deployment states are not conflated.
-- [ ] COPY IDENTITY control copies the identity record without exposing local save data.
-- [ ] Launcher calibration, preferences and motion state use Emergency-only storage keys.
-- [ ] Main canonical storage keys remain untouched.
+- [ ] GAME-01 — Bubble Hunt: شروع، تعامل، شمارنده/وضعیت و خروج. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] GAME-02 — Mana Collector: شروع، حرکت/تعامل، جمع‌آوری و شمارنده. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] GAME-03 — Chaos Attack: شروع، کنترل، واکنش به رویداد و خروج. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] MINI-01 — Pixel F1 Overtake: تغییر مسیر، سبقت، امتیاز و برخورد. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] MINI-02 — Pixel Tank Battle: حرکت، شلیک، هدف و پایان دور. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] MINI-03 — Pixel Blocks: حرکت/چرخش/سقوط قطعه، حذف ردیف و امتیاز. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] MINI-04 — Pixel Pong: حرکت پدال، برگشت توپ و مدیریت امتیاز/باخت. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] MINI-05 — Random chooser: انتخاب تصادفی یکی از چهار MiniGame معتبر. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] MINI-06 — Pause/Resume/Restart/Exit و کنترل صفحه‌کلید/لمس برای هر حالت جداگانه. وجود: ___ رفتار: ___ شاهد: ___
 
+## 5. بازخورد مالک 2026-12-17 — Health، اعلان، Profile و HUD
 
-## H. Gate Pack، حافظهٔ موقت و گزارش انسانی
-- [ ] ورود به لینک canonical همیشه Main را باز می‌کند.
-- [ ] Gate Pack فقط در Home دیده می‌شود و از Gateway از نظر ظاهر و رفتار متمایز است.
-- [ ] سؤال انگلیسی ورود به Emergency نمایش داده می‌شود؛ انصراف در Main می‌ماند.
-- [ ] سؤال انگلیسی بازگشت به Live Pack نمایش داده می‌شود؛ انصراف در Emergency می‌ماند.
-- [ ] Refresh و Gateway داخل Emergency کاربر را به Main برنمی‌گردانند.
-- [ ] حافظهٔ Main پس از رفت‌وآمد حفظ می‌شود.
-- [ ] حافظهٔ موقت Emergency پس از refresh حفظ و پس از 24 ساعت عدم فعالیت منقضی می‌شود.
-- [ ] خروج تأییدشده از Emergency فقط حافظهٔ موقت Emergency را پاک می‌کند؛ ذخیرهٔ Main و گزارش ارسال‌شده باقی می‌ماند.
-- [ ] شناسنامهٔ candidate، خلاصهٔ تغییرات، Machine QA و وضعیت Human QA بررسی می‌شوند.
-- [ ] برای هر تغییر، درستی، خرابی، سودمندی، زیان، حس مثبت/منفی و رفتار پیش‌بینی‌نشده ثبت می‌شود.
-- [ ] گزارش شامل دستگاه، مرورگر، سناریو، انتظار، نتیجهٔ واقعی، مراحل بازتولید و شواهد است.
-- [ ] گزارش از مسیرهای موجود Manual-Testing-and-Reporting-Log ارسال می‌شود؛ local save یا دادهٔ خصوصی بازیکن ارسال نمی‌شود.
+- [ ] HLT-01 — نام کوتاه Health/Capsule در UI دیده می‌شود و دادهٔ خام/تاریخچه/زمان/نوع رویداد تغییر ناخواسته ندارد. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] HLT-02 — مصرف موفق کپسول بازخورد کوتاه +N HP و −1 Capsule می‌دهد؛ متن تکراری یا پوشانندهٔ کنترل‌ها نیست. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] HLT-03 — پروفایل دارایی بازی با لمس/فعال‌سازی نوار مربوطه باز می‌شود و فقط مقدارهای مثبت را نشان می‌دهد. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] HUD-01 — XP صفر از نمایش و layout خارج می‌شود و با مقدار مثبت برمی‌گردد. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] HUD-02 — Mana صفر از نمایش و layout خارج می‌شود و با مقدار مثبت برمی‌گردد. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] HUD-03 — HP صفر از نمایش و layout خارج می‌شود و با مقدار مثبت برمی‌گردد. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] HUD-04 — Shield صفر از نمایش و layout خارج می‌شود و با مقدار مثبت برمی‌گردد. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] HUD-05 — کپسول خالی/غیرقابل‌استفاده مخفی می‌شود؛ منطق بازی، Wallet، تاریخچه، مرگ یا Wave settlement تغییر ناخواسته ندارد. وجود: ___ رفتار: ___ شاهد: ___
 
-نتیجهٔ انسانی فقط پس از گزارش واقعی تستر ثبت می‌شود. Machine QA و public QA preview جایگزین Human QA یا Owner Acceptance نیستند.
+## 6. بازخورد مالک 2026-12-16 — تجربهٔ محصول
+
+این موارد در ممیزی ایستا به‌طور کامل منطبق تشخیص داده نشده‌اند؛ وضعیت نهایی را فقط پس از مشاهده ثبت کنید.
+
+- [ ] UX-01 — Profile در منوی اصلی کارت شخصی‌سازی‌شده و قابل استفاده دارد، نه صرفاً یک دکمه یا Demo Preview. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] UX-02 — منو/Drawer راست‌به‌چپ، افقی و سلسله‌مراتبی است؛ باز و بسته‌شدن و جلوگیری از مزاحمت فهرست پشت بررسی می‌شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] UX-03 — Casino و Carino به‌عنوان دو مسیر مستقل بررسی می‌شوند؛ نام و مقصد رسمی آن‌ها با هم فرض نمی‌شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] UX-04 — دسته‌بندی Games، Random Games و Mini Games با طبقه‌بندی مالک تطبیق دارد. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] UX-05 — Responsive در عرض کم، portrait و landscape بدون overflow یا کنترل خارج از دسترس است. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] UX-06 — Progress عملیات در کادر کاربر واقعی و بدون درصد ساختگی نمایش داده می‌شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] UX-07 — انتخاب زبان در ورود اول در دسترس است؛ English پیش‌فرض و انتخاب کاربر در پنل‌ها پایدار می‌ماند. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] UX-08 — برچسب‌های فارسی/انگلیسی و ترجمهٔ پنل‌ها هماهنگ‌اند و اختلاط گیج‌کننده ندارند. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] UX-09 — اطلاعیه‌های N.U در خود تجربه قابل کشف‌اند. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] LIB-01 — City Library و Reading Window داخل محیط N.U باز می‌شوند و بستن/قبلی/بعدی/بازگشت کار می‌کند. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] LIB-02 — خلاصهٔ محلی از منبع اصلی تفکیک شده و لینک منبع/ناشر قابل دسترسی است. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] LIB-03 — اعتبار و کیفیت نمایش کتاب‌ها برای تستر قابل تشخیص است؛ مورد مشکوک با عنوان/منبع گزارش می‌شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] STUDY-01 — Study Camera طبق تعریف قابل مشاهدهٔ محصول کار می‌کند؛ اگر تعریف رسمی در دسترس نیست، UNKNOWN/B ثبت شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] BRICK-01 — خانوادهٔ Brick Games و زیرگونه‌ها قابل کشف و درست طبقه‌بندی شده‌اند؛ Tetris تنها نمونه فرض نمی‌شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] BRICK-02 — قواعد اقتصادی هر بازی مستقل‌اند؛ امتیاز داخلی با Wallet/دارایی دیگر مخلوط نمی‌شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] PIXEL-01 — Pixel Art Studio و Fading/Color-Mixing Brush بررسی می‌شود؛ سابقهٔ Candidate مورخ 2026-11-29 با این Candidate یکی فرض نمی‌شود. وجود: ___ رفتار: ___ شاهد: ___
+
+## 7. داده، Wallet، Exchange و هویت
+
+فقط از دادهٔ ساختگی و پروفایل مرورگر آزمایشی استفاده کنید. پرداخت، تراکنش یا کیف پول واقعی ممنوع است.
+
+- [ ] DATA-01 — Save از کلیدهای Emergency استفاده می‌کند و پس از refresh باقی می‌ماند. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] DATA-02 — Settings، Health، Launcher، Motion، Random Games و Exchange هرکدام namespace اضطراری مستقل دارند. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] DATA-03 — هیچ کلید canonical مربوط به Main تغییر نمی‌کند؛ مقدار دادهٔ محلی در گزارش کپی نمی‌شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] DATA-04 — cache آفلاین Exchange با پیشوند Emergency است و cache مشترک Main را پاک/بازنویسی نمی‌کند. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] WAL-01 — Wallet فقط با دادهٔ ساختگی و بدون پرداخت/تراکنش واقعی بررسی می‌شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] EX-01 — تبدیل X به N با دادهٔ آزمایشی کار می‌کند و رویداد/تاریخچهٔ صحیح ثبت می‌شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] EX-02 — تبدیل N به X با دادهٔ آزمایشی کار می‌کند و رویداد/تاریخچهٔ صحیح ثبت می‌شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] EX-03 — خطاهای Console، اعتبارسنجی، lock و guard Exchange بررسی می‌شوند؛ هیچ مقدار واقعی وارد نمی‌شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] ID-01 — Launcher تب‌های CALIBRATION و IDENTITIES را باز می‌کند. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] ID-02 — کارت Candidate دقیقاً NUGS-EMERGENCY-L2-20261217-777B71E0 و نسخهٔ EMERGENCY-L2-CANDIDATE-2026-12-17.1 را نشان می‌دهد. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] ID-03 — Machine QA، Human Findings، Owner Approval و Deployment چهار وضعیت مستقل دارند. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] ID-04 — COPY IDENTITY فقط شناسنامهٔ غیرمحرمانه را کپی می‌کند. وجود: ___ رفتار: ___ شاهد: ___
+
+## 8. محیط، خطا و امنیت
+
+- [ ] ENV-01 — Desktop Chromium، viewport معمولی. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] ENV-02 — Mobile Chromium، portrait. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] ENV-03 — Mobile Chromium، landscape. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] ENV-04 — لمس، صفحه‌کلید، اسکرول و چرخش صفحه جداگانه بررسی می‌شوند. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] SEC-01 — هیچ token، cookie، secret، دادهٔ شخصی یا local save به شبکه/GitHub ارسال نمی‌شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] SEC-02 — هیچ درخواست خارجی غیرمنتظره، 404 مهم یا خطای Console پنهان نمی‌شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] SEC-03 — هیچ هدایت به Emergency Pages عمومی یا Deployment جدید رخ نمی‌دهد. وجود: ___ رفتار: ___ شاهد: ___
+
+## 9. موارد خارج از دامنهٔ این Candidate
+
+- Public Gate Pack روی Home و تعویض عمومی Main/Emergency در این چرخه فعال نیست؛ وضعیت آن POLICY-BLOCKED است، نه شکست تست محلی.
+- این کنسول جراحی، dependency graph کامل را قطع نمی‌کند. Hide کردن Game Canvas، loop بازی را متوقف نمی‌کند.
+- حذف شاخه‌ها، cloneها، tagها یا داده‌های تاریخی بخشی از تست انسانی نیست؛ این کار فقط با inventory، archive، restore evidence و دستور مستقل مالک در خط سه انجام می‌شود.
+- Emergency را پس از تست خالی نکنید؛ ابتدا نتیجه‌ها و شواهد را به مالک گزارش کنید و منتظر دستور مرحله بعد بمانید.
+
+## 10. قالب گزارش هر مورد
+
+برای هر Test ID این موارد را ثبت کنید: Candidate ID، exact Emergency commit SHA، تاریخ/ساعت، دستگاه و مدل، OS، مرورگر/نسخه، viewport، روش ورودی، مراحل واقعاً اجراشده، نتیجهٔ مورد انتظار، نتیجهٔ واقعی، کد وجود، کد رفتار، فایل شاهد، خطای Console/Network و توضیح کوتاه.
+
+هیچ PASS یا تأیید محصولی از روی سکوت، اجرای موفق Machine QA یا تکمیل این چک‌لیست استنتاج نمی‌شود.

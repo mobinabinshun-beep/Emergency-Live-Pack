@@ -1,18 +1,39 @@
 # N.U Emergency Live-Pack
 
-**Temporary Line-2 candidate workspace.** It is not a second canonical Live-Pack, public runtime, or production release. It is not currently exposed through Gate Pack. No tester URL, iframe, public route, or independent Pages deployment is authorized.
+**Temporary Line-2 candidate workspace — not a second canonical Live-Pack, public runtime, or production release.** Public Gate Pack routing is not active. For this cycle only, a **localhost-only Gate Pack layer-surgery console** is permitted; it opens one verified Emergency runtime and is not the public Home selector.
 
 - Main Live-Pack: https://github.com/mobinabinshun-beep/Live-Pack
 - Emergency Live-Pack: https://github.com/mobinabinshun-beep/Emergency-Live-Pack
-- Canonical public QA tester entry (Main only): https://mobinabinshun-beep.github.io/mobinabinshun-beep/index.html. Emergency is not reachable from the public demo.\n- Internal local preview: `http://localhost:8000/emergency-demo.html` after starting a local static server.
-- Source snapshot: `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43` from `mobinabinshun-beep/Live-Pack`
-- State: temporary L2 workbench; exact-SHA Machine QA PASS on current commit `a6aa0a72bcdd8822627aabf90ff0ae7bec175fb8` (run `49678996535`); Candidate Integrity PASS (run `49678996427`); no Human Acceptance is performed inside Emergency. Human testers submit findings only. Gate Pack public routing remains disabled pending a single-deployment-compatible implementation and administrative Pages verification.
+- Canonical public demo: https://mobinabinshun-beep.github.io/mobinabinshun-beep/index.html — Main only; do not use it to test this Emergency candidate.
+- Local Gate Pack entry: http://localhost:8000/mobinabinshun-beep/pack-hub/gate-pack-surgery.html
+- Local direct fallback: http://localhost:8000/Emergency-Live-Pack/emergency-demo.html
+- Original bootstrap provenance (preserved): `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43`
+- Current runtime refresh source: `777b71e0a50a18082e8c01ee84f61e1d01f08a14` from Live-Pack/main
+- Candidate branch: `emergency/l2-candidate-2026-12-17`
+- Candidate: `EMERGENCY-L2-CANDIDATE-2026-12-17.1` · Identity: `NUGS-EMERGENCY-L2-20261217-777B71E0`
+- Manifest: 67 entries (66 verified payload files plus empty .nojekyll metadata); the optional binary `assets/nu-celestial-city.png` is absent and must use the recorded fallback.
+- State: candidate refreshed; exact-SHA Machine QA, static integrity and no-deploy checks are PENDING; Human Findings PENDING; Owner Approval PENDING; promotion false; public deployment unauthorized.
+- Pre-write recovery record: [Emergency baseline manifest](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/blob/main/04-OPERATIONAL-EVIDENCE/2026-12-17/NU-EMERGENCY-L2-ACTIVATION-001/PRE-WRITE-MANIFEST.md) — baseline commit `57d050a64a4043880604a41eb8950e2fd9814da0`.
 
-The Emergency demo reads `emergency-pack-manifest.json`, probes `health.txt`, verifies tracked runtime files by Git blob SHA-1, and only then loads `index.html` in an iframe from this same origin. The game runtime and its data files are therefore served from this Emergency-Live-Pack snapshot, not fetched live from Main Live-Pack.
+## Local Gate Pack entry
 
-The game save, Wallet, health history, launcher preferences, Exchange preferences and offline cache use an Emergency-specific namespace (`nu-emergency-*` / `nu.emergency.*`). This prevents key collisions with Main Live-Pack even though GitHub Pages project sites share the same browser origin. Data is still browser-local; there is no server-authoritative wallet or cross-device synchronization.
+Clone Product and Emergency side-by-side under one parent directory:
 
-The optional `assets/nu-celestial-city.png` binary was not copied in this bootstrap because the available GitHub file connector did not return binary bytes. The runtime has a procedural-renderer fallback; this omission is explicitly listed in the manifest and surfaced by the demo page.
+1. `git clone https://github.com/mobinabinshun-beep/mobinabinshun-beep.git mobinabinshun-beep`
+2. `git clone --branch emergency/l2-candidate-2026-12-17 https://github.com/mobinabinshun-beep/Emergency-Live-Pack.git Emergency-Live-Pack`
+3. From the parent directory run `python -m http.server 8000`.
+4. Open `http://localhost:8000/mobinabinshun-beep/pack-hub/gate-pack-surgery.html`.
+
+The local Gate Pack checks that the host is localhost, displays the candidate identity and links to the change summary/checklist, then loads the Emergency wrapper. It does not load Main in parallel. The layer controls are reversible visual isolation; hiding Game Canvas does not stop the simulation or all dependencies. Public hosts remain blocked.
+
+The Emergency wrapper verifies `emergency-pack-manifest.json`, `health.txt` and every verified Git blob SHA before loading `index.html`. The runtime is served from this Emergency snapshot, not fetched live from Main.
+
+Emergency storage/cache keys are isolated from Main, including Save, Settings, Health, Launcher, Motion, Random Games and Exchange. Data remains browser-local; no server-authoritative wallet or cross-device synchronization exists.
+
+The current Main source still has a separate push-validation failure in `nu-exchange.js:194`; a narrowly scoped syntax correction is applied only in this Emergency candidate. Live-Pack main is not modified. Product's current single-pack manifest still points at an older runtime SHA, so the public served identity is not inferred from this candidate.
+
+The optional binary `assets/nu-celestial-city.png` was not copied because the available GitHub file connector did not return binary bytes. The procedural-renderer fallback is explicitly recorded and requires human visual inspection.
+
 
 ## Deployment status — owner action required
 
@@ -173,3 +194,13 @@ The Product-hosted dual-pack build is the only public QA delivery path. No new E
 - Emergency Pages remains non-publishing. Gate Pack must be restored/adapted through the single canonical Product deployment path; the retired dual-pack deployment workflow must not be re-enabled.
 - Operational record: https://github.com/mobinabinshun-beep/Repository/issues/106
 - Machine QA PASS on exact restoration SHA: https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/49674831565
+
+
+## Owner order superseding public Gate Pack preview — 2026-12-17
+
+The 2026-12-11 public QA preview clause and the 2026-12-16 dual-pack public delivery description are historical and are superseded for this activation cycle:
+- Only the localhost-only Gate Pack surgery console is permitted.
+- Emergency candidate files live on non-default branch `emergency/l2-candidate-2026-12-17`; the default `main` branch is left unchanged to avoid any possible branch-based Pages publication.
+- The draft PR is for exact-SHA integrity/browser QA only. It must not be merged as part of this test cycle.
+- No public Emergency URL, public iframe, public Home selector, Product Pages dual-runtime route or Emergency Pages deployment is authorized.
+- Previous Machine QA PASS on `EMERGENCY-L2-CANDIDATE-2026-12-07.5` is historical and does not transfer to the current candidate.

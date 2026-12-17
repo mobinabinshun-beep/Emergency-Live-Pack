@@ -1,9 +1,9 @@
 # قرارداد عملیاتی Emergency Live-Pack
 
 - شناسه: NUGS-EMERGENCY-LIVE-PACK-20261201
-- نسخهٔ قرارداد: 2.0
-- تاریخ اصلاح: 2026-12-07
-- وضعیت: TEMPORARY LINE-2 CANDIDATE / PRODUCT-HOSTED PUBLIC QA PREVIEW / NOT A LIVE PACK
+- نسخهٔ قرارداد: 2.1
+- تاریخ اصلاح: 2026-12-17
+- وضعیت: TEMPORARY LINE-2 CANDIDATE / LOCAL-ONLY GATE PACK QA / NOT A LIVE PACK
 - مخزن کاندید: `mobinabinshun-beep/Emergency-Live-Pack`
 - مخزن مرجع runtime: `mobinabinshun-beep/Live-Pack`
 - میزبان آدرس عمومی دمو: `mobinabinshun-beep/mobinabinshun-beep`
@@ -130,3 +130,22 @@ Emergency فقط در صورت عبور از تمام مراحل زیر می‌�
 - Repository metadata همچنان `has_pages=true` را نشان می‌دهد؛ no-op guard مانع اجرای deployment workflow است، اما خاموشی تنظیم Pages ادعا نمی‌شود.
 
 مرجع مالک و گزارش جامع: https://github.com/mobinabinshun-beep/Repository/issues/106
+
+
+## 10. اصلاحیهٔ اجرایی مالک — فعال‌سازی محلی Emergency از مسیر Gate Pack (2026-12-17)
+
+این اصلاحیه برای چرخهٔ فعلی بر بند 8 مورخ 2026-12-11 دربارهٔ QA عمومی از طریق Gate Pack تقدم دارد. این اصلاحیه REL-SINGLEPACK-001 را تغییر نمی‌دهد و هیچ استثنای انتشار عمومی ایجاد نمی‌کند.
+
+1. Gate Pack مجاز این چرخه فقط کنسول جراحی محلی Product در `pack-hub/gate-pack-surgery.html` است. این کنسول فقط روی `localhost` کار می‌کند و از مسیر sibling clone به Emergency wrapper می‌رسد.
+2. این کنسول **public Home selector نیست**، Gateway نیست و به معنی اجرای هم‌زمان Main و Emergency نیست. در هر لحظه فقط Runtime اضطراریِ تأییدشده با manifest/hash در preview باز می‌شود.
+3. Candidate روی شاخهٔ غیرپیش‌فرض `emergency/l2-candidate-2026-12-17` قرار دارد تا شاخهٔ default/Pages دست‌نخورده بماند؛ PR فقط برای QA است و نباید در این چرخه merge شود.
+4. مسیر محلی مجاز: دو مخزن Product و Emergency در یک پوشهٔ والد clone شوند؛ از پوشهٔ والد `python -m http.server 8000` اجرا شود؛ سپس `http://localhost:8000/mobinabinshun-beep/pack-hub/gate-pack-surgery.html` باز شود.
+5. هیچ public URL برای Emergency، iframe عمومی، Product Pages dual-runtime route، Emergency Pages deployment یا تغییر Pages settings در این چرخه مجاز نیست. وضعیت تاریخی `has_pages=true` همچنان نیازمند اقدام owner/admin در Settings است.
+6. محتوای runtime از Live-Pack/main با refresh source دقیق `777b71e0a50a18082e8c01ee84f61e1d01f08a14` گرفته شده است. bootstrap اصلی `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43` در `sourceRuntimeCommit` حفظ می‌شود و refresh source در فیلد جداگانه ثبت می‌شود؛ این دو نقش نباید یکی شوند.
+7. نسخهٔ Main در `nu-exchange.js:194` خطای Syntax ناشی از literal newline markers دارد. اصلاح محدود در Candidate اضطراری انجام شده؛ Live-Pack و Product runtime دست‌نخورده‌اند.
+8. تمام کلیدهای Save/Settings/Health/Launcher/Motion/Random Games/Exchange و cache باید namespace اضطراری داشته باشند؛ اشتراک origin در preview محلی دلیل مهم این جداسازی است.
+9. Machine QA، Human Findings، Owner Approval و Final Human Acceptance مستقل‌اند. گزارش تستر فقط Finding/Observation است. در این چرخه از کدهای وجود E/N/W/A و رفتار K/NK/B استفاده می‌شود؛ A و K تأیید محصول نیستند.
+10. Emergency تا دریافت نتیجهٔ تست بصری/دستی مالک فعال می‌ماند. هیچ reset، تخلیه، حذف داده، خاموش‌کردن Gate Pack یا Park مجدد پیش از گزارش مالک و دستور مرحلهٔ بعد انجام نمی‌شود.
+11. پس از تکمیل تست و دستور بعدی مالک، Candidate مصرف و Emergency دوباره Park می‌شود؛ اما archive manifest، Git history، machine reports، test findings و provenance حفظ می‌شوند. Gate Pack محلی نیز در همان مرحله غیرفعال می‌شود.
+
+مرجع فعال‌سازی و شواهد: https://github.com/mobinabinshun-beep/Repository/issues/106

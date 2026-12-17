@@ -1,0 +1,49 @@
+# خلاصهٔ Candidate اضطراری — 2026-12-17
+
+## هویت و منشأ
+- Candidate ID: NUGS-EMERGENCY-L2-20261217-777B71E0
+- Package version: EMERGENCY-L2-CANDIDATE-2026-12-17.1
+- Runtime authority: mobinabinshun-beep/Live-Pack
+- Runtime refresh source: Live-Pack/main @ 777b71e0a50a18082e8c01ee84f61e1d01f08a14
+- Original bootstrap provenance preserved: fef2eccca1cb0cb39b1e8a26040326f5b3f17f43
+- Previous Emergency main baseline: 57d050a64a4043880604a41eb8950e2fd9814da0
+- Pre-write archive record: https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/blob/main/04-OPERATIONAL-EVIDENCE/2026-12-17/NU-EMERGENCY-L2-ACTIVATION-001/PRE-WRITE-MANIFEST.md
+- Current Product build-info inherited source commit: 7b3a0480b8fd33a69b4b9fcd98a0b6ff13c6607c; this is recorded as upstream build metadata, not substituted for the current Live-Pack HEAD.
+- Product single-pack manifest still points to an older runtime commit; public served SHA is not verified by this candidate.
+
+- Candidate branch: `emergency/l2-candidate-2026-12-17`
+
+## Runtime payload
+- Product allow-list: 68 paths.
+- Emergency candidate manifest: 67 present entries (66 hash-verified payload entries + empty .nojekyll metadata).
+- Optional binary omitted: assets/nu-celestial-city.png; the source blob SHA and size remain in missingOptionalAssets and the runtime fallback must be visually checked.
+- Added current source files: assets/nu-world-background.svg, gameplay-loop.html, issue-mentor-demo.html and demos/issue-mentor/issue-mentor-demo.js.
+- Main index, launcher, exchange, health, games, studio, graphics and world runtime files were refreshed from the exact Live-Pack source SHA above.
+
+## Emergency-only changes
+1. The original bootstrap source field remains unchanged; the refresh source SHA is recorded separately.
+2. Storage/cache identifiers are remapped to Emergency-only namespaces for Save, Settings, Health, Launcher, Motion, Random Games, Exchange preferences, Exchange locks/guards, chart annotations and service-worker caches.
+3. Main's syntax defect in nu-exchange.js at line 194 (literal backslash-n separators between event-handler statements) is corrected in this Emergency copy only.
+4. build-info and manifest carry a new candidate identity and explicitly pending Machine QA/Human Findings/Owner Approval.
+5. Local wrapper and local Gate Pack expose candidate identity, change summary and manual checklist.
+
+## Known source and delivery limits
+- Live-Pack/main exact-head foundation/browser smoke run 49989706341 succeeded.
+- Live-Pack/main exact-head push validation run 49989706243 failed at nu-exchange.js:194; the Emergency-only syntax repair is included for retest.
+- The public Product manifest/runtime identity is stale relative to current Live-Pack main; no public route is used or claimed.
+- Emergency repository Pages remains unauthorized and the no-op guard must remain unchanged.
+- This package is a temporary Line-2 candidate, not a second live runtime and not a promotion.
+
+## Test state
+- Exact-candidate Machine QA: PENDING until the final Emergency commit is tested.
+- Static Integrity Gate: PENDING.
+- No-Deploy Guard: PENDING.
+- Human Findings: PENDING until the owner runs the checklist.
+- Owner Approval / Final Human Acceptance: NOT ISSUED.
+- Promotion eligibility: false.
+
+## Local entry
+Clone Product and Emergency side-by-side, run a static server from their common parent, then open:
+http://localhost:8000/mobinabinshun-beep/pack-hub/gate-pack-surgery.html
+
+Public Gate Pack and public Emergency access remain blocked.

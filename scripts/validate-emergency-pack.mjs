@@ -49,6 +49,9 @@ requireValue(isSha1(manifest.sourceRuntimeCommit), "sourceRuntimeCommit must be 
 requireValue(Array.isArray(manifest.files), "Manifest files must be an array.");
 requireValue(manifest.files.length > 0 && manifest.files.length <= MAX_FILES, "Manifest file count is outside the safe bound.");
 requireValue(manifest.sourceFileCount === manifest.files.length, "sourceFileCount does not match manifest files.");
+requireValue(manifest.originalBootstrapSourceCommit === manifest.sourceRuntimeCommit, "Original bootstrap provenance must remain separate and unchanged.");
+requireValue(manifest.publicGatePackAllowed === false && manifest.publicTesterRouteAllowed === false && manifest.localOnlyGatePackAllowed === true,
+  "Public Gate Pack routes must remain blocked; local-only Gate Pack is the sole entry.");
 
 const lifecycle = manifest.candidateLifecycle;
 requireValue(lifecycle && lifecycle.role === "LINE2_TEMPORARY_CANDIDATE_WORKSPACE", "Candidate-only lifecycle declaration is missing.");
@@ -59,6 +62,15 @@ requireValue(lifecycle.line3PromotionRequired === true, "Promotion must remain g
 requireValue(lifecycle.promotionEligible === false, "Stale candidate must not be marked promotion-eligible.");
 requireValue(isSha1(lifecycle.currentEmergencyHead), "Current Emergency head must be recorded.");
 requireValue(isSha1(lifecycle.currentMainHead), "Compared Main head must be recorded.");
+requireValue(isSha1(manifest.runtimeRefreshSourceCommit), "Runtime refresh source SHA must be recorded separately from bootstrap provenance.");
+requireValue(lifecycle.currentMainHead === manifest.runtimeRefreshSourceCommit, "Lifecycle currentMainHead must match the runtime refresh source.");
+requireValue(lifecycle.localOnlyGatePackAllowed === true && lifecycle.publicGatePackAllowed === false,
+  "Only the local Gate Pack surgery console may be enabled for this cycle.");
+requireValue(typeof lifecycle.sourceSnapshotAssessment === "string"
+  && lifecycle.sourceSnapshotAssessment.includes("BOOTSTRAPPED_FROM_FEF2")
+  && lifecycle.sourceSnapshotAssessment.includes("REFRESHED_FROM_777B71E0")
+  && lifecycle.sourceSnapshotAssessment.includes("NOT_PROMOTABLE"),
+  "Original bootstrap and current runtime refresh provenance must both be explicit.");
 requireValue(lifecycle.treeComparison?.commonPaths === lifecycle.treeComparison?.identicalBlobPaths + lifecycle.treeComparison?.differentBlobPaths,
   "Tree comparison counts are inconsistent.");
 requireValue(lifecycle.treeComparison?.differentBlobPaths > 0, "Stale snapshot must retain its observed drift blocker.");
@@ -85,7 +97,9 @@ const seen = new Set();
 const requiredPaths = [
   "index.html", "health.txt", "build-info.json", "nu-engine.js", "nu-games.js",
   "nu-wallet.js", "nu-health.js", "nu-controller-pointer.js", "nu-hex-gateway.js",
-  "pixel-art-studio.html", "launcher.html", "casino.html", "exchange.html"
+  "pixel-art-studio.html", "launcher.html", "casino.html", "exchange.html",
+  "assets/nu-world-background.svg", "gameplay-loop.html",
+  "issue-mentor-demo.html", "demos/issue-mentor/issue-mentor-demo.js"
 ];
 let verified = 0;
 let totalBytes = 0;
@@ -114,11 +128,22 @@ for (const file of manifest.files) {
   requireValue(totalBytes <= MAX_TOTAL_BYTES, "Total manifest payload exceeds the safe bound.");
 }
 for (const path of requiredPaths) requireValue(seen.has(path), `Required runtime file is absent from manifest: ${path}`);
+requireValue(manifest.integrityCheckedFileCount === verified, "integrityCheckedFileCount does not match verified payload entries.");
+requireValue(manifest.manifestPathComparison?.verifiedPaths === verified
+  && manifest.manifestPathComparison?.missingInMain?.length === 0
+  && manifest.manifestPathComparison?.differentBlobPaths > 0,
+  "Runtime refresh path comparison must be complete and retain explicit Emergency differences.");
 
 const buildInfo = JSON.parse(readFileSync(resolve(ROOT, "build-info.json"), "utf8"));
 requireValue(buildInfo.packageVersion === manifest.packVersion, "build-info packageVersion must match manifest packVersion.");
 requireValue(buildInfo.sourceCommit === manifest.sourceRuntimeCommit, "build-info sourceCommit must match manifest sourceRuntimeCommit.");
 requireValue(typeof buildInfo.identityId === "string" && buildInfo.identityId.length > 0, "Emergency build identity is missing.");
+requireValue(buildInfo.identityId === manifest.candidateIdentityId, "Manifest and build-info candidate identity must match.");
+requireValue(buildInfo.runtimeRefreshSourceCommit === manifest.runtimeRefreshSourceCommit, "build-info runtime refresh SHA must match the manifest.");
+requireValue(buildInfo.originalBootstrapSourceCommit === manifest.sourceRuntimeCommit, "build-info must preserve original bootstrap provenance.");
+const expectedModules = manifest.files.filter(file => file.verify).map(file => file.path).sort();
+const actualModules = Array.isArray(buildInfo.modules) ? [...buildInfo.modules].sort() : [];
+requireValue(JSON.stringify(actualModules) === JSON.stringify(expectedModules), "build-info modules must match the verified manifest payload.");
 const launcherHtml = readFileSync(resolve(ROOT, "launcher.html"), "utf8");
 const launcherJs = readFileSync(resolve(ROOT, "nu-launcher.js"), "utf8");
 const launcherCss = readFileSync(resolve(ROOT, "nu-launcher.css"), "utf8");
@@ -132,6 +157,28 @@ requireValue(launcherJs.includes("nu-emergency-launcher-calibration-v1")
   && launcherJs.includes("nu-emergency-motion-level-v1")
   && motionJs.includes("nu-emergency-motion-level-v1"),
   "Emergency Launcher/motion storage namespaces are missing.");
+const namespaceRules = [
+  ["nu-engine.js", ["nu-emergency-world-save-v1", "nu-emergency-settings-v1"], ["nu-world-save-v1", "nu-settings-v1"]],
+  ["index.html", ["nu-emergency-settings-v1"], ["nu-settings-v1"]],
+  ["nu-games.js", ["nu-emergency-shop-guide-seen", "nu-emergency-world-save-v1"], ["nu-shop-guide-seen", "nu-world-save-v1"]],
+  ["nu-exchange-engines.js", ["nu-emergency-world-save-v1"], ["nu-world-save-v1"]],
+  ["nu-graphics-core.js", ["nu-emergency-settings-v1"], ["nu-settings-v1"]],
+  ["nu-player-ui.js", ["nu-emergency-health-records-v1"], ["nu-health-records-v1"]],
+  ["nu-health.js", ["nu-emergency-health-records-v1"], ["nu-health-records-v1"]],
+  ["nu-launcher.js", ["nu-emergency-launcher-calibration-v1", "nu-emergency-launcher-preferences-v1", "nu-emergency-motion-level-v1"], ["nu-launcher-calibration-v1", "nu-launcher-preferences-v1", "nu-motion-level-v1"]],
+  ["nu-motion.js", ["nu-emergency-motion-level-v1"], ["nu-motion-level-v1"]],
+  ["nu-exchange.js", ["nu_emergency_exchange_cache_v3", "nu_emergency_exchange_chart_preferences_v1"], ["nu_exchange_cache_v3", "nu_exchange_chart_preferences_v1"]],
+  ["nu-exchange-guard.js", ["nu_emergency_exchange_cooldown_until_v1"], ["nu_exchange_cooldown_until_v1"]],
+  ["nu-exchange-lock.js", ["nu_emergency_exchange_transfer_locked_v1"], ["nu_exchange_transfer_locked_v1"]],
+  ["nu-exchange-visuals.js", ["nu_emergency_exchange_chart_annotations_v1"], ["nu_exchange_chart_annotations_v1"]],
+  ["nu-exchange-sw.js", ["nu-emergency-exchange-offline-v1"], ["nu-exchange-offline-v1"]],
+  ["random-games.html", ["nu-emergency-random-games-v1"], ["nu-random-games-v1"]]
+];
+for (const [path, required, forbidden] of namespaceRules) {
+  const content = readFileSync(resolve(ROOT, path), "utf8");
+  for (const key of required) requireValue(content.includes(key), `Emergency namespace missing in ${path}: ${key}`);
+  for (const key of forbidden) requireValue(!content.includes(key), `Main namespace leaked into ${path}: ${key}`);
+}
 const demoWrapper = readFileSync(resolve(ROOT, "emergency-demo.html"), "utf8");
 requireValue(demoWrapper.includes("Welcome to N.U — Public Test Demo")
   && demoWrapper.includes("String(message")

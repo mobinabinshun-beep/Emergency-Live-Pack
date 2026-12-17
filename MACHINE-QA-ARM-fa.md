@@ -138,3 +138,18 @@
 - No-Deploy Guard PASS: [run 47776325987](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/47776325987).
 - Bootstrap provenance preserved at `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43`; `907ed843bdd00f9237afcc0ba74a0543f58d076c` remains comparison/ported-feature reference only.
 - Manual QA, Human QA and Owner Approval remain PENDING; Pages setting remains enabled and requires owner/admin action.
+
+
+## 9. Candidate refresh — 2026-12-17
+
+- Original bootstrap provenance remains `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43`.
+- Runtime refresh source is exact Live-Pack/main `777b71e0a50a18082e8c01ee84f61e1d01f08a14`; the refresh SHA is a separate field and must not overwrite the original bootstrap field.
+- Candidate version: `EMERGENCY-L2-CANDIDATE-2026-12-17.1`; identity: `NUGS-EMERGENCY-L2-20261217-777B71E0`.
+- Manifest target: 67 entries, 66 verified payload files and empty .nojekyll metadata; the optional celestial PNG remains absent and is recorded with its source blob SHA and fallback reason.
+- New source files include the world background, issue-mentor demo and gameplay-loop visual showcase.
+- Emergency-only storage/cache namespaces are required across Save, Settings, Health, Launcher, Motion, Random Games and Exchange.
+- Main's Exchange syntax defect is corrected only in the Emergency candidate. No Main write is part of this cycle.
+- Exact candidate Machine QA, static validation and no-deploy guard are pending until the final Emergency commit triggers workflows. Prior candidate PASS evidence is historical and does not transfer.
+- Human findings and Owner Approval remain PENDING. Public Gate Pack and public Emergency routes remain blocked; local Gate Pack only.
+
+- Candidate payload is on non-default branch `emergency/l2-candidate-2026-12-17`; PR validation is expected, but no merge or Pages source change is allowed.

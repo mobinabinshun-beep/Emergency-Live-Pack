@@ -49,3 +49,52 @@ function create(canvas){
 }
 global.NU={defaults,load:safeLoad,save:safeSave,clamp,samplePerformance,sampleNetwork,create,storageKey:STORAGE_KEY};
 })(window);
+
+/* N.U shared opt-in audio graph: named buses -> master -> safety limiter. */
+(function(g){
+ "use strict";
+ let ctx=null,master=null,limiter=null;const active=new Set();
+ const names=["ambience","music","ui","gameplay","narration","assistive"],buses={};
+ const prefs=()=>{try{return JSON.parse(g.localStorage.getItem("nu-emergency-settings-v1")||"{}")}catch(_){return {}}};
+ const clamp=v=>Math.max(0,Math.min(1,Number.isFinite(Number(v))?Number(v):0));
+ function ensure(){
+  if(ctx)return ctx;
+  const C=g.AudioContext||g.webkitAudioContext;if(!C)throw new Error("Web Audio is unavailable.");
+  ctx=new C();master=ctx.createGain();limiter=ctx.createDynamicsCompressor();
+  limiter.threshold.value=-12;limiter.knee.value=8;limiter.ratio.value=12;limiter.attack.value=.004;limiter.release.value=.18;
+  master.connect(limiter);limiter.connect(ctx.destination);
+  names.forEach(name=>{const gain=ctx.createGain();gain.connect(master);buses[name]=gain;});
+  apply(prefs());return ctx;
+ }
+ function apply(p){
+  if(!ctx)return;
+  master.gain.setTargetAtTime(clamp((p.master??65)/100),ctx.currentTime,.04);
+  const fallback=p.effects??65;
+  const map={ambience:p.ambience??65,music:p.music??65,ui:p.ui??fallback,gameplay:p.gameplay??fallback,narration:p.narration??fallback,assistive:p.assistive??p.narration??fallback};
+  Object.entries(map).forEach(([bus,value])=>{if(buses[bus])buses[bus].gain.setTargetAtTime(clamp(value/100),ctx.currentTime,.04);});
+ }
+ async function activate(){const c=ensure();if(c.state==="suspended")await c.resume();return c;}
+ function connect(name,node){const c=ensure(),bus=buses[names.includes(name)?name:"ui"];node.connect(bus);return bus;}
+ function previewTone(frequency=220,volume=.25,wave="sine"){return activate().then(c=>{const o=c.createOscillator(),gain=c.createGain();o.type=["sine","triangle","square","sawtooth"].includes(wave)?wave:"sine";o.frequency.value=Math.max(80,Math.min(520,Number(frequency)||220));gain.gain.value=.07*clamp(volume);o.connect(gain);connect("assistive",gain);active.add(o);o.onended=()=>{active.delete(o);try{o.disconnect();gain.disconnect()}catch(_){}};o.start();o.stop(c.currentTime+.3);});}
+ function testTone(level=.5){return previewTone(440,level,"sine");}
+
+ function playCue(kind){
+  const cues={click:[620,.055,"square","Interface click"],pop:[540,.09,"sine","Bubble popped"],collect:[760,.14,"triangle","Mana collected"],fire:[155,.19,"sawtooth","N-BI fired"],miss:[210,.08,"sine","Missed target"],warning:[270,.16,"square","Action unavailable"],complete:[880,.22,"triangle","Round complete"],bell:[880,.52,"sine","Bell chime"],door:[230,.24,"triangle","Door sound"],step:[105,.075,"sine","Footstep"],open:[620,.14,"triangle","Panel opened"],close:[360,.13,"sine","Panel closed"]};
+  const cue=cues[kind]||cues.click;g.dispatchEvent(new CustomEvent("nu:audio-caption",{detail:{text:cue[3]}}));
+  return activate().then(c=>{
+   const partials=kind==="bell"?[[cue[0],1],[cue[0]*2.76,.32],[cue[0]*4.08,.12]]:[[cue[0],1]];
+   partials.forEach(([frequency,level])=>{
+    const o=c.createOscillator(),gain=c.createGain();o.type=cue[2];o.frequency.value=frequency;
+    gain.gain.setValueAtTime(0,c.currentTime);gain.gain.linearRampToValueAtTime(.055*level,c.currentTime+.012);gain.gain.setTargetAtTime(0,c.currentTime+cue[1]*.45,.055);
+    o.connect(gain);connect(kind==="click"||kind==="open"||kind==="close"?"ui":"gameplay",gain);track(o);
+    o.onended=()=>{active.delete(o);try{o.disconnect();gain.disconnect()}catch(_){}};
+    o.start();o.stop(c.currentTime+cue[1]);
+   });
+  });
+ }
+
+ function track(source){if(source&&typeof source.stop==="function")active.add(source);return source;}
+ function stopAll(){active.forEach(source=>{try{source.stop()}catch(_){}});active.clear();}
+ g.NUAudioMixer={activate,connect,testTone,previewTone,playCue,track,apply:()=>apply(prefs()),stopAll,getContext:()=>ctx};
+ g.addEventListener("nu:settings-change",e=>apply(e.detail||prefs()));
+})(window);
