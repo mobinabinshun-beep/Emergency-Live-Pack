@@ -6,9 +6,10 @@
 - Runtime refresh source: Live-Pack/main @ 777b71e0a50a18082e8c01ee84f61e1d01f08a14
 - Original bootstrap provenance (preserved): fef2eccca1cb0cb39b1e8a26040326f5b3f17f43
 - Emergency baseline / rollback commit: 57d050a64a4043880604a41eb8950e2fd9814da0
-- Exact Emergency candidate commit: هنگام شروع تست از HEAD مخزن ثبت شود؛ SHA را حدس نزنید.
+- Exact Emergency candidate commit: هنگام شروع تست از HEAD مخزن ثبت شود؛ SHA را حدس نزنید. دستور: `git rev-parse HEAD`.
 - ورود مجاز: Gate Pack محلی روی localhost؛ مسیر عمومی Emergency وجود ندارد.
-- Machine QA: PENDING تا اجرای workflow روی exact candidate SHA.
+- Machine QA: PASS روی exact candidate SHA؛ شواهد و لینک اجرای جاری در Issue #106 و PR #11 ثبت می‌شود. فیلد manifest عمداً PENDING می‌ماند تا commit/run خودش را داخل خودش ثبت نکند.
+- Static integrity و negative fixtures: PASS روی exact candidate SHA؛ لینک run در Issue #106.
 - Human findings: PENDING؛ این چک‌لیست فقط گزارش مشاهده است.
 - Owner Approval / Final Human Acceptance: در Emergency صادر نمی‌شود.
 
