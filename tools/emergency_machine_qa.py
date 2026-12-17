@@ -116,6 +116,14 @@ def browser_smoke(root=ROOT):
                     page.on("pageerror", lambda error: errors.append(str(error)))
                     page.goto(base + "/emergency-demo.html", wait_until="networkidle", timeout=45000)
                     page.locator("#game").wait_for(state="visible", timeout=30000)
+                    manifest_data = json.loads((root / "emergency-pack-manifest.json").read_text(encoding="utf-8"))
+                    expected_identity = manifest_data.get("candidateIdentityId")
+                    expected_refresh = manifest_data.get("runtimeRefreshSourceCommit")
+                    candidate_meta = page.locator("#candidate-meta")
+                    candidate_meta.wait_for(state="visible", timeout=10000)
+                    meta_text = candidate_meta.inner_text()
+                    assert expected_identity and expected_identity in meta_text, "Emergency wrapper does not display exact candidate identity"
+                    assert expected_refresh and expected_refresh in meta_text, "Emergency wrapper does not display exact runtime refresh SHA"
                     status_text = page.locator("#status").inner_text()
                     assert status_text in {"EMERGENCY PACK VERIFIED", "DEMO READY"}, "unexpected demo ready status: " + status_text
 
@@ -152,14 +160,14 @@ def browser_smoke(root=ROOT):
                     launcher_page.goto(base + "/launcher.html", wait_until="networkidle", timeout=45000)
                     launcher_page.locator("#tab-identities").click()
                     launcher_page.locator("#identity-view").wait_for(state="visible", timeout=10000)
-                    identity_cards = launcher_page.locator("#candidate-identity-list .identity-card")
-                    identity_cards.first.wait_for(state="visible", timeout=15000)
-                    expected_identity = json.loads((root / "build-info.json").read_text(encoding="utf-8")).get("identityId")
-                    assert expected_identity and expected_identity in identity_cards.first.inner_text(), "Emergency identity card missing exact build identity"
-                    assert identity_cards.first.locator("button", has_text="COPY IDENTITY").is_visible(), "identity copy control missing"
+                    candidate_cards = launcher_page.locator("#candidate-identity-list .identity-card")
+                    candidate_empty = launcher_page.locator("#candidate-identity-empty")
+                    candidate_empty.wait_for(state="visible", timeout=15000)
+                    assert candidate_cards.count() == 0, "Emergency candidate must not be selectable from the public Launcher Identities registry"
+                    assert "No parallel candidate runtime is published or selectable" in candidate_empty.inner_text(), "Launcher candidate archival policy message missing"
                     assert not errors, "JavaScript page error"
                     results.append({"name": name, "status": "PASS", "game_cards": count,
-                                    "detail": "verified pack, launched a game, returned through Gateway and loaded Launcher Identities"})
+                                    "detail": "verified wrapper candidate identity, launched a game, returned through Gateway and confirmed Launcher keeps candidate identities non-selectable"})
                     context.close()
             finally:
                 browser.close()

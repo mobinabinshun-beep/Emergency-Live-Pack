@@ -34,3 +34,5 @@
 - Static no-deployment validator: [50026253953](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/50026253953) passed on the PR merge ref.
 - Corrective change: restore the required manifest status and make both candidate workflows checkout the PR head explicitly. The QA report now records `git rev-parse HEAD`, not the PR merge SHA, and checks the refresh SHA/candidate identity/branch separately.
 - Current candidate Machine QA, static validation and no-deploy status remain pending until the rerun completes on the updated exact branch head.
+
+- Launcher identity boundary is preserved: candidate metadata is shown in the local Emergency wrapper only; the canonical Launcher continues to keep candidate identities archived/non-selectable.

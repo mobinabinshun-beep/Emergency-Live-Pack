@@ -47,3 +47,7 @@ Clone Product and Emergency side-by-side, run a static server from their common 
 http://localhost:8000/mobinabinshun-beep/pack-hub/gate-pack-surgery.html
 
 Public Gate Pack and public Emergency access remain blocked.
+
+
+## Launcher identity boundary
+The candidate identity is recorded in build-info and shown by the local Emergency wrapper. The canonical Launcher intentionally does not surface historical/candidate identities as selectable cards; its Candidate list must remain empty with the existing archival-policy message. Do not modify the public Launcher to expose this Emergency candidate.

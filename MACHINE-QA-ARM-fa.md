@@ -156,3 +156,5 @@
 
 - Machine QA checks out `github.event.pull_request.head.sha` explicitly and records the actual `git rev-parse HEAD`; the PR merge ref must not be reported as the candidate SHA.
 - First attempt 50026254084 failed only because manifest.status had drifted from the required `MANUAL-DEMO-CANDIDATE` contract; integrity/health/wrapper checks passed and browser smoke did not start. The status contract is restored for the exact-head rerun.
+
+- Launcher policy: the candidate record in build-info is archival metadata only. Browser QA must verify the local wrapper displays the exact Candidate ID/refresh SHA while Launcher → Identities keeps the Candidate list empty and shows the existing non-selectable archival message.

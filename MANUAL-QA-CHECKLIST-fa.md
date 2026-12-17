@@ -114,9 +114,9 @@ A و K فقط نتیجهٔ مشاهده و گزارش تستر هستند؛ نه
 - [ ] EX-02 — تبدیل N به X با دادهٔ آزمایشی کار می‌کند و رویداد/تاریخچهٔ صحیح ثبت می‌شود. وجود: ___ رفتار: ___ شاهد: ___
 - [ ] EX-03 — خطاهای Console، اعتبارسنجی، lock و guard Exchange بررسی می‌شوند؛ هیچ مقدار واقعی وارد نمی‌شود. وجود: ___ رفتار: ___ شاهد: ___
 - [ ] ID-01 — Launcher تب‌های CALIBRATION و IDENTITIES را باز می‌کند. وجود: ___ رفتار: ___ شاهد: ___
-- [ ] ID-02 — کارت Candidate دقیقاً NUGS-EMERGENCY-L2-20261217-777B71E0 و نسخهٔ EMERGENCY-L2-CANDIDATE-2026-12-17.1 را نشان می‌دهد. وجود: ___ رفتار: ___ شاهد: ___
-- [ ] ID-03 — Machine QA، Human Findings، Owner Approval و Deployment چهار وضعیت مستقل دارند. وجود: ___ رفتار: ___ شاهد: ___
-- [ ] ID-04 — COPY IDENTITY فقط شناسنامهٔ غیرمحرمانه را کپی می‌کند. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] ID-02 — wrapper داخل Gate Pack دقیقاً Candidate ID و Runtime refresh SHA را نشان می‌دهد. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] ID-03 — Launcher → Identities باز می‌شود، اما فهرست Candidate خالی می‌ماند و پیام «No parallel candidate runtime is published or selectable» دیده می‌شود؛ Candidate نباید از Launcher عمومی قابل انتخاب شود. وجود: ___ رفتار: ___ شاهد: ___
+- [ ] ID-04 — Machine QA، Human Findings، Owner Approval و وضعیت Public Route در wrapper/شواهد Issue جدا هستند؛ نبودن COPY IDENTITY برای Candidate در Launcher رفتار مورد انتظار است. وجود: ___ رفتار: ___ شاهد: ___
 
 ## 8. محیط، خطا و امنیت
 

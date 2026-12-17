@@ -204,3 +204,6 @@ The 2026-12-11 public QA preview clause and the 2026-12-16 dual-pack public deli
 - The draft PR is for exact-SHA integrity/browser QA only. It must not be merged as part of this test cycle.
 - No public Emergency URL, public iframe, public Home selector, Product Pages dual-runtime route or Emergency Pages deployment is authorized.
 - Previous Machine QA PASS on `EMERGENCY-L2-CANDIDATE-2026-12-07.5` is historical and does not transfer to the current candidate.
+
+
+The Emergency candidate identity is shown only in the local wrapper/Gate Pack evidence. The canonical Launcher intentionally keeps candidate identities archived and non-selectable; this cycle does not add a parallel runtime selector.
