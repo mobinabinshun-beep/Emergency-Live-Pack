@@ -12,7 +12,7 @@
 - Candidate branch: `emergency/l2-candidate-2026-12-17`
 - Candidate: `EMERGENCY-L2-CANDIDATE-2026-12-17.1` · Identity: `NUGS-EMERGENCY-L2-20261217-777B71E0`
 - Manifest: 67 entries (66 verified payload files plus empty .nojekyll metadata); the optional binary `assets/nu-celestial-city.png` is absent and must use the recorded fallback.
-- State: candidate refreshed; exact-SHA Machine QA, static integrity and no-deploy checks are PENDING; Human Findings PENDING; Owner Approval PENDING; promotion false; public deployment unauthorized.
+- State: exact candidate Machine QA and static integrity passed (evidence linked in Repository issue #106); manifest QA fields intentionally remain PENDING to avoid self-referential evidence. Human Findings PENDING; Owner Approval PENDING; promotion false; publication gate BLOCKED.
 - Pre-write recovery record: [Emergency baseline manifest](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/blob/main/04-OPERATIONAL-EVIDENCE/2026-12-17/NU-EMERGENCY-L2-ACTIVATION-001/PRE-WRITE-MANIFEST.md) — baseline commit `57d050a64a4043880604a41eb8950e2fd9814da0`.
 
 ## Local Gate Pack entry
@@ -206,4 +206,4 @@ The 2026-12-11 public QA preview clause and the 2026-12-16 dual-pack public deli
 - Previous Machine QA PASS on `EMERGENCY-L2-CANDIDATE-2026-12-07.5` is historical and does not transfer to the current candidate.
 
 
-The Emergency candidate identity is shown only in the local wrapper/Gate Pack evidence. The canonical Launcher intentionally keeps candidate identities archived and non-selectable; this cycle does not add a parallel runtime selector.
+The Emergency candidate identity is shown only in the local wrapper/Gate Pack evidence. The manifest/build-info QA status fields intentionally remain PENDING; exact run evidence is recorded externally in Repository issue #106 so the manifest does not attempt to contain its own commit/run SHA. The canonical Launcher intentionally keeps candidate identities archived and non-selectable; this cycle does not add a parallel runtime selector.

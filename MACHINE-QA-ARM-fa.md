@@ -158,3 +158,5 @@
 - First attempt 50026254084 failed only because manifest.status had drifted from the required `MANUAL-DEMO-CANDIDATE` contract; integrity/health/wrapper checks passed and browser smoke did not start. The status contract is restored for the exact-head rerun.
 
 - Launcher policy: the candidate record in build-info is archival metadata only. Browser QA must verify the local wrapper displays the exact Candidate ID/refresh SHA while Launcher → Identities keeps the Candidate list empty and shows the existing non-selectable archival message.
+
+- Exact candidate Machine QA and static integrity have passed on the tested candidate SHA; current run IDs and artifacts are maintained in Repository issue #106. Manifest/build-info QA fields remain PENDING by design to avoid self-reference; any later candidate commit must be revalidated.

@@ -35,9 +35,9 @@
 - This package is a temporary Line-2 candidate, not a second live runtime and not a promotion.
 
 ## Test state
-- Exact-candidate Machine QA: PENDING until the final Emergency commit is tested.
-- Static Integrity Gate: PENDING.
-- No-Deploy Guard: PENDING.
+- Exact-candidate Machine QA: PASS on the tested exact candidate SHA (desktop and mobile Chromium); run evidence is linked in Repository issue #106.
+- Static Integrity and negative fixtures: PASS; no-deploy policy remains enforced.
+- Manifest/build-info QA fields intentionally remain PENDING to avoid self-referential commit/run metadata.
 - Human Findings: PENDING until the owner runs the checklist.
 - Owner Approval / Final Human Acceptance: NOT ISSUED.
 - Promotion eligibility: false.
@@ -51,3 +51,6 @@ Public Gate Pack and public Emergency access remain blocked.
 
 ## Launcher identity boundary
 The candidate identity is recorded in build-info and shown by the local Emergency wrapper. The canonical Launcher intentionally does not surface historical/candidate identities as selectable cards; its Candidate list must remain empty with the existing archival-policy message. Do not modify the public Launcher to expose this Emergency candidate.
+
+
+The manifest QA status fields are intentionally not rewritten with their own run IDs/commit SHA; exact evidence is held in the activation issue and Actions artifacts. This avoids changing the candidate SHA merely to record that same SHA's test result.

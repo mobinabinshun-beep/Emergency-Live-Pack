@@ -36,3 +36,9 @@
 - Current candidate Machine QA, static validation and no-deploy status remain pending until the rerun completes on the updated exact branch head.
 
 - Launcher identity boundary is preserved: candidate metadata is shown in the local Emergency wrapper only; the canonical Launcher continues to keep candidate identities archived/non-selectable.
+
+
+## QA evidence field semantics
+- Exact candidate Machine QA passed on commit `e1e942300956b975415e786e59cb9942b6cedf05` (run 50027514104; desktop/mobile browser smoke PASS).
+- Static integrity and negative fixtures passed on the same commit (run 50027514149).
+- Manifest/build-info QA status fields remain PENDING intentionally; run IDs and exact commit evidence are recorded externally in Issue #106 and the PR so the manifest does not need to mutate its own tested SHA.
