@@ -27,3 +27,10 @@
 - Machine QA, Human Findings, Owner Approval and Promotion remain separate and pending.
 - Emergency remains active until the owner reports visual/manual results and gives the next instruction.
 
+
+
+## First exact-cycle QA attempt and correction
+- Initial PR run: [50026254084](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/50026254084) failed only the `candidate` check because the manifest status string had been changed from the QA arm's required `MANUAL-DEMO-CANDIDATE`. All 66 verified payload hashes, health and wrapper checks passed; browser smoke did not start.
+- Static no-deployment validator: [50026253953](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/50026253953) passed on the PR merge ref.
+- Corrective change: restore the required manifest status and make both candidate workflows checkout the PR head explicitly. The QA report now records `git rev-parse HEAD`, not the PR merge SHA, and checks the refresh SHA/candidate identity/branch separately.
+- Current candidate Machine QA, static validation and no-deploy status remain pending until the rerun completes on the updated exact branch head.

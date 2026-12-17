@@ -153,3 +153,6 @@
 - Human findings and Owner Approval remain PENDING. Public Gate Pack and public Emergency routes remain blocked; local Gate Pack only.
 
 - Candidate payload is on non-default branch `emergency/l2-candidate-2026-12-17`; PR validation is expected, but no merge or Pages source change is allowed.
+
+- Machine QA checks out `github.event.pull_request.head.sha` explicitly and records the actual `git rev-parse HEAD`; the PR merge ref must not be reported as the candidate SHA.
+- First attempt 50026254084 failed only because manifest.status had drifted from the required `MANUAL-DEMO-CANDIDATE` contract; integrity/health/wrapper checks passed and browser smoke did not start. The status contract is restored for the exact-head rerun.

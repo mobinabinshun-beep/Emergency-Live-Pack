@@ -2,7 +2,7 @@
   "schema": "NUGS-EMERGENCY-PACK/1",
   "packId": "NUGS-EMERGENCY-LIVE-PACK",
   "packVersion": "EMERGENCY-L2-CANDIDATE-2026-12-17.1",
-  "status": "ACTIVE-L2-TEST-CANDIDATE",
+  "status": "MANUAL-DEMO-CANDIDATE",
   "temporary": true,
   "createdDate": "2026-12-01",
   "emergencyRepository": "mobinabinshun-beep/Emergency-Live-Pack",
@@ -513,7 +513,23 @@
     "ownerApproval": "PENDING",
     "machineQaStatus": "PENDING",
     "humanFindingsStatus": "PENDING",
-    "finalAcceptance": "NOT_ISSUED"
+    "finalAcceptance": "NOT_ISSUED",
+    "initialCandidateMachineQaAttempt": {
+      "runId": 50026254084,
+      "workflowUrl": "https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/50026254084",
+      "status": "FAIL",
+      "checkedCommit": "160cd4dabcc3a6b2adde0d8493e4f72fb251a398",
+      "pullRequestHead": "3e1316f69ee4f6f7b3895ba21a581c27418cb5a1",
+      "failingCheck": "candidate",
+      "note": "All manifest hashes, health and wrapper checks passed. The QA arm rejected the top-level status string because it must remain MANUAL-DEMO-CANDIDATE. Browser smoke did not run. This was the PR merge ref, not the exact candidate branch head."
+    },
+    "initialCandidateIntegrityAttempt": {
+      "runId": 50026253953,
+      "workflowUrl": "https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/50026253953",
+      "status": "PASS",
+      "checkedCommit": "160cd4dabcc3a6b2adde0d8493e4f72fb251a398",
+      "note": "Static no-deployment validator passed on the PR merge ref; exact branch-head validation will rerun."
+    }
   },
   "deployment": {
     "pages": "UNAUTHORIZED-DEPLOYMENT-INCIDENT-OPEN",
@@ -754,6 +770,6 @@
     ],
     "candidateTreePurpose": "Reference tree captured before final manifest/hash reconciliation; exact runtime payload hashes are authoritative in manifest.files."
   },
-  "notes": "\n\n2026-12-17 owner activation: original bootstrap provenance sourceRuntimeCommit remains unchanged. Current runtime payload refreshed from exact Live-Pack/main SHA 777b71e0a50a18082e8c01ee84f61e1d01f08a14 via separate runtimeRefreshSourceCommit. Emergency-only storage/cache namespace remapping and Exchange syntax repair applied. Local-only Gate Pack surgery console is the sole test entry; no public route or deployment. Candidate identity NUGS-EMERGENCY-L2-20261217-777B71E0. Exact candidate Machine QA, static validation, no-deploy guard, Human Findings and Owner Approval are pending.\n\nBlob comparison records 17 deliberate Emergency differences: Emergency identity/404, candidate build-info, isolated browser storage/cache identifiers and the Exchange-only syntax correction. No Main runtime write was performed.\nCandidate files are committed to non-default branch emergency/l2-candidate-2026-12-17; Emergency main remains at the pre-write rollback baseline to avoid any possible branch-based Pages publication.\nThe candidate branch is non-default to avoid touching the repository's Pages/default branch. Machine validation is invoked by a draft pull request; no merge or deployment is allowed.",
+  "notes": "\n\n2026-12-17 owner activation: original bootstrap provenance sourceRuntimeCommit remains unchanged. Current runtime payload refreshed from exact Live-Pack/main SHA 777b71e0a50a18082e8c01ee84f61e1d01f08a14 via separate runtimeRefreshSourceCommit. Emergency-only storage/cache namespace remapping and Exchange syntax repair applied. Local-only Gate Pack surgery console is the sole test entry; no public route or deployment. Candidate identity NUGS-EMERGENCY-L2-20261217-777B71E0. Exact candidate Machine QA, static validation, no-deploy guard, Human Findings and Owner Approval are pending.\n\nBlob comparison records 17 deliberate Emergency differences: Emergency identity/404, candidate build-info, isolated browser storage/cache identifiers and the Exchange-only syntax correction. No Main runtime write was performed.\nCandidate files are committed to non-default branch emergency/l2-candidate-2026-12-17; Emergency main remains at the pre-write rollback baseline to avoid any possible branch-based Pages publication.\nThe candidate branch is non-default to avoid touching the repository's Pages/default branch. Machine validation is invoked by a draft pull request; no merge or deployment is allowed.\n\nInitial candidate QA attempt 50026254084 failed only the legacy status contract (expected MANUAL-DEMO-CANDIDATE); all 66 payload integrity checks, health and wrapper checks passed, and browser smoke did not start. The status was restored and both candidate workflows now checkout the PR head explicitly. The current candidate QA fields remain PENDING until the rerun on the exact branch head.",
   "candidateRepositoryBranch": "emergency/l2-candidate-2026-12-17"
 }

@@ -24,11 +24,15 @@ class EmergencyMachineQATests(unittest.TestCase):
                 "packId": "NUGS-EMERGENCY-LIVE-PACK",
                 "status": "MANUAL-DEMO-CANDIDATE",
                 "sourceRuntimeCommit": "a" * 40,
+                "runtimeRefreshSourceCommit": "c" * 40,
+                "candidateIdentityId": "fixture-candidate",
+                "candidateRepositoryBranch": "emergency/test-candidate",
                 "sourceFileCount": 1,
                 "files": [{"path": "fixture.txt", "bytes": len(payload),
                            "gitBlobSha": blob_sha(payload), "verify": True}],
                 "deployment": {"pages": "UNAUTHORIZED-DEPLOYMENT-INCIDENT-OPEN", "blocker": "owner action pending"},
             }
+            (root / "build-info.json").write_text(json.dumps({"identityId": "fixture-candidate"}), encoding="utf-8")
             (root / "emergency-pack-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
             report = inspect(root)
             self.assertEqual(report["machine_qa_status"], "PASS")

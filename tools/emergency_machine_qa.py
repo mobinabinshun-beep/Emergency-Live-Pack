@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Read-only, non-publishing machine QA for the Emergency candidate."""
-import argparse, hashlib, json, os, re, sys, threading
+import argparse, hashlib, json, os, re, subprocess, sys, threading
 from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path, PurePosixPath
@@ -9,6 +9,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def blob_sha(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode() + bytes([0]) + data).hexdigest()
+
+def checkout_sha(root=ROOT):
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=root, text=True, stderr=subprocess.DEVNULL
+        ).strip()
+    except Exception:
+        return os.getenv("GITHUB_SHA", "local")
 
 def inspect(root=ROOT):
     checks = []
@@ -23,7 +31,16 @@ def inspect(root=ROOT):
     add("schema", m.get("schema") == "NUGS-EMERGENCY-PACK/1", "Emergency manifest schema")
     add("identity", m.get("packId") == "NUGS-EMERGENCY-LIVE-PACK", "Emergency candidate identity")
     add("candidate", m.get("status") == "MANUAL-DEMO-CANDIDATE", "Line-2 candidate status")
-    add("source-sha", bool(re.fullmatch(r"[0-9a-f]{40}", str(m.get("sourceRuntimeCommit", "")))), "Pinned source commit")
+    add("source-sha", bool(re.fullmatch(r"[0-9a-f]{40}", str(m.get("sourceRuntimeCommit", "")))), "Preserved original bootstrap source commit")
+    add("refresh-source-sha", bool(re.fullmatch(r"[0-9a-f]{40}", str(m.get("runtimeRefreshSourceCommit", "")))), "Pinned current runtime refresh source commit")
+    add("candidate-identity", bool(m.get("candidateIdentityId")), "Emergency candidate identity")
+    branch = str(m.get("candidateRepositoryBranch", ""))
+    add("candidate-branch", bool(branch.startswith("emergency/") and branch != "emergency/"), "Non-default Emergency candidate branch")
+    try:
+        build_identity = json.loads((root / "build-info.json").read_text(encoding="utf-8")).get("identityId")
+    except Exception:
+        build_identity = None
+    add("build-identity", bool(build_identity and build_identity == m.get("candidateIdentityId")), "Manifest/build-info candidate identity match")
     entries = m.get("files") if isinstance(m.get("files"), list) else []
     add("inventory-count", bool(entries) and m.get("sourceFileCount") == len(entries), "Manifest file count")
     seen = set()
@@ -67,7 +84,11 @@ def inspect(root=ROOT):
     return {"checks": checks, "machine_qa_status": machine, "publication_gate": publication,
             "publication_blockers": [] if publication == "PASS" else ["Emergency publication is not authorized by manifest."],
             "manifest": {"pack_id": m.get("packId"), "pack_version": m.get("packVersion"),
-                         "source_commit": m.get("sourceRuntimeCommit"), "pages_state": pages,
+                         "source_commit": m.get("sourceRuntimeCommit"),
+                         "runtime_refresh_source_commit": m.get("runtimeRefreshSourceCommit"),
+                         "candidate_identity_id": m.get("candidateIdentityId"),
+                         "candidate_repository_branch": m.get("candidateRepositoryBranch"),
+                         "pages_state": pages,
                          "declared_files": len(entries), "verified_files": verified, "skipped": skipped}}
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -165,7 +186,7 @@ def main():
     if args.browser and not all(item["status"] == "PASS" for item in report["browser_checks"]):
         report["machine_qa_status"] = "FAIL"
     report.update({"run_id": os.getenv("GITHUB_RUN_ID", "local"),
-                   "commit_sha": os.getenv("GITHUB_SHA", "local"),
+                   "commit_sha": checkout_sha(),
                    "started_at": datetime.now(timezone.utc).isoformat()})
     report["overall_status"] = ("PASS" if report["machine_qa_status"] == "PASS" and report["publication_gate"] == "PASS"
                                 else "BLOCKED_FOR_PUBLICATION" if report["machine_qa_status"] == "PASS" else "FAIL")
