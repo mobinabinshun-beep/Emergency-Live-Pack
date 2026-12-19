@@ -1,0 +1,44 @@
+# Change Record — Emergency Runtime Refresh 2026-12-17
+
+- ID: NUGS-EMERGENCY-L2-RUNTIME-REFRESH-2026-12-17-001
+- Candidate: NUGS-EMERGENCY-L2-20261217-777B71E0
+- Version: EMERGENCY-L2-CANDIDATE-2026-12-17.1
+- Source refresh: Live-Pack/main @ 777b71e0a50a18082e8c01ee84f61e1d01f08a14
+- Preserved bootstrap source: fef2eccca1cb0cb39b1e8a26040326f5b3f17f43
+- Emergency baseline: 57d050a64a4043880604a41eb8950e2fd9814da0
+- Pre-write archive: e2ca2fe0840f12e92db3066347c0f29137e73c07
+- Candidate branch: `emergency/l2-candidate-2026-12-17`
+- Scope: Emergency-Live-Pack candidate workspace and local-only Product Gate Pack surgery console metadata/links.
+
+## Operations
+- Refreshed the allow-listed runtime payload from the exact current Live-Pack main SHA.
+- Preserved the original bootstrap provenance in sourceRuntimeCommit and added a separate runtimeRefreshSourceCommit.
+- Applied Emergency-only storage/cache namespace remapping.
+- Repaired the Exchange event-handler syntax defect in the Emergency copy only.
+- Added the current gameplay-loop and issue-mentor demo source files.
+- Updated candidate identity, manifest, wrapper, manual checklist and local-only access instructions.
+- Strengthened static validation for current runtime files and storage namespace isolation.
+
+## Safety
+- Live-Pack main was not modified.
+- Product public runtime/Pages deployment was not modified.
+- Emergency Pages settings and no-op deployment guard were not modified.
+- No player data, Wallet values, cookies, secrets or tokens were copied.
+- Machine QA, Human Findings, Owner Approval and Promotion remain separate and pending.
+- Emergency remains active until the owner reports visual/manual results and gives the next instruction.
+
+
+
+## First exact-cycle QA attempt and correction
+- Initial PR run: [50026254084](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/50026254084) failed only the `candidate` check because the manifest status string had been changed from the QA arm's required `MANUAL-DEMO-CANDIDATE`. All 66 verified payload hashes, health and wrapper checks passed; browser smoke did not start.
+- Static no-deployment validator: [50026253953](https://github.com/mobinabinshun-beep/Emergency-Live-Pack/actions/runs/50026253953) passed on the PR merge ref.
+- Corrective change: restore the required manifest status and make both candidate workflows checkout the PR head explicitly. The QA report now records `git rev-parse HEAD`, not the PR merge SHA, and checks the refresh SHA/candidate identity/branch separately.
+- Current candidate Machine QA, static validation and no-deploy status remain pending until the rerun completes on the updated exact branch head.
+
+- Launcher identity boundary is preserved: candidate metadata is shown in the local Emergency wrapper only; the canonical Launcher continues to keep candidate identities archived/non-selectable.
+
+
+## QA evidence field semantics
+- Exact candidate Machine QA passed on commit `e1e942300956b975415e786e59cb9942b6cedf05` (run 50027514104; desktop/mobile browser smoke PASS).
+- Static integrity and negative fixtures passed on the same commit (run 50027514149).
+- Manifest/build-info QA status fields remain PENDING intentionally; run IDs and exact commit evidence are recorded externally in Issue #106 and the PR so the manifest does not need to mutate its own tested SHA.
