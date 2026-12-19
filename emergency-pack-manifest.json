@@ -4,7 +4,7 @@
   "packVersion": "EMERGENCY-L2-CANDIDATE-2026-12-19.1",
   "status": "MANUAL-DEMO-CANDIDATE",
   "temporary": true,
-  "createdDate": "2026-12-01",
+  "createdDate": "2026-12-19",
   "emergencyRepository": "mobinabinshun-beep/Emergency-Live-Pack",
   "mainLivePackRepository": "mobinabinshun-beep/Live-Pack",
   "sourceRuntimeRef": "main",
@@ -73,8 +73,8 @@
     },
     {
       "path": "build-info.json",
-      "gitBlobSha": "ade2e325223ccc9c2532b381a2f7a770f2ab90ca",
-      "bytes": 14572,
+      "gitBlobSha": "5b28dca433d06969cf635ac7d459ba28aa66e2f0",
+      "bytes": 14897,
       "verify": true
     },
     {
@@ -419,7 +419,7 @@
       "path": "assets/nu-celestial-city.png",
       "sourceGitBlobSha": "d73afd484ef8b459c908c1942ee0f47d27f93aa5",
       "bytes": 2467298,
-      "reason": "Binary payload was not returned by the available repository file connector; retain the runtime's procedural-renderer fallback and visually verify it in the local Emergency preview."
+      "reason": "Optional asset absent from candidate; visual fallback must be checked through the canonical Product Gate Pack Emergency slot."
     }
   ],
   "dataModel": {
@@ -442,7 +442,7 @@
     "serverAuthoritativeWallet": false,
     "crossDeviceSync": false,
     "playerDataCopied": false,
-    "sameOriginPreviewIsolation": "Product and Emergency are served under the same localhost origin by the local Gate Pack; all browser storage and service-worker caches therefore use Emergency-only namespaces."
+    "sameOriginPreviewIsolation": "Product canonical same-origin QA route; Main and Emergency storage/cache/service-worker namespaces are isolated."
   },
   "promotion": {
     "target": "mobinabinshun-beep/Live-Pack",
@@ -593,7 +593,8 @@
       "requiresAuthoritativeActiveStatus": true,
       "requiresExactShaIntegrity": true,
       "requiresMachineQaPass": true
-    }
+    },
+    "localOnlyGatePackAllowed": false
   },
   "emergencyOnlyChanges": [
     "404.html",
@@ -615,7 +616,7 @@
     "random-games.html"
   ],
   "integrityCheckedFileCount": 66,
-  "updatedDate": "2026-12-17",
+  "updatedDate": "2026-12-19",
   "candidateLifecycle": {
     "role": "LINE2_TEMPORARY_CANDIDATE_WORKSPACE",
     "runtimeAuthority": "mobinabinshun-beep/Live-Pack",
@@ -790,5 +791,7 @@
   "machineQaStatus": "PENDING",
   "humanFindingsStatus": "PENDING",
   "ownerApproval": "PENDING",
-  "finalAcceptance": "NOT_ISSUED"
+  "finalAcceptance": "NOT_ISSUED",
+  "recoveredFromArchivedCommit": "fafe94cd4d75322c5a0e0c58087209bd32cfdafc",
+  "preCycleEmptyCommit": "507102602b06c161fe3b4946ab7051afb4ea7e77"
 }

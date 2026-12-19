@@ -15,8 +15,8 @@
 
 - Main Live-Pack: https://github.com/mobinabinshun-beep/Live-Pack
 - Emergency Live-Pack: https://github.com/mobinabinshun-beep/Emergency-Live-Pack
-- Canonical public demo: ${canonical} — Main by default; use the Home-only Product Gate Pack for Emergency only when the exact candidate is ACTIVE.
-- Local Gate Pack entry: http://localhost:8000/mobinabinshun-beep/pack-hub/gate-pack-surgery.html
+- Canonical public demo: https://mobinabinshun-beep.github.io/mobinabinshun-beep/index.html — Main by default; Emergency is available only through the Home-only Product Gate Pack when the exact candidate is ACTIVE.
+- Historical local surgery console: RETIRED; not a tester entry.
 - Local Emergency wrapper: machine-QA harness only; not a public route.
 - Original bootstrap provenance (preserved): `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43`
 - Current runtime refresh source: `777b71e0a50a18082e8c01ee84f61e1d01f08a14` from Live-Pack/main
