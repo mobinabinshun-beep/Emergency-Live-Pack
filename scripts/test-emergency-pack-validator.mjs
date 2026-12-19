@@ -75,6 +75,7 @@ expectReject("public deployment policy enabled", runFixture(m => { m.candidateLi
 expectReject("legacy local-only Gate Pack state", runFixture(m => {
   m.publicGatePackAllowed = false; m.publicTesterRouteAllowed = false; m.localOnlyGatePackAllowed = true;
   m.candidateLifecycle.publicGatePackAllowed = false; m.candidateLifecycle.localOnlyGatePackAllowed = true;
+  m.deployment.publicGatePackAllowed = false; m.deployment.publicTesterRouteAllowed = false; m.deployment.localOnlyGatePackAllowed = true;
 }));
 expectReject("Main Save namespace leak", runFixture((m, dir) => {
   rewriteFixtureFile(m, dir, "nu-engine.js", "nu-emergency-world-save-v1", "nu-world-save-v1");

@@ -8,6 +8,7 @@ on:
   push:
     branches:
       - main
+      - emergency/l2-candidate-2026-12-17
   workflow_dispatch:
 
 permissions:

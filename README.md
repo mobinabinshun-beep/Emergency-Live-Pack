@@ -15,15 +15,15 @@
 
 - Main Live-Pack: https://github.com/mobinabinshun-beep/Live-Pack
 - Emergency Live-Pack: https://github.com/mobinabinshun-beep/Emergency-Live-Pack
-- Canonical public demo: https://mobinabinshun-beep.github.io/mobinabinshun-beep/index.html — Main only; do not use it to test this Emergency candidate.
+- Canonical public demo: ${canonical} — Main by default; use the Home-only Product Gate Pack for Emergency only when the exact candidate is ACTIVE.
 - Local Gate Pack entry: http://localhost:8000/mobinabinshun-beep/pack-hub/gate-pack-surgery.html
-- Local direct fallback: http://localhost:8000/Emergency-Live-Pack/emergency-demo.html
+- Local Emergency wrapper: machine-QA harness only; not a public route.
 - Original bootstrap provenance (preserved): `fef2eccca1cb0cb39b1e8a26040326f5b3f17f43`
 - Current runtime refresh source: `777b71e0a50a18082e8c01ee84f61e1d01f08a14` from Live-Pack/main
 - Candidate branch: `emergency/l2-candidate-2026-12-17`
 - Candidate: `EMERGENCY-L2-CANDIDATE-2026-12-17.1` · Identity: `NUGS-EMERGENCY-L2-20261217-777B71E0`
 - Manifest: 67 entries (66 verified payload files plus empty .nojekyll metadata); the optional binary `assets/nu-celestial-city.png` is absent and must use the recorded fallback.
-- State: exact candidate Machine QA and static integrity passed (evidence linked in Repository issue #106); manifest QA fields intentionally remain PENDING to avoid self-referential evidence. Human Findings PENDING; Owner Approval PENDING; promotion false; publication gate BLOCKED.
+- Historical prior candidate 2026-12-07 Machine QA/Integrity PASS is not transferable. Current 2026-12-19 candidate requires fresh exact-SHA Machine QA, Static Integrity and No-Deploy runs; all are PENDING.
 - Pre-write recovery record: [Emergency baseline manifest](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/blob/main/04-OPERATIONAL-EVIDENCE/2026-12-17/NU-EMERGENCY-L2-ACTIVATION-001/PRE-WRITE-MANIFEST.md) — baseline commit `57d050a64a4043880604a41eb8950e2fd9814da0`.
 
 ## Historical local machine-QA preview (not the tester entry)

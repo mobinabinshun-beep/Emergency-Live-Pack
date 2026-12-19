@@ -1,4 +1,4 @@
-# خلاصهٔ Candidate اضطراری — 2026-12-17
+# خلاصهٔ Candidate اضطراری — 2026-12-19
 
 ## هویت و منشأ
 - Candidate ID: NUGS-EMERGENCY-L2-20261219-777B71E0
@@ -6,10 +6,10 @@
 - Runtime authority: mobinabinshun-beep/Live-Pack
 - Runtime refresh source: Live-Pack/main @ 777b71e0a50a18082e8c01ee84f61e1d01f08a14
 - Original bootstrap provenance preserved: fef2eccca1cb0cb39b1e8a26040326f5b3f17f43
-- Previous Emergency main baseline: 57d050a64a4043880604a41eb8950e2fd9814da0
+- Emergency pre-cycle empty baseline: 507102602b06c161fe3b4946ab7051afb4ea7e77
 - Pre-write archive record: https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/blob/main/04-OPERATIONAL-EVIDENCE/2026-12-17/NU-EMERGENCY-L2-ACTIVATION-001/PRE-WRITE-MANIFEST.md
 - Current Product build-info inherited source commit: 7b3a0480b8fd33a69b4b9fcd98a0b6ff13c6607c; this is recorded as upstream build metadata, not substituted for the current Live-Pack HEAD.
-- Product single-pack manifest still points to an older runtime commit; public served SHA is not verified by this candidate.
+- Main public QA slot is pinned to Live-Pack @ f5b263011075160d8cea87978641d31a83971ff2; Product deployment run 49384891146 verified this slot.
 
 - Candidate branch: `emergency/l2-candidate-2026-12-17`
 
@@ -35,18 +35,16 @@
 - This package is a temporary Line-2 candidate, not a second live runtime and not a promotion.
 
 ## Test state
-- Exact-candidate Machine QA: PASS on the tested exact candidate SHA (desktop and mobile Chromium); run evidence is linked in Repository issue #106.
-- Static Integrity and negative fixtures: PASS; no-deploy policy remains enforced.
-- Manifest/build-info QA fields intentionally remain PENDING to avoid self-referential commit/run metadata.
-- Human Findings: PENDING until the owner runs the checklist.
-- Owner Approval / Final Human Acceptance: NOT ISSUED.
+- Historical prior candidate 2026-12-07 Machine QA/Integrity PASS on e0975611500284f1a327836eecdbe17bdf231fb0 is archived and is not transferable.
+- Current 2026-12-19 candidate: exact-SHA Machine QA PENDING; Static Integrity PENDING; No-Deploy PENDING; Human Findings PENDING; Owner Approval PENDING.
+- Exact run IDs will be recorded only after the new candidate SHA has completed all three workflows.
 - Promotion eligibility: false.
 
-## Local entry
+## Local machine-QA harness (not tester entry)
 Clone Product and Emergency side-by-side, run a static server from their common parent, then open:
 http://localhost:8000/mobinabinshun-beep/pack-hub/gate-pack-surgery.html
 
-Public Gate Pack and public Emergency access remain blocked.
+Public QA entry is the canonical Product Gate Pack only; standalone Emergency Pages remain blocked.
 
 
 ## Launcher identity boundary

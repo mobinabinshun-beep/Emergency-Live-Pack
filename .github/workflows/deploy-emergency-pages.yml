@@ -23,4 +23,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: No deployment
-        run: echo "Emergency candidate deployment is disabled; use local preview only."
+        run: echo "Emergency Pages deployment is disabled; use the canonical Product Gate Pack QA route only."

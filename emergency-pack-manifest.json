@@ -579,9 +579,9 @@
       "ownerActionRequired": true,
       "note": "The no-op workflow guard does not disable the repository Pages setting or remove historical deployments."
     },
-    "localGatePackEntry": "http://localhost:8000/mobinabinshun-beep/pack-hub/gate-pack-surgery.html",
-    "publicGatePackAllowed": false,
-    "publicTesterRouteAllowed": false,
+    "localGatePackEntry": "RETIRED_LOCAL_ONLY_SURGERY_CONSOLE",
+    "publicGatePackAllowed": true,
+    "publicTesterRouteAllowed": true,
     "localPreviewAllowed": true,
     "publicDeploymentAllowed": false,
     "productCanonicalGatePack": {
@@ -750,7 +750,7 @@
   "currentRuntimeSourceCommit": "777b71e0a50a18082e8c01ee84f61e1d01f08a14",
   "currentRuntimeSourceRef": "main",
   "currentRuntimeSourceRepository": "mobinabinshun-beep/Live-Pack",
-  "localGatePackEntry": "http://localhost:8000/mobinabinshun-beep/pack-hub/gate-pack-surgery.html",
+  "localGatePackEntry": "RETIRED_LOCAL_ONLY_SURGERY_CONSOLE",
   "publicGatePackAllowed": true,
   "publicTesterRouteAllowed": true,
   "publicDeploymentAllowed": false,
