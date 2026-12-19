@@ -1,0 +1,26 @@
+name: Emergency Pages deployment disabled by owner scope clarification
+
+# Safety guard: Line 2 never publishes this candidate workspace.
+# The sole live Pages destination remains mobinabinshun-beep/Live-Pack.
+on:
+  push:
+    branches:
+      - main
+      - emergency/l2-candidate-2026-12-17
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Reuse the old deployment concurrency group and cancel any queued/running
+# deployment jobs left by earlier push-triggered workflow revisions.
+concurrency:
+  group: emergency-live-pack-pages
+  cancel-in-progress: true
+
+jobs:
+  blocked:
+    runs-on: ubuntu-latest
+    steps:
+      - name: No deployment
+        run: echo "Emergency Pages deployment is disabled; use the canonical Product Gate Pack QA route only."
