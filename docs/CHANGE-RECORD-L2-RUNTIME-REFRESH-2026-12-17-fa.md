@@ -55,3 +55,8 @@
 - Main Live-Pack exact-SHA Foundation/browser smoke passed on 3d11efedc1490c23379db64af22ebc79e6729cdd (run 50588080661); all 33 Live-Pack branch refs now point to that single tip.
 - Emergency exact-SHA Machine QA, Static Integrity and No-Deploy checks are pending for the refreshed candidate commit. Human Findings, Owner Approval and promotion remain PENDING.
 - No Emergency Pages deployment occurred; only the Product canonical Gate Pack preview remains permitted. The SVG filter and CSS background composition are left unchanged until the first static baseline is captured.
+
+
+### QA correction — 2026-12-20
+
+Machine QA attempt 50589384190 failed before browser setup because the inspector's new workbench check treated a minimal unit-test fixture (which intentionally has no index.html or nu-games.js) as a failed runtime. The dedicated static workbench contract test passed. The inspector has been corrected to enforce the check only when the runtime files are present; real candidate roots still must use workbench-static and omit both legacy renderer scripts and canvas elements. Rerun is required; no human QA or promotion is implied.

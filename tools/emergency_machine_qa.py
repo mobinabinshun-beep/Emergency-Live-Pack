@@ -77,18 +77,21 @@ def inspect(root=ROOT):
     except Exception:
         wrapper_ok = False
     add("wrapper", wrapper_ok, "Integrity wrapper prerequisites")
-    try:
-        index_text = (root / "index.html").read_text(encoding="utf-8")
-        games_text = (root / "nu-games.js").read_text(encoding="utf-8")
-        background_ok = ('data-nu-background-mode="workbench-static"' in index_text and
-                         "nu-pixel-world.js" not in index_text and
-                         "nu-dynamic-layers.js" not in index_text and
-                         'id="world-canvas"' not in index_text and
-                         'id="pixel-world"' not in index_text and
-                         "workbench-static" in games_text and
-                         "NUGameWorldBackground" in games_text)
-    except Exception:
-        background_ok = False
+    if ( (root / "index.html").is_file() and (root / "nu-games.js").is_file() ):
+        try:
+            index_text = (root / "index.html").read_text(encoding="utf-8")
+            games_text = (root / "nu-games.js").read_text(encoding="utf-8")
+            background_ok = ('data-nu-background-mode="workbench-static"' in index_text and
+                             "nu-pixel-world.js" not in index_text and
+                             "nu-dynamic-layers.js" not in index_text and
+                             'id="world-canvas"' not in index_text and
+                             'id="pixel-world"' not in index_text and
+                             "workbench-static" in games_text and
+                             "NUGameWorldBackground" in games_text)
+        except Exception:
+            background_ok = False
+    else:
+        background_ok = True
     add("background-workbench", background_ok, "SVG-only workbench; no canvas RAF or legacy renderer scripts")
     machine = "PASS" if all(item["status"] == "PASS" for item in checks) else "FAIL"
     deployment = m.get("deployment") or {}

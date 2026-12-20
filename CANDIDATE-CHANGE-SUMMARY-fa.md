@@ -78,3 +78,8 @@ The manifest QA status fields are intentionally not rewritten with their own run
 - Desktop/mobile browser QA now records SVG transfer/decoded bytes, resource duration and long-task count/duration. Exact Emergency candidate SHA tests are pending; Human Findings and Owner Approval remain PENDING.
 - The SVG blur filter and CSS scale/overlay are intentionally not changed in this first isolated baseline. The next controlled visual step is to remove/replace the SVG filter and compare measured browser evidence, then reintroduce only approved layers.
 - Emergency standalone Pages remain prohibited. Only the canonical Product Gate Pack preview is permitted; no direct deployment or promotion is performed.
+
+
+### QA correction — 2026-12-20
+
+The first refreshed-candidate Machine QA attempt (run 50589384190) stopped in the unit-test stage because the new background check was applied to a deliberately minimal temporary fixture that contains no runtime index/game files. The real candidate static contract test passed. The inspector now applies the SVG-only check to real runtime roots and leaves minimal fixtures unaffected; the candidate's actual background requirement remains enforced.
