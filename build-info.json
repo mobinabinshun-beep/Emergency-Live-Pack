@@ -11,7 +11,7 @@
   "candidateArchiveCommit": "ffb728488fe0412f17179434f9ebf3f1eb03328c",
   "product": "N.U Interactive World",
   "generation": 1,
-  "packageVersion": "EMERGENCY-L2-CANDIDATE-2026-12-19.1",
+  "packageVersion": "EMERGENCY-L2-WORKBENCH-2026-12-20.1",
   "launcherVersion": "0.1.1-preview",
   "entry": "index.html",
   "modules": [
@@ -82,7 +82,7 @@
     "issue-mentor-demo.html",
     "gameplay-loop.html"
   ],
-  "identityId": "NUGS-EMERGENCY-L2-20261219-777B71E0",
+  "identityId": "NUGS-EMERGENCY-L2-20261220-3D11EFED-STATIC",
   "deploymentStatus": "PRODUCT-CANONICAL-GATE-PACK-PENDING",
   "releaseStatus": "NOT-APPROVED",
   "identities": {
@@ -268,7 +268,7 @@
     "artifactSha256": "574fdad8164684d6e2d095d3f628bf96ea0f8a4b40328dc0582cd08e9b9de99b"
   },
   "originalBootstrapSourceCommit": "fef2eccca1cb0cb39b1e8a26040326f5b3f17f43",
-  "runtimeRefreshSourceCommit": "777b71e0a50a18082e8c01ee84f61e1d01f08a14",
+  "runtimeRefreshSourceCommit": "3d11efedc1490c23379db64af22ebc79e6729cdd",
   "currentRuntimeHead": "777b71e0a50a18082e8c01ee84f61e1d01f08a14",
   "sourceProductCommit": "7b3a0480b8fd33a69b4b9fcd98a0b6ff13c6607c",
   "sourceProductPackageVersion": "0.5.9-gen1-owner-experience-qa",
@@ -281,7 +281,7 @@
   "previousPortedFeaturesFromCommit": "907ed843bdd00f9237afcc0ba74a0543f58d076c",
   "localGatePackEntry": "http://localhost:8000/mobinabinshun-beep/pack-hub/gate-pack-surgery.html",
   "publicGatePackAllowed": false,
-  "candidateScope": "Current Live-Pack runtime snapshot for manual Emergency testing; Emergency storage namespace isolation; Emergency-only Exchange syntax correction; local-only Gate Pack layer surgery; no Main write or deployment.",
+  "candidateScope": "QA_ONLY: workbench-static SVG-only background preview; SVG asset loads; no world-canvas RAF renderer, Pixel World or Dynamic Layers script; no gameplay/save/Wallet logic changes; background performance profile and layer re-engineering pending owner visual review.",
   "previousCandidateMachineQaEvidence": {
     "candidateVersion": "EMERGENCY-L2-CANDIDATE-2026-12-07.5",
     "machineQa": {
@@ -318,9 +318,11 @@
     }
   },
   "candidateRepositoryBranch": "emergency/l2-candidate-2026-12-17",
-  "candidateIdentityId": "NUGS-EMERGENCY-L2-20261219-777B71E0",
+  "candidateIdentityId": "NUGS-EMERGENCY-L2-20261220-3D11EFED-STATIC",
   "candidateVersion": "EMERGENCY-L2-CANDIDATE-2026-12-19.1",
   "candidateBranch": "emergency/l2-candidate-2026-12-17",
   "publicTesterUrl": "https://mobinabinshun-beep.github.io/mobinabinshun-beep/index.html",
-  "publicGatePackStatus": "PREPARED_PENDING_EXACT_SHA_QA"
+  "publicGatePackStatus": "PREPARED_PENDING_EXACT_SHA_QA",
+  "backgroundWorkbenchMode": "workbench-static",
+  "backgroundRenderPolicy": "WORKBENCH_STATIC_SVG_ONLY_NO_CANVAS_RAF_NO_PIXEL_WORLD_NO_DYNAMIC_LAYERS"
 }

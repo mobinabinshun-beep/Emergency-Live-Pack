@@ -42,3 +42,16 @@
 - Exact candidate Machine QA passed on commit `e1e942300956b975415e786e59cb9942b6cedf05` (run 50027514104; desktop/mobile browser smoke PASS).
 - Static integrity and negative fixtures passed on the same commit (run 50027514149).
 - Manifest/build-info QA status fields remain PENDING intentionally; run IDs and exact commit evidence are recorded externally in Issue #106 and the PR so the manifest does not need to mutate its own tested SHA.
+
+
+## Runtime refresh and static background workbench — 2026-12-20
+
+- Emergency candidate payload refreshed from exact Live-Pack/main 3d11efedc1490c23379db64af22ebc79e6729cdd; original bootstrap source fef2eccca1cb0cb39b1e8a26040326f5b3f17f43 remains unchanged.
+- Candidate identity/version: NUGS-EMERGENCY-L2-20261220-3D11EFED-STATIC / EMERGENCY-L2-WORKBENCH-2026-12-20.1.
+- 66 runtime paths verified; 50 identical to Main; 16 intentional Emergency differences; no verified path is missing from Main. The optional city PNG remains omitted by the existing optional-asset contract.
+- Emergency data/cache namespaces are preserved and re-applied to the refreshed source: save/settings, exchange cache/preferences/cooldown/lock/annotations/service-worker cache, health, launcher, motion, random-games and player UI storage events.
+- The workbench now uses data-nu-background-mode=workbench-static. It loads the canonical SVG alone and does not mount background canvases or load Pixel World/Dynamic Layers scripts; nu-games skips NU.create in this mode.
+- Browser QA checks that the SVG reaches loaded state, that no world-canvas RAF renderer is created, and captures resource/long-task measurements on desktop and mobile before gameplay interaction.
+- Main Live-Pack exact-SHA Foundation/browser smoke passed on 3d11efedc1490c23379db64af22ebc79e6729cdd (run 50588080661); all 33 Live-Pack branch refs now point to that single tip.
+- Emergency exact-SHA Machine QA, Static Integrity and No-Deploy checks are pending for the refreshed candidate commit. Human Findings, Owner Approval and promotion remain PENDING.
+- No Emergency Pages deployment occurred; only the Product canonical Gate Pack preview remains permitted. The SVG filter and CSS background composition are left unchanged until the first static baseline is captured.

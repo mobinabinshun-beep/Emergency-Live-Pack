@@ -61,3 +61,20 @@ The manifest QA status fields are intentionally not rewritten with their own run
 - Public tester entry remains https://mobinabinshun-beep.github.io/mobinabinshun-beep/index.html; the only route to Emergency is the Home-only Product Gate Pack in the same canonical Pages deployment.
 - Emergency's own Pages remain prohibited. The existing no-deploy guard must pass on the new exact candidate SHA.
 - Fresh exact-SHA Machine QA, Static Integrity and No-Deploy runs are pending for this cycle. Human Findings and Owner Approval remain PENDING; promotion eligibility remains false.
+
+
+## Runtime refresh + background workbench — 2026-12-20
+
+- New candidate identity: NUGS-EMERGENCY-L2-20261220-3D11EFED-STATIC
+- Package: EMERGENCY-L2-WORKBENCH-2026-12-20.1
+- Original bootstrap provenance remains fef2eccca1cb0cb39b1e8a26040326f5b3f17f43.
+- Exact refresh source: Live-Pack/main @ 3d11efedc1490c23379db64af22ebc79e6729cdd; exact-SHA Foundation/browser smoke PASS run 50588080661.
+- Live-Pack branch refs: 33/33 converge on 3d11efedc1490c23379db64af22ebc79e6729cdd; one unique runtime tip.
+- The Emergency payload contains 66 hash-verified files plus the empty .nojekyll metadata entry; optional assets/nu-celestial-city.png remains explicitly omitted.
+- Runtime comparison against current Main: 66 verified paths, 50 byte-identical, 16 intentional Emergency-specific differences, 0 missing paths.
+- Emergency storage/cache keys remain namespaced for Save, Settings, Health, Launcher, Motion, Random Games and Exchange caches/locks/annotations/service-worker cache.
+- Default Emergency visual mode is now workbench-static: the canonical SVG is loaded, while world-canvas RAF, Pixel World and Dynamic Layers are not mounted/loaded; the world-canvas RAF renderer is skipped.
+- The 30-second gameplay showcase remains a separate non-interactive temporary page and does not write game state.
+- Desktop/mobile browser QA now records SVG transfer/decoded bytes, resource duration and long-task count/duration. Exact Emergency candidate SHA tests are pending; Human Findings and Owner Approval remain PENDING.
+- The SVG blur filter and CSS scale/overlay are intentionally not changed in this first isolated baseline. The next controlled visual step is to remove/replace the SVG filter and compare measured browser evidence, then reintroduce only approved layers.
+- Emergency standalone Pages remain prohibited. Only the canonical Product Gate Pack preview is permitted; no direct deployment or promotion is performed.

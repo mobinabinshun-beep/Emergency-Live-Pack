@@ -56,6 +56,18 @@ class EmergencyMachineQATests(unittest.TestCase):
         self.assertIn("nu-emergency-motion-level-v1", launcher_js)
         self.assertIn("nu-emergency-motion-level-v1", motion_js)
 
+
+    def test_static_svg_background_workbench_contract(self):
+        index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+        games_js = (ROOT / "nu-games.js").read_text(encoding="utf-8")
+        self.assertIn('data-nu-background-mode="workbench-static"', index_html)
+        self.assertNotIn("nu-pixel-world.js", index_html)
+        self.assertNotIn("nu-dynamic-layers.js", index_html)
+        self.assertNotIn('id="world-canvas"', index_html)
+        self.assertNotIn('id="pixel-world"', index_html)
+        self.assertIn("workbench-static", games_js)
+        self.assertIn("NUGameWorldBackground", games_js)
+
     def test_path_traversal_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

@@ -77,6 +77,19 @@ def inspect(root=ROOT):
     except Exception:
         wrapper_ok = False
     add("wrapper", wrapper_ok, "Integrity wrapper prerequisites")
+    try:
+        index_text = (root / "index.html").read_text(encoding="utf-8")
+        games_text = (root / "nu-games.js").read_text(encoding="utf-8")
+        background_ok = ('data-nu-background-mode="workbench-static"' in index_text and
+                         "nu-pixel-world.js" not in index_text and
+                         "nu-dynamic-layers.js" not in index_text and
+                         'id="world-canvas"' not in index_text and
+                         'id="pixel-world"' not in index_text and
+                         "workbench-static" in games_text and
+                         "NUGameWorldBackground" in games_text)
+    except Exception:
+        background_ok = False
+    add("background-workbench", background_ok, "SVG-only workbench; no canvas RAF or legacy renderer scripts")
     machine = "PASS" if all(item["status"] == "PASS" for item in checks) else "FAIL"
     deployment = m.get("deployment") or {}
     pages = deployment.get("pages", "UNKNOWN")
@@ -137,6 +150,48 @@ def browser_smoke(root=ROOT):
                         intro.wait_for(state="hidden", timeout=5000)
 
                     game = page.frame_locator("#game")
+                    world = game.locator(".world")
+                    world.wait_for(state="attached", timeout=15000)
+                    assert world.get_attribute("data-nu-background-mode") == "workbench-static", "Emergency preview must load the static SVG-only workbench mode"
+                    game.locator("#nu-background-image.is-loaded").wait_for(state="attached", timeout=20000)
+                    game.locator(".world.calibrated").wait_for(state="attached", timeout=20000)
+                    background_state = world.evaluate("""el => ({
+                        mode: el.dataset.nuBackgroundMode,
+                        game: window.NUGameWorldBackground?.getState?.(),
+                        background: window.NUBackgroundEngine?.getStatus?.(),
+                        pixelWorldLoaded: typeof window.NUPixelWorld !== 'undefined',
+                        dynamicLayersLoaded: typeof window.NUDynamicLayers !== 'undefined',
+                        worldCanvas: !!document.querySelector('#world-canvas'),
+                        pixelCanvas: !!document.querySelector('#pixel-world')
+                    })""")
+                    assert background_state["game"]["engineCreated"] is False, "static preview must not start world-canvas RAF"
+                    assert background_state["background"]["state"] == "loaded", "canonical SVG background did not load"
+                    assert background_state["background"]["naturalWidth"] > 0 and background_state["background"]["naturalHeight"] > 0, "SVG natural dimensions missing"
+                    assert not background_state["pixelWorldLoaded"] and not background_state["dynamicLayersLoaded"], "legacy background renderer scripts must remain unloaded"
+                    assert not background_state["worldCanvas"] and not background_state["pixelCanvas"], "background canvases must remain absent in static preview"
+                    background_metrics = world.evaluate("""async el => {
+                        const longTasks = [];
+                        let observer = null;
+                        try {
+                            observer = new PerformanceObserver(list => { for (const entry of list.getEntries()) longTasks.push(entry.duration); });
+                            observer.observe({ entryTypes: ['longtask'] });
+                        } catch (_) {}
+                        const started = performance.now();
+                        await new Promise(resolve => setTimeout(resolve, 1500));
+                        if (observer) observer.disconnect();
+                        const resource = performance.getEntriesByType('resource').find(entry => entry.name.includes('nu-world-background.svg'));
+                        const status = window.NUBackgroundEngine?.getStatus?.() || {};
+                        return {
+                            sampleWindowMs: Math.round(performance.now() - started),
+                            longTaskCount: longTasks.length,
+                            longTaskTotalMs: Math.round(longTasks.reduce((sum, value) => sum + value, 0) * 100) / 100,
+                            svgTransferBytes: resource?.transferSize ?? null,
+                            svgDecodedBytes: resource?.decodedBodySize ?? null,
+                            svgResourceDurationMs: resource ? Math.round(resource.duration * 100) / 100 : null,
+                            naturalWidth: status.naturalWidth || 0,
+                            naturalHeight: status.naturalHeight || 0
+                        };
+                    }""")
                     game.locator("#game-library .game-card").first.wait_for(state="visible", timeout=30000)
                     count = game.locator("#game-library .game-card").count()
                     assert count >= 3, "game cards missing"
@@ -167,7 +222,8 @@ def browser_smoke(root=ROOT):
                     assert "No parallel candidate runtime is published or selectable" in candidate_empty.inner_text(), "Launcher candidate archival policy message missing"
                     assert not errors, "JavaScript page error"
                     results.append({"name": name, "status": "PASS", "game_cards": count,
-                                    "detail": "verified wrapper candidate identity, launched a game, returned through Gateway and confirmed Launcher keeps candidate identities non-selectable"})
+                                    "background_metrics": background_metrics,
+                                    "detail": "verified SVG-only static background, captured resource/long-task metrics, launched a game, returned through Gateway and confirmed Launcher keeps candidate identities non-selectable"})
                     context.close()
             finally:
                 browser.close()

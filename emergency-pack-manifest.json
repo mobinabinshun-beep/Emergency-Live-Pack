@@ -1,7 +1,7 @@
 {
   "schema": "NUGS-EMERGENCY-PACK/1",
   "packId": "NUGS-EMERGENCY-LIVE-PACK",
-  "packVersion": "EMERGENCY-L2-CANDIDATE-2026-12-19.1",
+  "packVersion": "EMERGENCY-L2-WORKBENCH-2026-12-20.1",
   "status": "MANUAL-DEMO-CANDIDATE",
   "temporary": true,
   "createdDate": "2026-12-19",
@@ -19,8 +19,8 @@
     },
     {
       "path": "404.html",
-      "gitBlobSha": "e84aefc13f3dfbe56f6551d206d0cbb01df023d7",
-      "bytes": 789,
+      "gitBlobSha": "87d340d468e8149977a81ab62ee5e9728f2dec34",
+      "bytes": 5593,
       "verify": true
     },
     {
@@ -73,8 +73,8 @@
     },
     {
       "path": "build-info.json",
-      "gitBlobSha": "5b28dca433d06969cf635ac7d459ba28aa66e2f0",
-      "bytes": 14897,
+      "gitBlobSha": "ac7045bde1f362ec1d6c312fdf819118b394f58f",
+      "bytes": 15116,
       "verify": true
     },
     {
@@ -97,8 +97,8 @@
     },
     {
       "path": "index.html",
-      "gitBlobSha": "a78dd299f43f0886a15809e7ff9409c17b410a39",
-      "bytes": 61403,
+      "gitBlobSha": "da3918fd43d5007e15ca1c7d755bea6878267f7f",
+      "bytes": 91748,
       "verify": true
     },
     {
@@ -115,8 +115,8 @@
     },
     {
       "path": "nu-background-engine.js",
-      "gitBlobSha": "c394b565a822d874ed67ea158773874a5036e084",
-      "bytes": 3593,
+      "gitBlobSha": "da8bdb542aa7eb106cfcc7cc4759a4e7f5618789",
+      "bytes": 3848,
       "verify": true
     },
     {
@@ -217,8 +217,8 @@
     },
     {
       "path": "nu-games.js",
-      "gitBlobSha": "da37c8ce46c4b3d559b3c7911e83531efa793e7a",
-      "bytes": 68557,
+      "gitBlobSha": "45970c36561d6a5f3e4fa745d323c732d5fbe8ae",
+      "bytes": 69297,
       "verify": true
     },
     {
@@ -241,8 +241,8 @@
     },
     {
       "path": "nu-graphics-runtime.js",
-      "gitBlobSha": "a70ff4cf825fd8608935352fafabc6c27817a9e7",
-      "bytes": 3482,
+      "gitBlobSha": "f93cb1c1db042c44d912af0717c0b1040a7d7486",
+      "bytes": 3682,
       "verify": true
     },
     {
@@ -313,8 +313,8 @@
     },
     {
       "path": "nu-pixel-world.js",
-      "gitBlobSha": "4fe3f69bcfe1d856b2ce1c32587eb683b716deaf",
-      "bytes": 8145,
+      "gitBlobSha": "6c5d493d5a982be5796a411596c358719878d65e",
+      "bytes": 8306,
       "verify": true
     },
     {
@@ -355,14 +355,14 @@
     },
     {
       "path": "nu-wallet.js",
-      "gitBlobSha": "a73f0963a10b47f6d23a6c57fe04a3aba3aa8d70",
-      "bytes": 34281,
+      "gitBlobSha": "52fe21bb3acc6c6d10abe66aceddf3ff5815a0a7",
+      "bytes": 34643,
       "verify": true
     },
     {
       "path": "nu-world.css",
-      "gitBlobSha": "bfd3cb81d0d966d1a0b6e00cc0fe8ef47825f0ab",
-      "bytes": 96179,
+      "gitBlobSha": "bba24bc25175abf5cab741d0ffecdc6db813f45a",
+      "bytes": 96906,
       "verify": true
     },
     {
@@ -409,8 +409,8 @@
     },
     {
       "path": "gameplay-loop.html",
-      "gitBlobSha": "787515a438d4f2b38a99105149ef85c1bbeb7a62",
-      "bytes": 9401,
+      "gitBlobSha": "1ba988d0c860cf1571f8091e5836c87494b49f30",
+      "bytes": 9371,
       "verify": true
     }
   ],
@@ -624,114 +624,30 @@
     "localPreviewAllowed": true,
     "line3PromotionRequired": true,
     "promotionEligible": false,
-    "currentEmergencyHead": "507102602b06c161fe3b4946ab7051afb4ea7e77",
-    "currentMainHead": "777b71e0a50a18082e8c01ee84f61e1d01f08a14",
+    "currentEmergencyHead": "ca1d660f8e72aaa49d39a95c79b787b836624daa",
+    "currentMainHead": "3d11efedc1490c23379db64af22ebc79e6729cdd",
     "candidateRepositoryHeadAtGateInstall": "57d050a64a4043880604a41eb8950e2fd9814da0",
-    "candidateRepositoryHeadBeforeRuntimeRefresh": "57d050a64a4043880604a41eb8950e2fd9814da0",
-    "candidateRepositoryHeadAtAssessment": "57d050a64a4043880604a41eb8950e2fd9814da0",
-    "comparisonBasisEmergencyHead": "57d050a64a4043880604a41eb8950e2fd9814da0",
-    "assessedAt": "2026-12-17",
-    "sourceSnapshotAssessment": "BOOTSTRAPPED_FROM_FEF2; REFRESHED_FROM_777B71E0; STORAGE_NAMESPACES_ISOLATED; EXCHANGE_SYNTAX_PATCHED; LOCAL_ONLY_GATE_PACK; NOT_PROMOTABLE",
+    "candidateRepositoryHeadBeforeRuntimeRefresh": "ca1d660f8e72aaa49d39a95c79b787b836624daa",
+    "candidateRepositoryHeadAtAssessment": "ca1d660f8e72aaa49d39a95c79b787b836624daa",
+    "comparisonBasisEmergencyHead": "ca1d660f8e72aaa49d39a95c79b787b836624daa",
+    "assessedAt": "2026-12-20",
+    "sourceSnapshotAssessment": "BOOTSTRAPPED_FROM_FEF2; REFRESHED_FROM_777B71E0; REFRESHED_FROM_3D11EFED; STORAGE_NAMESPACE_ISOLATED; EXCHANGE_SYNTAX_PATCHED; WORKBENCH_STATIC_SVG_ONLY; PRODUCT_CANONICAL_GATE_PACK_ONLY; STANDALONE_PAGES_BLOCKED; NOT_PROMOTABLE_UNTIL_OWNER_QA",
     "localOnlyGatePackAllowed": false,
     "publicGatePackAllowed": true,
-    "publicTesterRouteAllowed": false,
+    "publicTesterRouteAllowed": true,
     "localGatePackEntry": "http://localhost:8000/mobinabinshun-beep/pack-hub/gate-pack-surgery.html",
     "activationRecordId": "NUGS-EMERGENCY-L2-ACTIVATION-2026-12-17-001",
     "activationRecordUrl": "https://github.com/mobinabinshun-beep/Repository/issues/106",
     "preWriteArchiveCommit": "e2ca2fe0840f12e92db3066347c0f29137e73c07",
     "preWriteArchiveManifestUrl": "https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/blob/main/04-OPERATIONAL-EVIDENCE/2026-12-17/NU-EMERGENCY-L2-ACTIVATION-001/PRE-WRITE-MANIFEST.md",
     "treeComparison": {
-      "basisEmergencyHead": "57d050a64a4043880604a41eb8950e2fd9814da0",
-      "basisMainHead": "777b71e0a50a18082e8c01ee84f61e1d01f08a14",
-      "commonPaths": 65,
-      "identicalBlobPaths": 35,
-      "differentBlobPaths": 30,
-      "emergencyOnlyPaths": 18,
-      "mainOnlyPaths": 30,
-      "differentPaths": [
-        "404.html",
-        "N.U-G.S-NAMING.md",
-        "build-info.json",
-        "exchange.html",
-        "index.html",
-        "launcher.html",
-        "nu-arcane-shield.css",
-        "nu-background-engine.js",
-        "nu-casino.js",
-        "nu-engine.js",
-        "nu-exchange-engines.js",
-        "nu-exchange-guard.js",
-        "nu-exchange-lock.js",
-        "nu-exchange-sw.js",
-        "nu-exchange-visuals.js",
-        "nu-exchange.js",
-        "nu-games.js",
-        "nu-graphics-analysis.js",
-        "nu-graphics-core.js",
-        "nu-graphics-runtime.js",
-        "nu-health.js",
-        "nu-launcher.js",
-        "nu-motion.js",
-        "nu-pixel-art-studio.js",
-        "nu-player-ui.js",
-        "nu-wallet.js",
-        "nu-world.css",
-        "pixel-art-studio.html",
-        "random-games.html",
-        "sitemap.xml"
-      ],
-      "emergencyOnly": [
-        ".github/workflows/deploy-emergency-pages.yml",
-        ".github/workflows/emergency-candidate-validation.yml",
-        ".github/workflows/emergency-machine-qa.yml",
-        "AGENTS.md",
-        "EMERGENCY-PACK-CONTRACT-fa.md",
-        "HUMAN-OPERATIONS-RUNBOOK-fa.md",
-        "MACHINE-QA-ARM-fa.md",
-        "MANUAL-QA-CHECKLIST-fa.md",
-        "MANUAL-QA-EXECUTION-2026-12-01-fa.md",
-        "README.md",
-        "docs/operations/MAIN-EMERGENCY-TEAM-HANDOFF-2026-12-03.md",
-        "emergency-demo.html",
-        "emergency-pack-manifest.json",
-        "requirements-machine-qa.txt",
-        "scripts/test-emergency-pack-validator.mjs",
-        "scripts/validate-emergency-pack.mjs",
-        "tests/test_emergency_machine_qa.py",
-        "tools/emergency_machine_qa.py"
-      ],
-      "mainOnly": [
-        ".github/docs/ISSUE-MENTOR-DEMO.md",
-        ".github/tests/issue-mentor-demo.test.js",
-        ".github/workflows/continuous-pages-deploy.yml",
-        ".github/workflows/issue-mentor-demo-tests.yml",
-        ".github/workflows/nu-foundation-tests.yml",
-        "GOVERNANCE/NO-PARALLEL-CLONES-AND-LIVE-HUMAN-QA.fa.md",
-        "N.U-GAME-STUDIO-REPOSITORY-BOUNDARY-fa.md",
-        "archive/branch-ref-cleanup-2026-12-14.md",
-        "archive/candidate-identities/2026-12-14.json",
-        "archive/emergency-l2/EMERGENCY-MIGRATION-ARCHIVE-2026-12-14.md",
-        "archive/emergency-l2/EMERGENCY-PACK-CONTRACT-fa.md",
-        "archive/emergency-l2/HUMAN-OPERATIONS-RUNBOOK-fa.md",
-        "archive/emergency-l2/MACHINE-QA-ARM-fa.md",
-        "archive/emergency-l2/MANUAL-QA-CHECKLIST-fa.md",
-        "archive/emergency-l2/MANUAL-QA-EXECUTION-2026-12-01-fa.md",
-        "archive/emergency-l2/README.md",
-        "archive/emergency-l2/build-info.json",
-        "archive/emergency-l2/docs__operations__MAIN-EMERGENCY-TEAM-HANDOFF-2026-12-03.md",
-        "archive/emergency-l2/emergency-pack-manifest.json",
-        "archive/legacy-world-rendering/README.md",
-        "assets/nu-celestial-city.png",
-        "assets/nu-world-background.svg",
-        "demos/issue-mentor/issue-mentor-demo.js",
-        "docs/accessibility/NU-ACCESSIBILITY-IMPLEMENTATION-AND-QA.md",
-        "docs/architecture/NU-SETTINGS-ACCESSIBILITY-AVATAR-AUDIO-PROGRAM.md",
-        "docs/operations/PACK-TOPOLOGY-AND-RELEASE-POLICY-fa.md",
-        "gameplay-loop.html",
-        "issue-mentor-demo.html",
-        "tests/browser-smoke.cjs",
-        "tests/nu-foundation.test.cjs"
-      ]
+      "basisEmergencyHead": "ca1d660f8e72aaa49d39a95c79b787b836624daa",
+      "basisMainHead": "3d11efedc1490c23379db64af22ebc79e6729cdd",
+      "commonPaths": 69,
+      "identicalBlobPaths": 45,
+      "differentBlobPaths": 24,
+      "emergencyOnlyPaths": 20,
+      "mainOnlyPaths": 27
     },
     "candidateBranch": "emergency/l2-candidate-2026-12-17",
     "candidateRepositoryBranch": "emergency/l2-candidate-2026-12-17",
@@ -740,12 +656,24 @@
     "productCanonicalGatePackRoute": "SAME_ORIGIN_PRODUCT_CANONICAL_HOME_ONLY",
     "productCanonicalTesterUrl": "https://mobinabinshun-beep.github.io/mobinabinshun-beep/index.html",
     "mainPublicSlotCommit": "f5b263011075160d8cea87978641d31a83971ff2",
-    "candidateActivationDate": "2026-12-19"
+    "candidateActivationDate": "2026-12-19",
+    "comparisonBasisMainHead": "3d11efedc1490c23379db64af22ebc79e6729cdd",
+    "postRefreshTreeComparison": {
+      "basisEmergencyTree": "faf5ddf628c66387fedc64356a0781b536a86378",
+      "basisMainHead": "3d11efedc1490c23379db64af22ebc79e6729cdd",
+      "commonPaths": 69,
+      "identicalBlobPaths": 52,
+      "differentBlobPaths": 17,
+      "emergencyOnlyPaths": 20,
+      "mainOnlyPaths": 27
+    },
+    "refreshedCandidateTree": "faf5ddf628c66387fedc64356a0781b536a86378",
+    "refreshedRuntimePayloadTree": "c092a799cb7ac57337c2c94f7821e5cee871b3d0"
   },
   "comparisonMainCommit": "777b71e0a50a18082e8c01ee84f61e1d01f08a14",
-  "candidateIdentityId": "NUGS-EMERGENCY-L2-20261219-777B71E0",
+  "candidateIdentityId": "NUGS-EMERGENCY-L2-20261220-3D11EFED-STATIC",
   "originalBootstrapSourceCommit": "fef2eccca1cb0cb39b1e8a26040326f5b3f17f43",
-  "runtimeRefreshSourceCommit": "777b71e0a50a18082e8c01ee84f61e1d01f08a14",
+  "runtimeRefreshSourceCommit": "3d11efedc1490c23379db64af22ebc79e6729cdd",
   "runtimeRefreshSourceRef": "main",
   "runtimeRefreshSourceRepository": "mobinabinshun-beep/Live-Pack",
   "currentRuntimeSourceCommit": "777b71e0a50a18082e8c01ee84f61e1d01f08a14",
@@ -757,15 +685,13 @@
   "publicDeploymentAllowed": false,
   "localOnlyGatePackAllowed": false,
   "manifestPathComparison": {
-    "currentMainHead": "777b71e0a50a18082e8c01ee84f61e1d01f08a14",
-    "candidateTree": "8cccde441ab22790f3b11df9b774632e0ab85ceb",
+    "currentMainHead": "3d11efedc1490c23379db64af22ebc79e6729cdd",
+    "candidateTree": "c092a799cb7ac57337c2c94f7821e5cee871b3d0",
     "verifiedPaths": 66,
-    "identicalBlobPaths": 49,
-    "differentBlobPaths": 17,
+    "identicalBlobPaths": 50,
+    "differentBlobPaths": 16,
     "missingInMain": [],
-    "missingInMainDisposition": "All verified manifest paths exist in current Live-Pack main; the 17 differences are Emergency identity/build metadata, storage/cache namespace remapping, the Emergency 404 and the Exchange-only syntax correction. The local wrapper is outside the runtime manifest.",
     "differentPaths": [
-      "404.html",
       "build-info.json",
       "index.html",
       "nu-engine.js",
@@ -783,15 +709,21 @@
       "nu-player-ui.js",
       "random-games.html"
     ],
-    "candidateTreePurpose": "Reference tree captured before final manifest/hash reconciliation; exact runtime payload hashes are authoritative in manifest.files."
+    "missingInMainDisposition": "NONE — every verified Emergency runtime path exists in Live-Pack main; 16 differences are intentional Emergency storage/cache namespaces plus the workbench-static preview mode and candidate metadata."
   },
   "notes": "\n\n2026-12-17 owner activation: original bootstrap provenance sourceRuntimeCommit remains unchanged. Current runtime payload refreshed from exact Live-Pack/main SHA 777b71e0a50a18082e8c01ee84f61e1d01f08a14 via separate runtimeRefreshSourceCommit. Emergency-only storage/cache namespace remapping and Exchange syntax repair applied. Local-only Gate Pack surgery console is the sole test entry; no public route or deployment. Candidate identity NUGS-EMERGENCY-L2-20261217-777B71E0. Exact candidate Machine QA, static validation, no-deploy guard, Human Findings and Owner Approval are pending.\n\nBlob comparison records 17 deliberate Emergency differences: Emergency identity/404, candidate build-info, isolated browser storage/cache identifiers and the Exchange-only syntax correction. No Main runtime write was performed.\nCandidate files are committed to non-default branch emergency/l2-candidate-2026-12-17; Emergency main remains at the pre-write rollback baseline to avoid any possible branch-based Pages publication.\nThe candidate branch is non-default to avoid touching the repository's Pages/default branch. Machine validation is invoked by a draft pull request; no merge or deployment is allowed.\n\nInitial candidate QA attempt 50026254084 failed only the legacy status contract (expected MANUAL-DEMO-CANDIDATE); all 66 payload integrity checks, health and wrapper checks passed, and browser smoke did not start. The status was restored and both candidate workflows now checkout the PR head explicitly. The current candidate QA fields remain PENDING until the rerun on the exact branch head.\nThe candidate identity record is archival metadata. The canonical Launcher must keep candidate identities non-selectable; the local Emergency wrapper is the only visual surface for the candidate ID and refresh SHA.",
   "candidateRepositoryBranch": "emergency/l2-candidate-2026-12-17",
-  "candidateVersion": "EMERGENCY-L2-CANDIDATE-2026-12-19.1",
+  "candidateVersion": "EMERGENCY-L2-WORKBENCH-2026-12-20.1",
   "machineQaStatus": "PENDING",
   "humanFindingsStatus": "PENDING",
   "ownerApproval": "PENDING",
   "finalAcceptance": "NOT_ISSUED",
   "recoveredFromArchivedCommit": "fafe94cd4d75322c5a0e0c58087209bd32cfdafc",
-  "preCycleEmptyCommit": "507102602b06c161fe3b4946ab7051afb4ea7e77"
+  "preCycleEmptyCommit": "507102602b06c161fe3b4946ab7051afb4ea7e77",
+  "currentRuntimeHead": "3d11efedc1490c23379db64af22ebc79e6729cdd",
+  "sourceComparisonCommit": "3d11efedc1490c23379db64af22ebc79e6729cdd",
+  "portedFeaturesFromCommit": "3d11efedc1490c23379db64af22ebc79e6729cdd",
+  "sourceProductPackageVersion": "0.5.11-gen1-background-render-loop-neutral",
+  "candidateScope": "Emergency workbench refreshed from Live-Pack main 3d11efed. Default visual mode is workbench-static: canonical SVG background loads, while world-canvas RAF, Pixel World and Dynamic Layers are not mounted. Save/settings/health/launcher/motion/random-games/exchange/cache namespaces remain isolated. No game rules, HUD, Wallet values or save data copied. Performance baseline is captured by desktop/mobile browser QA; SVG blur/CSS composition and later layer re-engineering remain pending owner visual review.",
+  "publicGatePackStatus": "PREPARED_PENDING_EXACT_SHA_QA"
 }
